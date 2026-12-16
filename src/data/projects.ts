@@ -141,7 +141,7 @@ export const projectsCopy = {
     en: `Go to project ${n}: ${name}`,
   }),
   visitLabel: (name: string): L10n => ({
-    es: `Visitar ${name} (se abre en otra pestaña)`,
-    en: `Visit ${name} (opens in a new tab)`,
+    es: `Visitar sitio: ${name} (se abre en otra pestaña)`,
+    en: `Visit site: ${name} (opens in a new tab)`,
   }),
 };

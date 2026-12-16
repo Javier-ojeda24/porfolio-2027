@@ -20,13 +20,13 @@ Repo: `C:/Users/richa/dev/javier-portfolio` · rama de trabajo: `feat/portfolio-
 
 - [x] T1 · S2 S3 · inline · Andamio Astro + React + sitemap, git, rama de trabajo, `netlify.toml`, estructura de carpetas
 - [x] T2 · S1 S4 S5 S9 · inline · Base: estilos globales y tokens, layout con `<head>` (SEO base, tema sin parpadeo), i18n (diccionarios, rutas `/es` `/en`, redirección de `/`), fuente local
-- [ ] T3 · S1 S8 · writer · Secciones estáticas: nav (con menú móvil), hero (letras en el build), métricas, casos (con filtro), experiencia, stack, contacto, pie
-- [ ] T4 · S1 S5 S8 · writer · Proyectos: scroll fijado (4 proyectos) + pipeline de imágenes `astro:assets` (AVIF/WebP, responsive)
-- [ ] T5 · S2 S7 · writer · Chat: motor + base ES/EN en TypeScript con pruebas (vitest) e isla React del panel
-- [ ] T6 · S1 S9 · writer · Interacciones en módulos TS: fondo animado, cursor, inclinación de tarjetas, revelado al scroll, contadores, tema, idioma, botón flotante
-- [ ] T7 · S1 S4 · inline · Integración: composición de las páginas `/es` y `/en`, enlaces entre módulos, eventos «preguntar» → chat
-- [ ] T8 · S6 · inline · SEO: metadatos por idioma, canonical, hreflang, imagen OG, JSON-LD, robots, favicon
-- [ ] T9 · S5 S10 · inline · Calidad: Lighthouse local, presupuesto de JS, axe/teclado, ajustes, README con instrucciones de deploy en Netlify
+- [x] T3 · S1 S8 · writer · Secciones estáticas: nav (con menú móvil), hero (letras en el build), métricas, casos (con filtro), experiencia, stack, contacto, pie
+- [x] T4 · S1 S5 S8 · writer · Proyectos: scroll fijado (4 proyectos) + pipeline de imágenes `astro:assets` (AVIF/WebP, responsive)
+- [x] T5 · S2 S7 · writer · Chat: motor + base ES/EN en TypeScript con pruebas (vitest) e isla React del panel
+- [x] T6 · S1 S9 · writer · Interacciones en módulos TS: fondo animado, cursor, inclinación de tarjetas, revelado al scroll, contadores, tema, idioma, botón flotante
+- [x] T7 · S1 S4 · inline · Integración: composición de las páginas `/es` y `/en`, enlaces entre módulos, eventos «preguntar» → chat
+- [x] T8 · S6 · inline · SEO: metadatos por idioma, canonical, hreflang, imagen OG, JSON-LD, robots, favicon
+- [x] T9 · S5 S10 · inline · Calidad: Lighthouse local, presupuesto de JS, axe/teclado, ajustes, README con instrucciones de deploy en Netlify
 
 ## Log
 
@@ -36,4 +36,8 @@ Repo: `C:/Users/richa/dev/javier-portfolio` · rama de trabajo: `feat/portfolio-
 - L4 (hecho): andamio generado con `pnpm create astro@latest` (Astro 7.5.2) + `astro add react sitemap` (React 19.3, @astrojs/react 7.1, @astrojs/sitemap 3.7).
 - L6 (hecho): T1 y T2 commiteados en `feat/portfolio-astro` (8f4dbc7 andamio, f4a21fc base). Tramo > 400 líneas: casi todo es `reference/` (boceto) y lockfile, no código nuevo; el límite de tramo se retoma en los siguientes commits.
 - L7 (hecho): contratos entre módulos en `odd/contracts.md`; T3-T6 se delegan en paralelo con carpetas disjuntas.
+- L8 (incidente): T3, T4 y T5 se cortaron con HTTP 429 (limite de uso de la cuenta) al correr 4 ayudantes en paralelo; T6 termino. El codigo ya escrito compilaba y sus pruebas pasaban; ningun informe de verificacion llego. Decision del usuario: relanzar de a uno como continuacion (verificar y completar, sin reescribir). T3, T4 y T5 se completaron sin nuevos cortes.
+- L9 (hecho): cada entrega se reverifico por el integrador (build, pruebas, contratos, tamanos de imagen) antes de commitear. Hallazgo de la integracion: `.pnote` nunca se revelaba porque su estado inicial (translate 32px) la dejaba fuera del `overflow: clip` de la seccion; corregido con padding en la seccion.
+- L10 (medido, build de produccion servido con `astro preview`, Lighthouse 13.8, Edge headless): movil performance 97-99 (4 corridas), accesibilidad/buenas practicas/SEO 100; escritorio 100 en las cuatro categorias; CLS 0; LCP 1,4 s movil / 0,4 s escritorio. JS de primera carga: ~4,3 KB gzip (script de pagina) + 3,6 KB gzip inline; isla del chat ~86 KB gzip, solo se descarga al acercarse a la seccion (`client:visible`). HTML /es/ 20,5 KB gzip con el CSS inline. SEO: 28 controles sobre el HTML final, 0 fallas.
+- L11 (hecho): correcciones tras Lighthouse: nombres accesibles que empiezan con el texto visible (enlaces de idioma y 'Visitar sitio'), CSS inline (sin recurso que bloquee el renderizado). Pendiente fuera de alcance: deploy real (requiere la cuenta de Netlify del usuario) y `SITE_URL` con el dominio final.
 - L5 (decisión previa del usuario, boceto): ante conflicto de datos manda el CV; Vogue = e-commerce de Roots; Magneto HR = red social de Roots; Café Ritual hecho en Roots; WhatsApp y GitHub confirmados.

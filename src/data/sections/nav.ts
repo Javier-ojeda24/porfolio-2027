@@ -20,7 +20,8 @@ export const nav = {
   menu: { es: 'Menú', en: 'Menu' },
 } satisfies Record<string, L10n>;
 
-export const langLabels = { es: 'Español', en: 'English' } as const;
+// The accessible name starts with the visible text ("ES" / "EN") so voice-control users can say what they see.
+export const langLabels = { es: 'ES · Español', en: 'EN · English' } as const;
 
 export const cvLabel: L10n = {
   es: 'Descargar CV en PDF (español)',

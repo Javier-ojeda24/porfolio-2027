@@ -11,7 +11,8 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
-  build: { inlineStylesheets: 'auto' },
+  // One small page: inline the CSS so it does not block rendering with an extra request.
+  build: { inlineStylesheets: 'always' },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
