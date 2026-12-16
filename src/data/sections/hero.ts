@@ -1,9 +1,13 @@
 import type { L10n } from '../../lib/l10n';
 
 export const hero = {
-  /** Title lines; each letter is split into a span at build time. */
-  titleLines: ['Javier', 'Ojeda'],
-  titleLabel: 'Javier Ojeda',
+  /** Small line above the title. */
+  name: 'Javier Ojeda',
+  /** Big title, one entry per line. Each word is kept together and each letter is split into a span at build time. */
+  title: {
+    es: { lines: ['Frontend Engineer', 'con IA'], text: 'Frontend Engineer con IA' },
+    en: { lines: ['AI-powered', 'Frontend Engineer'], text: 'AI-powered Frontend Engineer' },
+  } as L10n<{ lines: string[]; text: string }>,
   /** Trusted HTML (bold segments). */
   role: {
     es: '<b>Frontend y mobile</b> con conocimiento de <b>backend</b>. Producto de punta a punta, con <b>IA</b> integrada para mejorar la productividad.',

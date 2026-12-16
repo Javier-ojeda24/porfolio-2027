@@ -39,7 +39,7 @@ src/
   pages/            index.astro (language redirect fallback), [lang]/index.astro (the page)
   layouts/          BaseLayout.astro (head, SEO, theme script, animated background)
   components/
-    sections/       nav, hero, metrics, cases, experience, stack, contact, footer, sticky CTA
+    sections/       nav, hero, metrics, cases, experience, stack, contact, footer
     projects/       pinned-scroll showcase
     chat/           chat section + React island
     seo/            JSON-LD (Person, WebSite)

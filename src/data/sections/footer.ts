@@ -16,9 +16,3 @@ export const footerCopy = {
   legal: { es: '© Javier Ojeda · Frontend Developer', en: '© Javier Ojeda · Frontend Developer' },
   top: { es: 'Volver arriba ↑', en: 'Back to top ↑' },
 } satisfies Record<string, L10n>;
-
-export const stickyCopy = {
-  label: { es: 'Acción rápida', en: 'Quick action' },
-  text: { es: '¿Dudas sobre Javier?', en: 'Questions about Javier?' },
-  cta: { es: 'Preguntar', en: 'Ask' },
-} satisfies Record<string, L10n>;

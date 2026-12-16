@@ -9,7 +9,7 @@
   --mut: rgba(242, 245, 244, 0.7); --line: rgba(var(--fg), 0.1); --line2: rgba(var(--fg), 0.2);
   --a: #3df5c0; --at: #3df5c0; --a-ink: #04130e; --glow: 61, 245, 192; --arc: #b9ffe9;
   --glass-a: rgba(255, 255, 255, 0.075); --glass-b: rgba(255, 255, 255, 0.03); --glass-hl: rgba(255, 255, 255, 0.07);
-  --nav-bg: rgba(6, 8, 10, 0.74); --sticky-bg: rgba(11, 15, 18, 0.88);
+  --nav-bg: rgba(6, 8, 10, 0.74);
   --shadow: rgba(0, 0, 0, 0.9); --role: rgba(242, 245, 244, 0.84); --warn: #ffd08a;
   --sk-bg: #eef1ef; --sk-fg: #05080a; --sk-card: #ffffff; --sk-mut: rgba(5, 8, 10, 0.64); --sk-acc: #047857;
   --b1: rgba(61, 245, 192, 0.2); --b2: rgba(124, 92, 255, 0.17); --b3: rgba(56, 189, 248, 0.13);
@@ -26,7 +26,7 @@ html[data-theme='light'] {
   --mut: rgba(10, 16, 20, 0.7);
   --at: #047857; --glow: 16, 185, 129; --arc: #34d399;
   --glass-a: rgba(255, 255, 255, 0.9); --glass-b: rgba(255, 255, 255, 0.64); --glass-hl: rgba(255, 255, 255, 0.95);
-  --nav-bg: rgba(243, 246, 245, 0.8); --sticky-bg: rgba(255, 255, 255, 0.94);
+  --nav-bg: rgba(243, 246, 245, 0.8);
   --shadow: rgba(12, 40, 32, 0.32); --role: rgba(10, 16, 20, 0.82); --warn: #92400e;
   --sk-bg: #0b0f12; --sk-fg: #f2f5f4; --sk-card: #151c22; --sk-mut: rgba(242, 245, 244, 0.66); --sk-acc: #3df5c0;
   --b1: rgba(16, 185, 129, 0.24); --b2: rgba(99, 102, 241, 0.16); --b3: rgba(14, 165, 233, 0.17);

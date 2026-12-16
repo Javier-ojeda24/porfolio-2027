@@ -5,8 +5,8 @@ export const ui = {
   siteName: 'Javier Ojeda',
   skipToContent: { es: 'Ir al contenido', en: 'Skip to content' },
   title: {
-    es: 'Javier Ojeda · Frontend y Mobile Developer',
-    en: 'Javier Ojeda · Frontend & Mobile Developer',
+    es: 'Javier Ojeda · Frontend Engineer con IA',
+    en: 'Javier Ojeda · AI-powered Frontend Engineer',
   },
   description: {
     es: 'Frontend y mobile con conocimiento de backend. Producto de punta a punta, con IA integrada para mejorar la productividad. React, React Native, Next.js y TypeScript.',

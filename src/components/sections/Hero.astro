@@ -10,28 +10,38 @@ interface Props {
 const { locale } = Astro.props;
 
 // Split the title into letters at build time so it paints without JavaScript (contracts.md §4).
+const title = pick(hero.title, locale);
 let i = 0;
-const lines = hero.titleLines.map((line, li) =>
-  [...line].map((c) => {
-    const r = (i % 2 ? 1 : -1) * (5 + ((i * 7) % 9));
-    return { c, i: i++, r, line: li + 1 };
-  }),
+const lines = title.lines.map((line, li) =>
+  line.split(' ').map((word) =>
+    [...word].map((c) => {
+      const r = (i % 2 ? 1 : -1) * (5 + ((i * 7) % 9));
+      return { c, i: i++, r, line: li + 1 };
+    }),
+  ),
 );
 ---
 
 <section class="hero" id={sectionIds.top}>
   <span class="bloom" aria-hidden="true"></span><span class="hz" aria-hidden="true"></span>
-  <h1 class="disp hero__title is-split" aria-label={hero.titleLabel}>
+  <h1 class="disp hero__title is-split">
+    <span class="hero__name">{hero.name}<span class="sr">, </span></span>
     <span aria-hidden="true">
       {
-        lines.map((line, li) => (
+        lines.map((words, li) => (
           <Fragment>
             {li > 0 && <br />}
-            {line.map((ch) => <span class={`ch ch--l${ch.line}`} style={`--i:${ch.i};--r:${ch.r}deg`}>{ch.c}</span>)}
+            {words.map((word, wi) => (
+              <Fragment>
+                {wi > 0 && ' '}
+                <span class="w">{word.map((ch) => <span class={`ch ch--l${ch.line}`} style={`--i:${ch.i};--r:${ch.r}deg`}>{ch.c}</span>)}</span>
+              </Fragment>
+            ))}
           </Fragment>
         ))
       }
     </span>
+    <span class="sr">{title.text}</span>
   </h1>
   <p class="hero__role" set:html={pick(hero.role, locale)} />
   <div class="hero__stage">
@@ -52,7 +62,9 @@ const lines = hero.titleLines.map((line, li) =>
 
 <style>
   .hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(100svh, 940px); padding: calc(var(--navh) + clamp(36px, 5vw, 70px)) 0 0; display: flex; flex-direction: column; }
-  .hero__title { text-align: center; font-size: clamp(76px, 16vw, 250px); line-height: 0.8; padding: 0 var(--pad); position: relative; z-index: 2; }
+  .hero__title { text-align: center; font-size: clamp(46px, 10.4vw, 170px); line-height: 0.8; padding: 0 var(--pad); position: relative; z-index: 2; }
+  .hero__name { display: block; font-family: var(--body); font-size: clamp(13px, 1.45vw, 21px); line-height: 1; letter-spacing: 0.34em; font-weight: 700; color: var(--at); margin-bottom: clamp(18px, 2.4vw, 34px); animation: rise 1s var(--ease) 0.05s both; }
+  .hero__title .w { display: inline-block; white-space: nowrap; }
   .hero__role { position: relative; z-index: 2; text-align: center; margin: 26px auto 0; font-size: clamp(19px, 2.1vw, 30px); line-height: 1.4; color: var(--role); max-width: 36em; padding: 0 var(--pad); text-wrap: balance; animation: rise 1s var(--ease) 1s both; }
   .hero__role :global(b) { color: var(--wh); }
   .hero__stage { position: relative; z-index: 2; flex: 1; display: flex; align-items: flex-end; justify-content: center; padding: clamp(34px, 4vw, 56px) var(--pad) clamp(40px, 5vw, 70px); }
@@ -62,7 +74,7 @@ const lines = hero.titleLines.map((line, li) =>
   @keyframes arcrise { from { translate: 0 30vh; opacity: 0; } }
 
   /* Title letters fall in one by one. T6 only writes --px/--py on each .ch. */
-  .hero__title .ch { display: inline-block; padding: 0.1em 0.03em; margin: -0.1em -0.03em; color: transparent; background: linear-gradient(180deg, var(--hi) 36%, rgba(var(--fg), 0.4)); background-size: 100% 1.8em; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; translate: var(--px, 0) var(--py, 0); transition: translate 0.45s var(--ease), transform 0.4s var(--ease); animation: chdrop 1.05s cubic-bezier(0.2, 0.9, 0.25, 1.28) calc(var(--i) * 70ms + 150ms) backwards; }
+  .hero__title .ch { display: inline-block; padding: 0.1em 0.03em; margin: -0.1em -0.03em; color: transparent; background: linear-gradient(180deg, var(--hi) 36%, rgba(var(--fg), 0.4)); background-size: 100% 1.8em; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; translate: var(--px, 0) var(--py, 0); transition: translate 0.45s var(--ease), transform 0.4s var(--ease); animation: chdrop 1.05s cubic-bezier(0.2, 0.9, 0.25, 1.28) calc(var(--i) * 45ms + 150ms) backwards; }
   .hero__title .ch--l2 { background-position: 0 -0.8em; }
   .hero__title .ch:hover { transform: translateY(-0.05em) scale(1.04); }
   @keyframes chdrop {
