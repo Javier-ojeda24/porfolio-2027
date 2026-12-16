@@ -3,6 +3,8 @@ import { initCursor } from './cursor';
 import { initHeroPush } from './hero-push';
 import { initLangPref } from './lang-pref';
 import { initReveal } from './reveal';
+import { initScrollSpy } from './scrollspy';
+import { initBackToTop } from './totop';
 import { initTheme } from './theme';
 import { initTilt } from './tilt';
 
@@ -12,7 +14,7 @@ type Init = () => (() => void) | void;
 export function initInteractions(): () => void {
   if (typeof document === 'undefined') return () => {};
   const cleanups: Array<() => void> = [];
-  for (const init of [initTheme, initLangPref, initReveal, initTilt, initCursor, initHeroPush] as Init[]) {
+  for (const init of [initTheme, initLangPref, initReveal, initTilt, initCursor, initHeroPush, initScrollSpy, initBackToTop] as Init[]) {
     try {
       const c = init();
       if (c) cleanups.push(c);

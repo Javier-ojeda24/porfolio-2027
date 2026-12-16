@@ -94,7 +94,8 @@ export default function ChatLog({ locale }: Props) {
     const log = logRef.current;
     const last = log?.lastElementChild;
     if (!log || !(last instanceof HTMLElement)) return;
-    log.scrollTo({ top: last.offsetTop - 8, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    // The page scrolls (not the log): the newest message starts right under the fixed header (html scroll-padding-top).
+    last.scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
   }, [messages]);
 
   const reset = (): void => {

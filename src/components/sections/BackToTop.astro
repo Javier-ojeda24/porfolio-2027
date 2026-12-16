@@ -1,0 +1,27 @@
+---
+import { pick, sectionIds, type Locale } from '../../lib/l10n';
+import { footerCopy } from '../../data/sections/footer';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<a class="totop" href={`#${sectionIds.top}`} data-totop>{pick(footerCopy.top, locale)}</a>
+
+<style>
+  /* Hidden (and out of the tab order) at the top; fades in as soon as the page is scrolled. */
+  .totop {
+    position: fixed; right: clamp(14px, 2.2vw, 28px); bottom: clamp(14px, 2.2vw, 28px); z-index: 45;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+    background: var(--a); color: var(--a-ink); font-weight: 700; font-size: 14px; text-decoration: none;
+    box-shadow: 0 10px 30px -10px var(--shadow), 0 0 0 1px rgba(var(--fg), 0.08);
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0s linear 0.3s, filter 0.2s;
+  }
+  .totop.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .totop:hover { filter: brightness(1.08); }
+  .totop:focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .totop { transition: none; transform: none; } }
+</style>

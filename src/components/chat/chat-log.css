@@ -7,7 +7,9 @@
 .hero-chat .chat-log__t small { display: block; font-weight: 500; color: var(--mut); font-size: 12.5px; }
 .hero-chat .chat-log__reset { font-size: 13.5px; font-weight: 600; color: var(--mut); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); min-height: 40px; flex: none; }
 .hero-chat .chat-log__reset:hover { color: var(--hi); border-color: var(--line2); }
-.hero-chat .log { position: relative; overflow-y: auto; max-height: min(46vh, 430px); padding: 4px 4px 8px; display: flex; flex-direction: column; gap: 16px; scrollbar-width: thin; }
+/* No scroll of its own: a nested scroller traps the mouse wheel (you could only scroll up to the start of the chat and the page
+   would not follow). The conversation just grows and the page scrolls. */
+.hero-chat .log { position: relative; padding: 4px 4px 8px; display: flex; flex-direction: column; gap: 16px; }
 .hero-chat .msg { max-width: 94%; animation: chat-msgin 0.5s var(--ease) both; }
 @keyframes chat-msgin { from { opacity: 0; translate: 0 12px; } }
 .hero-chat .msg--user { align-self: flex-end; }
