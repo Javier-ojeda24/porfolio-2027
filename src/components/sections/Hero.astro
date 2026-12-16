@@ -65,7 +65,7 @@ const lines = title.lines.map((line, li) =>
 </section>
 
 <style>
-  .hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(100svh, 940px); padding: calc(var(--navh) + clamp(36px, 5vw, 70px)) 0 0; display: flex; flex-direction: column; }
+  .hero { position: relative; isolation: isolate; overflow: clip; min-height: min(100svh, 940px); padding: calc(var(--navh) + clamp(36px, 5vw, 70px)) 0 0; display: flex; flex-direction: column; }
   .hero__title { text-align: center; font-size: clamp(46px, 10.4vw, 170px); line-height: 0.8; padding: 0 var(--pad); position: relative; z-index: 2; }
   .hero__name { display: block; font-family: var(--body); font-size: clamp(13px, 1.45vw, 21px); line-height: 1; letter-spacing: 0.34em; font-weight: 700; color: var(--at); margin-bottom: clamp(18px, 2.4vw, 34px); animation: rise 1s var(--ease) 0.05s both; }
   .hero__title .w { display: inline-block; white-space: nowrap; }

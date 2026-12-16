@@ -38,7 +38,7 @@ const { locale } = Astro.props;
 </section>
 
 <style>
-  .cases { overflow: hidden; }
+  .cases { overflow: clip; }
   .seg { display: flex; gap: 4px; padding: 5px; border-radius: 999px; width: fit-content; max-width: 100%; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
   .seg::-webkit-scrollbar { display: none; }
   .seg button { flex: none; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 15px; color: rgba(var(--fg), 0.72); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }

@@ -31,7 +31,7 @@ const { locale } = Astro.props;
 </section>
 
 <style>
-  .exp { overflow: hidden; }
+  .exp { overflow: clip; }
   .exp__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .job { position: relative; border-radius: var(--r); padding: 28px; background: linear-gradient(180deg, var(--k2), var(--k1)); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
   .job::before { content: ''; position: absolute; left: 10%; right: 10%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--glow), 0.9), transparent); }

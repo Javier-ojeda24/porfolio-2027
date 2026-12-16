@@ -28,7 +28,7 @@ const { locale } = Astro.props;
 </section>
 
 <style>
-  .contact { position: relative; overflow: hidden; padding: clamp(70px, 8vw, 120px) 0 clamp(60px, 7vw, 96px); text-align: center; isolation: isolate; }
+  .contact { position: relative; overflow: clip; padding: clamp(70px, 8vw, 120px) 0 clamp(60px, 7vw, 96px); text-align: center; isolation: isolate; }
   .contact::after { content: ''; position: absolute; left: 50%; top: 70%; width: 240%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; z-index: -1; background: var(--k0); box-shadow: 0 -1.5px 0 var(--arc), 0 -14px 40px -6px rgba(var(--glow), 0.9), 0 -70px 140px -20px rgba(var(--glow), 0.5); }
   .contact .disc { font-size: clamp(60px, 10vw, 150px); }
   .contact__links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
