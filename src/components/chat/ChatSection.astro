@@ -1,0 +1,47 @@
+---
+import type { Locale } from '../../lib/l10n';
+import { sectionIds } from '../../lib/l10n';
+import { labelFor } from '../../chat/engine';
+import { chatUi } from '../../chat/strings';
+import type { KbId } from '../../chat/types';
+import ChatPanel from './ChatPanel';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const suggested: KbId[] = ['perfil', 'logros', 'mobile', 'backend', 'fuera'];
+---
+
+<section class="sec chat" id={sectionIds.chat}>
+  <div class="wrap chat__grid">
+    <div class="chat__side rv">
+      <p class="eyebrow">{chatUi.eyebrow[locale]}</p>
+      <h2 class="disp h2">{chatUi.heading[locale]}</h2>
+      <p class="lead">{chatUi.lead[locale]}</p>
+      <!-- Wired by initAskBridge() (src/scripts/ask-bridge.ts): works even before the island hydrates. -->
+      <div class="sugg" role="group" aria-label={chatUi.suggestedLabel[locale]}>
+        <h3>{chatUi.suggested[locale]}</h3>
+        {suggested.map((id) => <button type="button" class="chip" data-ask={id}>{labelFor(id, locale)}</button>)}
+      </div>
+    </div>
+    <div class="chat__panel rv">
+      <ChatPanel client:visible locale={locale} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .chat { overflow: hidden; }
+  .chat::before { content: ""; position: absolute; left: 50%; top: -30%; width: 90%; height: 60%; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(var(--glow), 0.12), transparent 70%); pointer-events: none; }
+  .chat__grid { position: relative; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 70px); align-items: start; }
+  .chat__side, .chat__panel { min-width: 0; }
+  .chat__side h2 { font-size: clamp(34px, 3.6vw, 52px); overflow-wrap: break-word; }
+  .chat__side .lead { max-width: 40ch; }
+  .sugg { display: flex; flex-direction: column; gap: 8px; margin-top: 26px; align-items: flex-start; }
+  .sugg h3 { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mut); margin: 0 0 4px; }
+  @media (max-width: 1000px) {
+    .chat__grid { grid-template-columns: 1fr; }
+  }
+</style>
