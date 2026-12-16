@@ -1,0 +1,30 @@
+/* Interaction styles: custom cursor and card tilt/spotlight. Scroll-reveal, .bg__spot, .preload and .theming live in global.css. */
+
+/* Animated cursor (fine pointers only; the script adds html.has-cursor on the first mouse move) */
+.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity 0.3s; will-change: transform; }
+.has-cursor .cur-dot, .has-cursor .cur-ring { opacity: 1; }
+.cur-dot i { display: block; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--at); box-shadow: 0 0 12px rgba(var(--glow), 0.9); transition: transform 0.3s var(--ease); }
+.cur-ring i { display: block; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; border: 1.5px solid rgba(var(--glow), 0.8); background: rgba(var(--glow), 0.04); transition: transform 0.4s var(--ease), background 0.3s, border-color 0.3s; }
+.cur-ring.is-link i { transform: scale(1.7); background: rgba(var(--glow), 0.14); border-color: rgba(var(--glow), 0.95); }
+.cur-dot.is-link i { transform: scale(0.5); }
+.cur-ring.is-down i { transform: scale(0.72); }
+.cur-ring.is-link.is-down i { transform: scale(1.3); }
+.cur-dot.is-text, .cur-ring.is-text { opacity: 0 !important; }
+.cur-wave { position: fixed; z-index: 9998; pointer-events: none; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid rgba(var(--glow), 0.9); animation: wave 0.7s var(--ease) forwards; }
+@keyframes wave { to { transform: scale(7); opacity: 0; } }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
+
+/* Card tilt + spotlight (--mx --my --rx --ry are written by tilt.ts) */
+.tilt { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); transition: transform 0.25s ease-out, border-color 0.3s, box-shadow 0.4s; }
+.tilt:hover { --ty: -4px; }
+.tilt::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--glow), 0.18), transparent 62%); }
+.tilt:hover::after { opacity: 1; }
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .tilt { transform: none; }
+  .tilt:hover::after { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cur-dot, .cur-ring, .cur-wave { display: none; }
+}
