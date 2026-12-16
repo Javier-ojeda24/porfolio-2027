@@ -62,14 +62,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 </button>
               </div>
             </div>
-            <figure class="pslide__frame">
-              <div class="shot__bar" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <span class="shot__url">{p.host}</span>
-              </div>
-              <div class="pslide__view">
+            <figure class="pslide__frame lap">
+              <div class="lap__lid">
+                <div class="lap__bezel">
+                  <div class="pslide__view">
                 <Picture
                   src={p.image}
                   alt={pick(p.alt, locale)}
@@ -83,7 +79,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   class="pslide__img"
                   pictureAttributes={{ class: 'pslide__pic' }}
                 />
+                  </div>
+                </div>
               </div>
+              <div class="lap__base" aria-hidden="true"></div>
             </figure>
           </article>
         ))
@@ -130,11 +129,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pstack { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 6px 0 0; list-style: none; }
   .pstack li { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: rgba(var(--fg), 0.06); border: 1px solid var(--line); color: rgba(var(--fg), 0.82); }
   .proj__act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-  .pslide__frame { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line2); background: var(--k1); box-shadow: 0 40px 90px -34px var(--shadow), 0 0 0 1px rgba(var(--glow), 0.08); transform-origin: 50% 60%; }
-  .shot__bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--k3); border-bottom: 1px solid var(--line); }
-  .shot__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(var(--fg), 0.22); }
-  .shot__url { flex: 1; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: rgba(var(--fg), 0.06); font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pslide__view { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--k1); }
+  .pslide__frame { margin: 0; justify-self: center; width: 100%; max-width: min(100%, calc((78vh - var(--navh)) * 1.62)); }
+  /* Laptop drawn with CSS only: lid (bezel + screen) over a silver base. The lid opens with scroll (see showcase.ts). */
+  .lap__lid { position: relative; transform-origin: 50% 100%; }
+  .lap__bezel { position: relative; padding: 2.4% 2.7% 3.2%; background: #07080a; border-radius: 16px 16px 5px 5px; box-shadow: 0 0 0 1.5px #3a3f48, inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+  .lap__bezel::before { content: ''; position: absolute; left: 50%; top: 1%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #1b2027; box-shadow: inset 0 0 0 1px #2c323b; }
+  .lap__base { position: relative; height: clamp(10px, 1.7vw, 20px); margin: 0 -5%; border-radius: 2px 2px 22px 22px / 2px 2px 14px 14px; background: linear-gradient(180deg, #e3e6eb 0%, #b4b9c2 55%, #8f95a0 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 40px 70px -28px var(--shadow), 0 0 60px -20px rgba(var(--glow), 0.25); }
+  .lap__base::before { content: ''; position: absolute; left: 50%; top: 0; width: 18%; height: 55%; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: linear-gradient(180deg, #9298a3, #b7bcc5); }
+  .pslide__view { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--k1); border-radius: 3px; }
   .projects :global(.pslide__pic) { display: contents; }
   .projects :global(.pslide__img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .pshow__nav, .pshow__bar, .pshow__hint { display: none; }
@@ -145,9 +147,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pshow.is-live .pshow__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
   .pshow.is-live .pshow__pin::before { content: ''; position: absolute; right: -10%; top: 12%; width: 70%; height: 76%; background: radial-gradient(50% 50% at 50% 50%, rgba(var(--glow), 0.16), transparent 70%); pointer-events: none; }
   .pshow.is-live .pslide { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: 0 auto; padding: calc(var(--navh) + 2vh) 0 10vh; align-content: center; }
-  .pshow.is-live .pslide__view { aspect-ratio: auto; height: min(60vh, 640px); }
+  /* live mode: one laptop stays on stage. Only the first slide paints the chrome (lid, base); the others only bring their screen. */
+  .pshow.is-live .pslide:not(:first-child) .lap__bezel { background: transparent; box-shadow: none; }
+  .pshow.is-live .pslide:not(:first-child) .lap__bezel::before, .pshow.is-live .pslide:not(:first-child) .lap__base { visibility: hidden; }
+  .pshow.is-live .pslide:first-child .lap__lid, .pshow.is-live .pslide:first-child .lap__base { visibility: visible; }
+  .pshow.is-live .pslide:first-child .lap__lid { will-change: transform; }
   .pshow.is-live :global(.pslide__img) { height: auto; object-fit: initial; will-change: transform; }
-  .pshow.is-live .pslide__frame, .pshow.is-live .pslide__info { will-change: transform, opacity; }
+  .pshow.is-live .pslide__info { will-change: transform, opacity; }
+  .pshow.is-live .pslide__view { will-change: opacity; }
   .pshow.is-live .pshow__nav { display: flex; position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); gap: 4px; align-items: center; z-index: 3; padding: 2px 10px; border-radius: 999px; background: var(--nav-bg); border: 1px solid var(--line); backdrop-filter: blur(12px); }
   .pshow__nav button { position: relative; width: 46px; height: 32px; transition: width 0.45s var(--ease); }
   .pshow__nav button::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: rgba(var(--fg), 0.26); transition: background 0.3s; }

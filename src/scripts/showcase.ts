@@ -44,6 +44,10 @@ export const slideState = (p: number, i: number, n: number): SlideState => {
   };
 };
 
+/** How open the laptop lid is (0 closed, 1 open): it opens while the stage scrolls into view, before it gets pinned. */
+export const lidOpen = (blockTop: number, viewportHeight: number): number =>
+  smoothstep(0.78 * viewportHeight, 0.06 * viewportHeight, blockTop);
+
 /** Index of the most visible slide at progress `p` (the first wins ties). */
 export const activeSlide = (p: number, n: number): number => {
   let best = 0;
@@ -75,7 +79,7 @@ export function initShowcase(): () => void {
   const slides = Array.from(root.querySelectorAll<HTMLElement>('.pslide'));
   const n = slides.length;
   const pick = (cls: string) => slides.map((s) => s.querySelector<HTMLElement>(cls));
-  const frames = pick('.pslide__frame');
+  const lids = pick('.lap__lid');
   const infos = pick('.pslide__info');
   const views = pick('.pslide__view');
   const imgs = pick('.pslide__img');
@@ -87,6 +91,8 @@ export function initShowcase(): () => void {
   let live = false;
   let cur = 0;
   let target = 0;
+  let openCur = 0;
+  let openTarget = 0;
   let raf = 0;
   let pan: number[] = [];
   let lastBest = -1;
@@ -97,17 +103,19 @@ export function initShowcase(): () => void {
   };
   const progress = () => scrollProgress(root.getBoundingClientRect().top, root.offsetHeight - innerHeight);
 
-  const render = (p: number) => {
+  const currentOpen = () => lidOpen(root.getBoundingClientRect().top, innerHeight);
+
+  const render = (p: number, open: number) => {
     for (let i = 0; i < n; i++) {
       const st = slideState(p, i, n);
-      const frame = frames[i];
+      const view = views[i];
+      const lid = lids[i];
       const info = infos[i];
       const img = imgs[i];
       const slide = slides[i];
-      if (frame) {
-        frame.style.opacity = st.visibility.toFixed(3);
-        frame.style.transform = `perspective(1400px) translate3d(0,${st.frameY.toFixed(1)}px,0) rotateX(${st.frameRotate.toFixed(2)}deg) scale(${st.frameScale.toFixed(4)})`;
-      }
+      // The laptop stays; only the screen content changes. The first screen lights up as the lid opens.
+      if (view) view.style.opacity = (st.visibility * (i === 0 ? smoothstep(0.35, 0.85, open) : 1)).toFixed(3);
+      if (lid && i === 0) lid.style.transform = `perspective(1700px) rotateX(${(-(1 - open) * 84).toFixed(2)}deg)`;
       if (info) {
         info.style.opacity = st.infoOpacity.toFixed(3);
         info.style.transform = `translate3d(0,${st.infoY.toFixed(1)}px,0)`;
@@ -130,11 +138,15 @@ export function initShowcase(): () => void {
     const d = target - cur;
     if (Math.abs(d) < 0.0003) cur = target;
     else cur += d * 0.11;
-    render(cur);
-    if (cur !== target) raf = requestAnimationFrame(tick);
+    const od = openTarget - openCur;
+    if (Math.abs(od) < 0.001) openCur = openTarget;
+    else openCur += od * 0.14;
+    render(cur, openCur);
+    if (cur !== target || openCur !== openTarget) raf = requestAnimationFrame(tick);
   };
   const kick = () => {
     target = progress();
+    openTarget = currentOpen();
     if (!raf) raf = requestAnimationFrame(tick);
   };
   const remeasure = () => {
@@ -152,7 +164,8 @@ export function initShowcase(): () => void {
       measure();
       lastBest = -1;
       cur = target = progress();
-      render(cur);
+      openCur = openTarget = currentOpen();
+      render(cur, openCur);
       addEventListener('scroll', kick, { passive: true, signal });
       addEventListener('resize', remeasure, { signal });
       // Images load lazily: the pan distance is only known once they are decoded.
@@ -178,7 +191,8 @@ export function initShowcase(): () => void {
       slides.forEach((s, i) => {
         s.removeAttribute('inert');
         s.style.visibility = '';
-        frames[i]?.removeAttribute('style');
+        views[i]?.removeAttribute('style');
+        lids[i]?.removeAttribute('style');
         infos[i]?.removeAttribute('style');
         imgs[i]?.removeAttribute('style');
       });

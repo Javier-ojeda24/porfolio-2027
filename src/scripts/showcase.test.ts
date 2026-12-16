@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeSlide, progressForSlide, scrollProgress, slideLocal, slideState, smoothstep } from './showcase';
+import { activeSlide, lidOpen, progressForSlide, scrollProgress, slideLocal, slideState, smoothstep } from './showcase';
 
 describe('smoothstep', () => {
   it('clamps outside the range', () => {
@@ -92,5 +92,26 @@ describe('scrollProgress', () => {
   it('is 0 when there is nothing to scroll', () => {
     expect(scrollProgress(-10, 0)).toBe(0);
     expect(scrollProgress(-10, -4)).toBe(0);
+  });
+});
+
+describe('lidOpen', () => {
+  const vh = 900;
+  it('is closed while the stage is still below the fold', () => {
+    expect(lidOpen(vh, vh)).toBe(0);
+    expect(lidOpen(0.78 * vh, vh)).toBe(0);
+  });
+  it('is fully open once the stage reaches the top (when it gets pinned)', () => {
+    expect(lidOpen(0, vh)).toBe(1);
+    expect(lidOpen(-500, vh)).toBe(1);
+  });
+  it('opens monotonically while scrolling in', () => {
+    const a = lidOpen(0.6 * vh, vh);
+    const b = lidOpen(0.4 * vh, vh);
+    const c = lidOpen(0.2 * vh, vh);
+    expect(a).toBeGreaterThan(0);
+    expect(b).toBeGreaterThan(a);
+    expect(c).toBeGreaterThan(b);
+    expect(c).toBeLessThanOrEqual(1);
   });
 });
