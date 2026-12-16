@@ -12,7 +12,25 @@ let mounting: Promise<void> | null = null;
 
 const BOX_ID = 'hero-ask';
 const prefersReducedMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const loadChat = (): Promise<typeof import('../components/chat/mount')> => import('../components/chat/mount');
+/* Dev only. Astro installs the React Refresh preamble just on pages that render a React island; this page loads React
+   by hand on the first question, so without it the dev server throws "can't detect preamble" and the chat never
+   answers. Production builds skip this block entirely. */
+async function installDevPreamble(): Promise<void> {
+  if (!import.meta.env.DEV) return;
+  const w = window as unknown as Record<string, unknown>;
+  if (w.__vite_plugin_react_preamble_installed__) return;
+  const url = '/@react-refresh';
+  const runtime = (await import(/* @vite-ignore */ url)) as { default: { injectIntoGlobalHook: (win: Window) => void } };
+  runtime.default.injectIntoGlobalHook(window);
+  w.$RefreshReg$ = () => {};
+  w.$RefreshSig$ = () => (type: unknown) => type;
+  w.__vite_plugin_react_preamble_installed__ = true;
+}
+
+const loadChat = async (): Promise<typeof import('../components/chat/mount')> => {
+  await installDevPreamble();
+  return import('../components/chat/mount');
+};
 
 /** Mounts the conversation once. Later calls reuse the same promise. */
 function ensureChat(): Promise<void> {
