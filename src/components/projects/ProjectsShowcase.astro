@@ -1,0 +1,165 @@
+---
+import { Picture } from 'astro:assets';
+import { pick, sectionIds, type Locale } from '../../lib/l10n';
+import { projects, projectsCopy as t } from '../../data/projects';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const total = projects.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="sec projects" id={sectionIds.projects}>
+  <div class="wrap">
+    <header class="head head--c rv">
+      <p class="eyebrow">{pick(t.eyebrow, locale)}</p>
+      <h2 class="disp h2">{pick(t.title, locale)}</h2>
+      <p class="lead">{pick(t.lead, locale)}</p>
+    </header>
+  </div>
+
+  <div class="pshow" data-pshow style={`--n:${total}`}>
+    <div class="pshow__pin">
+      {
+        projects.map((p, i) => (
+          <article
+            class="pslide"
+            aria-roledescription="slide"
+            aria-label={pick(t.slideLabel(i + 1, total, p.name), locale)}
+          >
+            <div class="pslide__info">
+              <p class="pslide__n" aria-hidden="true">
+                <b>{pad(i + 1)}</b> / {pad(total)}
+              </p>
+              <p class="proj__tag">{pick(p.tag, locale)}</p>
+              <h3>{p.name}</h3>
+              <p class="proj__d">{pick(p.description, locale)}</p>
+              {p.result && (
+                <p class="proj__res">
+                  <b>{p.result.value}</b> {pick(p.result.label, locale)}
+                </p>
+              )}
+              <ul class="pstack" aria-label={locale === 'es' ? 'Tecnologías' : 'Technologies'}>
+                {p.tech.map((x) => (
+                  <li>{typeof x === 'string' ? x : pick(x, locale)}</li>
+                ))}
+              </ul>
+              <div class="proj__act">
+                <a
+                  class="btn btn--a btn--sm"
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={pick(t.visitLabel(p.name), locale)}
+                >
+                  {pick(t.visit, locale)}
+                </a>
+                <button class="btn btn--g btn--sm" type="button" data-ask={p.askId}>
+                  {pick(t.ask, locale)}
+                </button>
+              </div>
+            </div>
+            <figure class="pslide__frame">
+              <div class="shot__bar" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+                <span class="shot__url">{p.host}</span>
+              </div>
+              <div class="pslide__view">
+                <Picture
+                  src={p.image}
+                  alt={pick(p.alt, locale)}
+                  formats={['avif']}
+                  fallbackFormat="webp"
+                  widths={[640, 960, 1440]}
+                  sizes="(min-width: 901px) 760px, calc(100vw - 36px)"
+                  quality={55}
+                  loading="lazy"
+                  decoding="async"
+                  class="pslide__img"
+                  pictureAttributes={{ class: 'pslide__pic' }}
+                />
+              </div>
+            </figure>
+          </article>
+        ))
+      }
+      <div class="pshow__nav" role="group" aria-label={pick(t.navLabel, locale)}>
+        {
+          projects.map((p, i) => (
+            <button
+              type="button"
+              data-go={i}
+              aria-label={pick(t.goLabel(i + 1, p.name), locale)}
+              aria-current={i === 0 ? 'true' : undefined}
+            />
+          ))
+        }
+      </div>
+      <div class="pshow__hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14m0 0 6-6m-6 6-6-6"></path>
+        </svg>
+        <span>{pick(t.hint, locale)}</span>
+      </div>
+      <div class="pshow__bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="pnote rv">{pick(t.note, locale)}</p>
+  </div>
+</section>
+
+<style>
+  .projects { overflow: clip; padding-bottom: 0; }
+  .pshow { position: relative; --n: 3; margin-top: clamp(10px, 2vw, 30px); }
+  .pslide { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.42fr); gap: clamp(24px, 4vw, 64px); align-items: center; width: min(100% - var(--pad) * 2, var(--max)); margin: 0 auto clamp(56px, 8vw, 96px); }
+  .pslide__info { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .pslide__n { margin: 0; font-family: var(--disp); font-weight: 800; font-size: 15px; letter-spacing: 0.14em; color: var(--mut); }
+  .pslide__n b { font-size: 38px; letter-spacing: 0; color: var(--at); margin-right: 6px; font-weight: 800; }
+  .proj__tag { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--at); font-weight: 700; margin: 0; }
+  .pslide h3 { margin: 0; font-family: var(--disp); font-weight: 800; text-transform: uppercase; font-size: clamp(40px, 4.8vw, 72px); line-height: 0.92; }
+  .proj__d { margin: 0; color: var(--mut); font-size: clamp(15px, 1.25vw, 17.5px); max-width: 46ch; }
+  .proj__res { display: inline-flex; align-items: baseline; gap: 8px; margin: 0; font-weight: 700; }
+  .proj__res b { font-family: var(--disp); font-size: 38px; line-height: 1; color: var(--at); }
+  .pstack { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 6px 0 0; list-style: none; }
+  .pstack li { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: rgba(var(--fg), 0.06); border: 1px solid var(--line); color: rgba(var(--fg), 0.82); }
+  .proj__act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .pslide__frame { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line2); background: var(--k1); box-shadow: 0 40px 90px -34px var(--shadow), 0 0 0 1px rgba(var(--glow), 0.08); transform-origin: 50% 60%; }
+  .shot__bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--k3); border-bottom: 1px solid var(--line); }
+  .shot__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(var(--fg), 0.22); }
+  .shot__url { flex: 1; margin-left: 10px; padding: 4px 12px; border-radius: 999px; background: rgba(var(--fg), 0.06); font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pslide__view { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--k1); }
+  .projects :global(.pslide__pic) { display: contents; }
+  .projects :global(.pslide__img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .pshow__nav, .pshow__bar, .pshow__hint { display: none; }
+  .pnote { text-align: center; font-size: 13px; color: var(--mut); margin: 24px 0 clamp(60px, 8vw, 110px); }
+
+  /* live mode (desktop, motion allowed): the stage is pinned while the page scrolls */
+  .pshow.is-live { height: calc(100vh + var(--n) * 115vh); }
+  .pshow.is-live .pshow__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .pshow.is-live .pshow__pin::before { content: ''; position: absolute; right: -10%; top: 12%; width: 70%; height: 76%; background: radial-gradient(50% 50% at 50% 50%, rgba(var(--glow), 0.16), transparent 70%); pointer-events: none; }
+  .pshow.is-live .pslide { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: 0 auto; padding: calc(var(--navh) + 2vh) 0 10vh; align-content: center; }
+  .pshow.is-live .pslide__view { aspect-ratio: auto; height: min(60vh, 640px); }
+  .pshow.is-live :global(.pslide__img) { height: auto; object-fit: initial; will-change: transform; }
+  .pshow.is-live .pslide__frame, .pshow.is-live .pslide__info { will-change: transform, opacity; }
+  .pshow.is-live .pshow__nav { display: flex; position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); gap: 4px; align-items: center; z-index: 3; padding: 2px 10px; border-radius: 999px; background: var(--nav-bg); border: 1px solid var(--line); backdrop-filter: blur(12px); }
+  .pshow__nav button { position: relative; width: 46px; height: 32px; transition: width 0.45s var(--ease); }
+  .pshow__nav button::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 999px; background: rgba(var(--fg), 0.26); transition: background 0.3s; }
+  .pshow__nav button[aria-current='true'] { width: 78px; }
+  .pshow__nav button[aria-current='true']::after { background: var(--a); }
+  .pshow.is-live .pshow__bar { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(var(--fg), 0.08); }
+  .pshow__bar i { display: block; height: 100%; background: var(--a); transform-origin: 0 50%; transform: scaleX(0); }
+  .pshow.is-live .pshow__hint { display: flex; align-items: center; gap: 8px; position: absolute; left: max(var(--pad), calc((100% - var(--max)) / 2)); bottom: 3.6vh; font-size: 13px; color: var(--mut); transition: opacity 0.4s; z-index: 3; }
+  .pshow__hint svg { width: 16px; height: 16px; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(5px); } }
+  @media (max-width: 900px) {
+    .pslide { grid-template-columns: 1fr; }
+    .pslide__frame { order: -1; }
+  }
+</style>
