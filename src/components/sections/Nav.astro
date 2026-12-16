@@ -1,0 +1,95 @@
+---
+import { homePath, locales, pick, sectionIds, type Locale } from '../../lib/l10n';
+import { langLabels, nav, sectionLinks } from '../../data/sections/nav';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="logo" href={`#${sectionIds.top}`} aria-label={pick(nav.logoLabel, locale)}>Javier<b>.</b>Ojeda</a>
+    <nav class="nav__links" id="nav-links" aria-label={pick(nav.linksLabel, locale)}>
+      {sectionLinks.map((l) => <a href={`#${l.id}`}>{pick(l.label, locale)}</a>)}
+    </nav>
+    <div class="tools">
+      <div class="langsw" role="group" aria-label={pick(nav.langGroupLabel, locale)}>
+        {
+          locales.map((l) => (
+            <a data-lang-link={l} hreflang={l} lang={l} href={homePath(l)} aria-label={langLabels[l]} aria-current={l === locale ? 'page' : undefined}>
+              {l.toUpperCase()}
+            </a>
+          ))
+        }
+      </div>
+      <button type="button" class="iconbtn" data-theme-toggle aria-label={pick(nav.themeLabel, locale)} title={pick(nav.themeLabel, locale)}>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"></path></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg>
+      </button>
+    </div>
+    <a class="btn btn--a btn--sm nav__cta" href={`#${sectionIds.chat}`}>{pick(nav.cta, locale)}</a>
+    <button type="button" class="nav__burger" id="burger" aria-label={pick(nav.menu, locale)} aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+  </div>
+</header>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; height: var(--navh); z-index: 50; background: var(--nav-bg); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); animation: navin 0.9s var(--ease) both; }
+  @keyframes navin { from { translate: 0 -100%; opacity: 0; } }
+  .nav__in { height: 100%; width: min(100% - var(--pad) * 2, 1440px); margin-inline: auto; display: flex; align-items: center; gap: 18px; }
+  .logo { display: inline-block; padding: 8px 0; font-family: var(--disp); font-weight: 800; font-size: 24px; text-transform: uppercase; text-decoration: none; letter-spacing: 0.02em; }
+  .logo b { color: var(--at); }
+  .nav__links { display: flex; gap: 2px; margin-inline: auto; }
+  .nav__links a { padding: 11px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: rgba(var(--fg), 0.78); text-decoration: none; transition: color 0.2s, background 0.2s; }
+  .nav__links a:hover { color: var(--hi); background: rgba(var(--fg), 0.07); }
+  .nav__burger { display: none; place-items: center; align-content: center; row-gap: 5px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); background: rgba(var(--fg), 0.05); flex: none; }
+  .nav__burger span { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.35s var(--ease), opacity 0.2s; }
+  .nav:global(.is-open) .nav__burger span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .nav:global(.is-open) .nav__burger span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .tools { display: flex; align-items: center; gap: 8px; }
+  .langsw { display: flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(var(--fg), 0.05); }
+  .langsw a { display: grid; place-items: center; min-width: 44px; min-height: 42px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--mut); text-decoration: none; transition: background 0.25s, color 0.25s; }
+  .langsw a:hover { color: var(--hi); }
+  .langsw a[aria-current='page'] { background: var(--a); color: var(--a-ink); }
+  .iconbtn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line2); display: grid; place-items: center; background: rgba(var(--fg), 0.05); transition: background 0.25s, transform 0.4s var(--ease); }
+  .iconbtn:hover { background: rgba(var(--fg), 0.13); transform: rotate(18deg); }
+  .iconbtn svg { width: 20px; height: 20px; }
+  .iconbtn .moon { display: none; }
+  :global(html[data-theme='light']) .iconbtn .sun { display: none; }
+  :global(html[data-theme='light']) .iconbtn .moon { display: block; }
+
+  @media (max-width: 1020px) {
+    .tools { margin-left: auto; }
+    .nav__burger { display: grid; }
+    .nav__links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 2px; margin: 0; padding: 10px var(--pad) 18px; background: var(--k0); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line); }
+    .nav:global(.is-open) .nav__links { display: flex; }
+    .nav__links a { padding: 15px 12px; font-size: 17px; border-radius: 12px; }
+  }
+  @media (max-width: 700px) { .nav__cta { display: none; } }
+  @media (max-width: 520px) { .logo { font-size: 20px; } .nav__in { gap: 10px; } }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.nav');
+  const burger = document.getElementById('burger');
+  if (nav && burger) {
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    };
+    burger.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    document.getElementById('nav-links')?.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setOpen(false);
+        burger.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1021px)').addEventListener('change', (m) => {
+      if (m.matches) setOpen(false);
+    });
+  }
+</script>

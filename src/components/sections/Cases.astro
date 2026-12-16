@@ -1,0 +1,87 @@
+---
+import { pick, sectionIds, type Locale } from '../../lib/l10n';
+import { cases, casesHead, filters } from '../../data/sections/cases';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section class="sec cases" id={sectionIds.cases}>
+  <div class="wrap">
+    <header class="head head--c rv">
+      <p class="eyebrow">{pick(casesHead.eyebrow, locale)}</p>
+      <h2 class="disp h2">{pick(casesHead.title, locale)}</h2>
+      <p class="lead">{pick(casesHead.lead, locale)}</p>
+    </header>
+    <div class="seg glass" role="group" aria-label={pick(casesHead.filterLabel, locale)} data-filter>
+      {filters.map((f) => <button type="button" aria-pressed={f.id === 'all' ? 'true' : 'false'} data-f={f.id} data-desc={pick(f.desc, locale)}>{pick(f.label, locale)}</button>)}
+    </div>
+    <p class="seg__desc" data-desc-out aria-live="polite">{pick(filters[0]!.desc, locale)}</p>
+
+    <div class="grid" data-grid>
+      {
+        cases.map((c) => (
+          <article class="case rv tilt" data-t={c.tags.join(' ')}>
+            <p class="case__tag">{pick(c.tag, locale)}</p>
+            <p class="case__num" set:html={pick(c.num, locale)} />
+            <h3>{pick(c.title, locale)}</h3>
+            <p class="d">{pick(c.text, locale)}</p>
+            <div class="stack">{c.stack.map((s) => <span>{pick(s, locale)}</span>)}</div>
+            <button class="btn btn--g btn--sm case__ask" type="button" data-ask={c.ask}>{pick(casesHead.ask, locale)}</button>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cases { overflow: hidden; }
+  .seg { display: flex; gap: 4px; padding: 5px; border-radius: 999px; width: fit-content; max-width: 100%; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg button { flex: none; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 700; font-size: 15px; color: rgba(var(--fg), 0.72); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .seg button:hover { color: var(--hi); }
+  .seg button[aria-pressed='true'] { background: var(--a); color: var(--a-ink); box-shadow: 0 8px 26px -8px rgba(var(--glow), 0.8); }
+  .seg__desc { text-align: center; margin: 16px 0 0; color: var(--mut); min-height: 1.6em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(24px, 3vw, 40px); }
+  .case { position: relative; display: flex; flex-direction: column; background: var(--k2); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; gap: 14px; transition: border-color 0.3s, box-shadow 0.4s; }
+  .case:hover { border-color: var(--line2); box-shadow: 0 26px 50px -24px var(--shadow); }
+  .case[hidden] { display: none; }
+  .case__tag { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--at); font-weight: 700; margin: 0; }
+  .case__num { font-family: var(--disp); font-weight: 800; font-size: clamp(56px, 5.4vw, 82px); line-height: 0.9; margin: 0; }
+  .case__num :global(small) { font-size: 0.45em; color: var(--mut); font-weight: 600; display: block; letter-spacing: 0.02em; margin-top: 6px; font-family: var(--body); }
+  .case h3 { margin: 0; font-size: 21px; line-height: 1.2; }
+  .case p.d { margin: 0; color: var(--mut); font-size: 15px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .stack span { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: rgba(var(--fg), 0.06); border: 1px solid var(--line); color: rgba(var(--fg), 0.82); }
+  .case__ask { align-self: flex-start; margin-top: 4px; }
+  @media (max-width: 1020px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const seg = document.querySelector<HTMLElement>('[data-filter]');
+  const out = document.querySelector<HTMLElement>('[data-desc-out]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-grid] .case'));
+  if (seg && out) {
+    seg.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('button');
+      if (!b) return;
+      seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      out.textContent = b.dataset.desc ?? '';
+      const f = b.dataset.f;
+      cards.forEach((c) => {
+        c.hidden = !(f === 'all' || (c.dataset.t ?? '').split(' ').includes(f ?? ''));
+      });
+      const visible = cards.filter((c) => !c.hidden);
+      visible.forEach((c) => c.classList.remove('in'));
+      void seg.offsetWidth;
+      visible.forEach((c, i) => {
+        c.style.setProperty('--d', `${i * 70}ms`);
+        requestAnimationFrame(() => c.classList.add('in'));
+      });
+    });
+  }
+</script>

@@ -1,0 +1,59 @@
+import type { L10n } from '../../lib/l10n';
+
+const t = (v: string): L10n => ({ es: v, en: v });
+
+export const experienceHead = {
+  eyebrow: { es: 'Experiencia', en: 'Experience' },
+  /** Trusted HTML (line break). */
+  title: { es: 'Tres equipos,<br>un mismo criterio.', en: 'Three teams,<br>one standard.' },
+  details: { es: 'Ver detalle en el chat', en: 'See details in the chat' },
+  current: { es: 'actual', en: 'current' },
+} satisfies Record<string, L10n>;
+
+export interface Job {
+  current?: boolean;
+  when: L10n;
+  company: string;
+  where: L10n;
+  bullets: L10n[];
+  ask: string;
+}
+
+export const jobs: Job[] = [
+  {
+    current: true,
+    when: { es: 'Ago 2025 – Presente', en: 'Aug 2025 – Present' },
+    company: 'Fiserv',
+    where: t('Frontend Developer · Buenos Aires'),
+    bullets: [
+      { es: 'Desarrollo frontend de una app fintech para el ecosistema Mastercard.', en: 'Frontend development of a fintech app for the Mastercard ecosystem.' },
+      { es: 'Gestión de tarjetas en tiempo real: dar de baja, denunciar, pausar y deshabilitar.', en: 'Real-time card management: block, report, pause and disable.' },
+      { es: 'Chatbot con IA que redujo la carga del equipo de soporte.', en: "AI chatbot that reduced the support team's load." },
+      { es: 'React Native para iOS y Android y componentes Next.js con SSR.', en: 'React Native for iOS and Android and Next.js components with SSR.' },
+    ],
+    ask: 'fiserv',
+  },
+  {
+    when: { es: 'Ago 2023 – Ago 2025', en: 'Aug 2023 – Aug 2025' },
+    company: 'Roots',
+    where: { es: 'Frontend Developer · Remoto', en: 'Frontend Developer · Remote' },
+    bullets: [
+      { es: 'Arquitectura y desarrollo integral (frontend y backend) de una plataforma fintech escalable.', en: 'End-to-end architecture and development (frontend and backend) of a scalable fintech platform.' },
+      { es: 'Magneto HR, red social profesional con Next.js, Node.js y WebSockets: chat y notificaciones en tiempo real.', en: 'Magneto HR, a professional social network with Next.js, Node.js and WebSockets: live chat and real-time notifications.' },
+      { es: 'E-commerce Vogue El Salvador desde cero (+150% ventas) y panel administrativo (+60% de eficiencia).', en: 'Vogue El Salvador, an e-commerce store from scratch (+150% sales), and an admin panel (+60% efficiency).' },
+      { es: 'APIs REST con PostgreSQL, aplicando Clean Code y principios SOLID.', en: 'REST APIs with PostgreSQL, applying Clean Code and SOLID principles.' },
+    ],
+    ask: 'roots',
+  },
+  {
+    when: { es: 'Jul 2022 – Ago 2023', en: 'Jul 2022 – Aug 2023' },
+    company: 'TSG-SYSTEM',
+    where: t('Frontend Developer · Buenos Aires'),
+    bullets: [
+      { es: 'Migración completa (frontend y backend) de un sistema de escritorio a web: −70% en tiempos de procesamiento.', en: 'Complete migration (frontend and backend) of a desktop system to the web: −70% processing time.' },
+      { es: 'Backend con Node.js y base de datos estructurada para grandes volúmenes de datos.', en: 'Node.js backend and a structured database for large volumes of data.' },
+      { es: 'Redux y refactorización completa a TypeScript.', en: 'Redux and a complete refactor to TypeScript.' },
+    ],
+    ask: 'tsg',
+  },
+];

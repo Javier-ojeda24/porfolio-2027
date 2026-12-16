@@ -1,0 +1,35 @@
+---
+import { contact, whatsappUrl } from '../../i18n/ui';
+import { pick, sectionIds, type Locale } from '../../lib/l10n';
+import { contactCopy } from '../../data/sections/contact';
+import { cvLabel, cvText } from '../../data/sections/nav';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section class="contact" id={sectionIds.contact} aria-labelledby="contacto-t">
+  <div class="wrap">
+    <p class="eyebrow rv">{pick(contactCopy.eyebrow, locale)}</p>
+    <h2 class="disp disc rv" id="contacto-t">{pick(contactCopy.title, locale)}</h2>
+    <p class="lead rv" style="margin-inline:auto">{pick(contactCopy.lead, locale)}</p>
+    <div class="contact__links rv">
+      <a class="btn btn--a" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a class="btn btn--g" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn--g" href={contact.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn--g" href={contact.cv} download={contact.cvFileName} aria-label={pick(cvLabel, locale)}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"></path></svg><span>{pick(cvText, locale)}</span>
+      </a>
+      <a class="btn btn--g" href={whatsappUrl(locale)} target="_blank" rel="noopener" aria-label={pick(contactCopy.whatsappLabel, locale)}>{pick(contactCopy.whatsappText, locale)}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact { position: relative; overflow: hidden; padding: clamp(70px, 8vw, 120px) 0 clamp(60px, 7vw, 96px); text-align: center; isolation: isolate; }
+  .contact::after { content: ''; position: absolute; left: 50%; top: 70%; width: 240%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; z-index: -1; background: var(--k0); box-shadow: 0 -1.5px 0 var(--arc), 0 -14px 40px -6px rgba(var(--glow), 0.9), 0 -70px 140px -20px rgba(var(--glow), 0.5); }
+  .contact .disc { font-size: clamp(60px, 10vw, 150px); }
+  .contact__links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
+</style>

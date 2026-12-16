@@ -1,0 +1,29 @@
+import type { L10n } from '../../lib/l10n';
+import { sectionIds } from '../../lib/l10n';
+
+/** Section links shared by the navigation bar and the footer. */
+export const sectionLinks: { id: string; label: L10n }[] = [
+  { id: sectionIds.cases, label: { es: 'Casos', en: 'Cases' } },
+  { id: sectionIds.projects, label: { es: 'Proyectos', en: 'Projects' } },
+  { id: sectionIds.chat, label: { es: 'Preguntale al perfil', en: 'Ask the profile' } },
+  { id: sectionIds.experience, label: { es: 'Experiencia', en: 'Experience' } },
+  { id: sectionIds.stack, label: { es: 'Stack', en: 'Stack' } },
+  { id: sectionIds.contact, label: { es: 'Contacto', en: 'Contact' } },
+];
+
+export const nav = {
+  logoLabel: { es: 'Javier Ojeda, inicio', en: 'Javier Ojeda, home' },
+  linksLabel: { es: 'Principal', en: 'Main' },
+  langGroupLabel: { es: 'Idioma', en: 'Language' },
+  themeLabel: { es: 'Cambiar a modo claro', en: 'Switch to light mode' },
+  cta: { es: 'Preguntale a mi perfil', en: 'Ask my profile' },
+  menu: { es: 'Menú', en: 'Menu' },
+} satisfies Record<string, L10n>;
+
+export const langLabels = { es: 'Español', en: 'English' } as const;
+
+export const cvLabel: L10n = {
+  es: 'Descargar CV en PDF (español)',
+  en: 'Download CV as PDF (Spanish)',
+};
+export const cvText: L10n = { es: 'Descargar CV', en: 'Download CV' };

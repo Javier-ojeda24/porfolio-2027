@@ -1,0 +1,43 @@
+---
+import { pick, sectionIds, type Locale } from '../../lib/l10n';
+import { skillGroups, stackHead } from '../../data/sections/stack';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section class="sec skills" id={sectionIds.stack}>
+  <div class="wrap">
+    <header class="head rv">
+      <p class="eyebrow">{pick(stackHead.eyebrow, locale)}</p>
+      <h2 class="disp h2">{pick(stackHead.title, locale)}</h2>
+      <p class="lead">{pick(stackHead.lead, locale)}</p>
+    </header>
+    <div class="sk">
+      {
+        skillGroups.map((g) => (
+          <div class="rv">
+            <h3>{pick(g.title, locale)}</h3>
+            <p>{g.items.map((s) => <span>{pick(s, locale)}</span>)}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills { background: var(--sk-bg); color: var(--sk-fg); }
+  .skills .lead { color: var(--sk-mut); }
+  .skills .eyebrow { color: var(--sk-acc); }
+  .sk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: clamp(28px, 4vw, 48px); }
+  .sk div { background: var(--sk-card); border-radius: 20px; padding: 24px; border: 1px solid rgba(128, 140, 136, 0.18); }
+  .sk h3 { margin: 0 0 12px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sk-mut); }
+  .sk p { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.7; }
+  .sk p span { display: inline-block; margin: 0 4px 4px 0; padding: 3px 11px; border-radius: 999px; background: var(--sk-fg); color: var(--sk-card); font-size: 14px; font-weight: 600; transition: transform 0.3s var(--ease); }
+  .sk p span:hover { transform: translateY(-2px) scale(1.04); }
+  @media (max-width: 1020px) { .sk { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .sk { grid-template-columns: 1fr; } }
+</style>

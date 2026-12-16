@@ -1,0 +1,37 @@
+---
+import { pick, type Locale } from '../../lib/l10n';
+import { metrics, metricsLabel, metricsNote } from '../../data/sections/metrics';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<div class="metrics">
+  <div class="wrap">
+    <ul aria-label={pick(metricsLabel, locale)}>
+      {
+        metrics.map((m) => (
+          <li class="rv tilt">
+            <b><span data-count={m.count} data-sign={m.sign}>{m.sign}{m.count}</span><small>%</small></b>
+            <span class="t">{pick(m.text, locale)}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="metrics__note">{pick(metricsNote, locale)}</p>
+  </div>
+</div>
+
+<style>
+  .metrics { position: relative; z-index: 3; padding: 6px 0 0; }
+  .metrics ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .metrics li { position: relative; overflow: hidden; padding: 24px 22px; border-radius: 20px; background: var(--k2); border: 1px solid var(--line); }
+  .metrics li::before { content: ''; position: absolute; left: 12%; right: 12%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--glow), 0.9), transparent); }
+  .metrics b { display: block; font-family: var(--disp); font-weight: 800; font-size: clamp(48px, 5.4vw, 78px); line-height: 0.9; color: var(--wh); font-variant-numeric: tabular-nums; }
+  .metrics b small { font-size: 0.5em; color: var(--at); margin-left: 2px; }
+  .metrics span.t { display: block; margin-top: 10px; font-size: 14px; color: var(--mut); line-height: 1.35; }
+  .metrics__note { font-size: 12.5px; color: var(--mut); margin: 14px 4px 0; }
+  @media (max-width: 1020px) { .metrics ul { grid-template-columns: repeat(2, 1fr); } }
+</style>

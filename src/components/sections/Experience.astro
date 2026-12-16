@@ -1,0 +1,47 @@
+---
+import { pick, sectionIds, type Locale } from '../../lib/l10n';
+import { experienceHead, jobs } from '../../data/sections/experience';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section class="sec exp" id={sectionIds.experience}>
+  <div class="wrap">
+    <header class="head rv">
+      <p class="eyebrow">{pick(experienceHead.eyebrow, locale)}</p>
+      <h2 class="disp h2" set:html={pick(experienceHead.title, locale)} />
+    </header>
+    <div class="exp__grid">
+      {
+        jobs.map((j) => (
+          <article class:list={['job', { 'job--now': j.current }, 'rv', 'tilt']}>
+            <p class="job__when">{pick(j.when, locale)}{j.current && <span class="job__cur"> · {pick(experienceHead.current, locale)}</span>}</p>
+            <h3>{j.company}</h3>
+            <p class="job__where">{pick(j.where, locale)}</p>
+            <ul>{j.bullets.map((b) => <li>{pick(b, locale)}</li>)}</ul>
+            <button class="btn btn--g btn--sm" type="button" data-ask={j.ask}>{pick(experienceHead.details, locale)}</button>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp { overflow: hidden; }
+  .exp__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .job { position: relative; border-radius: var(--r); padding: 28px; background: linear-gradient(180deg, var(--k2), var(--k1)); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+  .job::before { content: ''; position: absolute; left: 10%; right: 10%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--glow), 0.9), transparent); }
+  .job__when { font-size: 13px; color: var(--at); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin: 0; }
+  .job__cur { color: var(--wh); }
+  .job h3 { margin: 0; font-family: var(--disp); font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 3.3vw, 48px); line-height: 0.95; }
+  .job__where { margin: 0; color: var(--mut); font-size: 14px; }
+  .job ul { margin: 6px 0 0; padding-left: 1.1em; color: rgba(var(--fg), 0.86); font-size: 15px; }
+  .job li { margin: 0.5em 0; }
+  .job .btn { margin-top: auto; align-self: flex-start; }
+  @media (max-width: 1020px) { .exp__grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .exp__grid { grid-template-columns: 1fr; } }
+</style>
