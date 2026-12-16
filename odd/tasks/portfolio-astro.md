@@ -18,8 +18,8 @@ Repo: `C:/Users/richa/dev/javier-portfolio` · rama de trabajo: `feat/portfolio-
 
 ## Tasks
 
-- [ ] T1 · S2 S3 · inline · Andamio Astro + React + sitemap, git, rama de trabajo, `netlify.toml`, estructura de carpetas
-- [ ] T2 · S1 S4 S5 S9 · inline · Base: estilos globales y tokens, layout con `<head>` (SEO base, tema sin parpadeo), i18n (diccionarios, rutas `/es` `/en`, redirección de `/`), fuente local
+- [x] T1 · S2 S3 · inline · Andamio Astro + React + sitemap, git, rama de trabajo, `netlify.toml`, estructura de carpetas
+- [x] T2 · S1 S4 S5 S9 · inline · Base: estilos globales y tokens, layout con `<head>` (SEO base, tema sin parpadeo), i18n (diccionarios, rutas `/es` `/en`, redirección de `/`), fuente local
 - [ ] T3 · S1 S8 · writer · Secciones estáticas: nav (con menú móvil), hero (letras en el build), métricas, casos (con filtro), experiencia, stack, contacto, pie
 - [ ] T4 · S1 S5 S8 · writer · Proyectos: scroll fijado (4 proyectos) + pipeline de imágenes `astro:assets` (AVIF/WebP, responsive)
 - [ ] T5 · S2 S7 · writer · Chat: motor + base ES/EN en TypeScript con pruebas (vitest) e isla React del panel
@@ -34,4 +34,6 @@ Repo: `C:/Users/richa/dev/javier-portfolio` · rama de trabajo: `feat/portfolio-
 - L2 (usuario, tras el análisis): Framework → «Astro + isla React (recomendado)»; Hosting → «Netlify»; Chat → «Después, con el buscador actual».
 - L3 (usuario): ubicación del proyecto → «C:\Users\richa\dev\javier-portfolio (recomendado)» (fuera de OneDrive).
 - L4 (hecho): andamio generado con `pnpm create astro@latest` (Astro 7.5.2) + `astro add react sitemap` (React 19.3, @astrojs/react 7.1, @astrojs/sitemap 3.7).
+- L6 (hecho): T1 y T2 commiteados en `feat/portfolio-astro` (8f4dbc7 andamio, f4a21fc base). Tramo > 400 líneas: casi todo es `reference/` (boceto) y lockfile, no código nuevo; el límite de tramo se retoma en los siguientes commits.
+- L7 (hecho): contratos entre módulos en `odd/contracts.md`; T3-T6 se delegan en paralelo con carpetas disjuntas.
 - L5 (decisión previa del usuario, boceto): ante conflicto de datos manda el CV; Vogue = e-commerce de Roots; Magneto HR = red social de Roots; Café Ritual hecho en Roots; WhatsApp y GitHub confirmados.
