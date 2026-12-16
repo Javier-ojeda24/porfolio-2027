@@ -1,10 +1,13 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Locale } from '../../lib/l10n';
 import { takeFromQueue, drainAskQueue } from '../../chat/bridge';
-import { answerFor, greeting, isKbId, labelFor } from '../../chat/engine';
+import { answerFor, isKbId, labelFor } from '../../chat/engine';
 import { chatUi } from '../../chat/strings';
 import type { AnswerView, AskDetail, KbId } from '../../chat/types';
-import './chat-panel.css';
+import './chat-log.css';
+
+/* The conversation that lives inside the hero ask box. The input and the first suggestions are static HTML
+   (Hero.astro); this island only renders the messages and is mounted on the first question (see ask-bridge.ts). */
 
 interface Props {
   locale: Locale;
@@ -18,14 +21,11 @@ type Message =
 const TYPING_MS = 700;
 const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export default function ChatPanel({ locale }: Props) {
+export default function ChatLog({ locale }: Props) {
   const t = (k: keyof typeof chatUi): string => chatUi[k][locale];
-  const [messages, setMessages] = useState<Message[]>(() => [{ key: 0, kind: 'bot', entry: greeting(locale) }]);
-  const [started, setStarted] = useState(false);
-  const [hint, setHint] = useState('');
+  const [messages, setMessages] = useState<Message[]>([]);
 
   const logRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
   const busy = useRef(false);
   const nextKey = useRef(1);
   const timer = useRef<number | undefined>(undefined);
@@ -43,8 +43,6 @@ export default function ChatPanel({ locale }: Props) {
       return;
     }
     busy.current = true;
-    setStarted(true);
-    setHint('');
     const typingKey = nextKey.current++;
     shouldScroll.current = true;
     setMessages((m) => [...m, { key: nextKey.current++, kind: 'user', text }, { key: typingKey, kind: 'typing' }]);
@@ -65,7 +63,7 @@ export default function ChatPanel({ locale }: Props) {
     [run],
   );
 
-  // Queued questions (asked before hydration) + live questions from the bridge.
+  // Questions asked before this module finished loading (window.__askQueue) + live ones from the bridge.
   useEffect(() => {
     const onAsk = (ev: CustomEvent<AskDetail>): void => {
       takeFromQueue(window, ev.detail);
@@ -79,6 +77,15 @@ export default function ChatPanel({ locale }: Props) {
     };
   }, [ask]);
 
+  // Show the log (and hide the first suggestions) only while there is a conversation.
+  useEffect(() => {
+    const host = logRef.current?.closest<HTMLElement>('.hero-chat');
+    const box = document.getElementById('hero-ask');
+    const active = messages.length > 0;
+    if (host) host.hidden = !active;
+    box?.classList.toggle('is-chatting', active);
+  }, [messages.length]);
+
   // Scroll the log to the newest message (smooth unless reduced motion).
   useEffect(() => {
     if (!shouldScroll.current) return;
@@ -86,35 +93,16 @@ export default function ChatPanel({ locale }: Props) {
     const log = logRef.current;
     const last = log?.lastElementChild;
     if (!log || !(last instanceof HTMLElement)) return;
-    // A fresh user message scrolls to itself; a bot answer scrolls to its start.
     log.scrollTo({ top: last.offsetTop - 8, behavior: reducedMotion() ? 'auto' : 'smooth' });
   }, [messages]);
-
-  const onSubmit = (ev: FormEvent<HTMLFormElement>): void => {
-    ev.preventDefault();
-    const input = inputRef.current;
-    if (!input) return;
-    const v = input.value.trim();
-    if (!v) {
-      setHint(t('hint'));
-      input.focus();
-      return;
-    }
-    if (busy.current) return;
-    input.value = '';
-    ask({ text: v });
-    input.focus();
-  };
 
   const reset = (): void => {
     window.clearTimeout(timer.current);
     pending.current = [];
     busy.current = false;
     shouldScroll.current = false;
-    setStarted(false);
-    setHint('');
-    setMessages([{ key: nextKey.current++, kind: 'bot', entry: greeting(locale) }]);
-    inputRef.current?.focus();
+    setMessages([]);
+    document.getElementById('hero-q')?.focus({ preventScroll: true });
   };
 
   const chipAsk = (id: KbId): void => {
@@ -122,14 +110,14 @@ export default function ChatPanel({ locale }: Props) {
   };
 
   return (
-    <div className="panel glass chat-panel" id="chat-panel" data-started={started ? 'true' : undefined}>
-      <div className="panel__bar">
-        <span className="panel__dot" aria-hidden="true" />
-        <div className="panel__t">
+    <div className="chat-log">
+      <div className="chat-log__bar">
+        <span className="chat-log__dot" aria-hidden="true" />
+        <div className="chat-log__t">
           {t('bot')}
           <small>{t('subtitle')}</small>
         </div>
-        <button type="button" className="panel__reset" onClick={reset}>
+        <button type="button" className="chat-log__reset" onClick={reset}>
           {t('reset')}
         </button>
       </div>
@@ -186,21 +174,7 @@ export default function ChatPanel({ locale }: Props) {
           );
         })}
       </div>
-      <form className="form" onSubmit={onSubmit}>
-        <p className="hint" aria-live="polite">
-          {hint}
-        </p>
-        <div className="form__row">
-          <label className="sr" htmlFor="chat-q">
-            {t('inputLabel')}
-          </label>
-          <input id="chat-q" ref={inputRef} type="text" maxLength={280} autoComplete="off" placeholder={t('placeholder')} />
-          <button className="btn btn--a btn--sm" type="submit">
-            {t('send')}
-          </button>
-        </div>
-      </form>
-      <p className="foot-note">{t('note')}</p>
+      <p className="chat-log__note">{t('note')}</p>
     </div>
   );
 }

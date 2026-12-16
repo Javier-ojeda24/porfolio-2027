@@ -313,7 +313,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     label: 'What about salary, availability or languages?',
     kw: ['salary', 'pay', 'expectations', 'compensation', 'availability', 'available', 'english', 'english level', 'speak', 'spoken languages', 'language level', 'hobbies', 'hobby', 'age', 'family', 'references'],
     src: 'Not in the CV',
-    html: `<p>That is <strong>not in his CV</strong>, and I prefer not to make it up. What I can tell you is what is documented: experience, stack, achievements and education.</p>
+    html: `<p>That is <strong>not loaded yet</strong> in my knowledge base (we are still working on completing it) and I prefer not to make it up. What I can tell you is what is documented: experience, stack, achievements and education.</p>
 <p>For salary, availability, language level or references, the most direct route is to write to him: <a href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a> or via <a href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>.</p>`,
   },
 };
@@ -322,5 +322,5 @@ export const KB_GREETING_EN = {
   html: `<p>Hi, I'm the profile assistant for <strong>Javier Ojeda</strong>. I answer with what is in his CV: experience, projects, stack, achievements and how to contact him.</p><p>Pick a suggestion or type your own question.</p>`,
 };
 export const KB_FALLBACK_EN = {
-  html: `<p>I could not find that in Javier's CV, and I prefer not to make it up.</p><p>I can tell you about his <strong>experience</strong>, his <strong>achievements</strong>, his <strong>stack</strong>, his work in <strong>fintech</strong> or <strong>e-commerce</strong>, or how to <strong>contact him</strong>. Try one of these questions:</p>`,
+  html: `<p>I don't have an answer for that yet: <strong>we are still working</strong> on this knowledge base and filling it in.</p><p>In the meantime, ask about his <strong>experience</strong>, his <strong>achievements</strong>, his <strong>stack</strong>, his work in <strong>fintech</strong> or <strong>e-commerce</strong>, or <strong>write to Javier directly</strong>. Try one of these questions:</p>`,
 };

@@ -9,7 +9,6 @@ import Stack from '../../components/sections/Stack.astro';
 import Contact from '../../components/sections/Contact.astro';
 import Footer from '../../components/sections/Footer.astro';
 import ProjectsShowcase from '../../components/projects/ProjectsShowcase.astro';
-import ChatSection from '../../components/chat/ChatSection.astro';
 import { locales, type Locale } from '../../lib/l10n';
 
 export function getStaticPaths() {
@@ -26,7 +25,6 @@ const locale = Astro.params.lang as Locale;
     <Metrics locale={locale} />
     <Cases locale={locale} />
     <ProjectsShowcase locale={locale} />
-    <ChatSection locale={locale} />
     <Experience locale={locale} />
     <Stack locale={locale} />
   </main>

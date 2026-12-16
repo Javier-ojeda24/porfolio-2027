@@ -1,28 +1,68 @@
-/* Connects "ask the chat" triggers to the chat island (contracts.md §4):
-   [data-ask="<id>"], [data-hero-q="<id>"] and form[data-hero-form] (input#hero-q).
-   Each one scrolls to #preguntar, queues the question in window.__askQueue (the island hydrates lazily and
-   drains it on mount) and dispatches the window event 'profile:ask'. Uses event delegation, so it is safe to call twice. */
+/* Connects every "ask the profile" trigger to the conversation inside the hero ask box (contracts.md §4):
+   [data-ask="<id>"], [data-hero-q="<id>"], form[data-hero-form] (input#hero-q) and links to "#hero-ask".
+   Each question scrolls to the box, is queued in window.__askQueue and announced with the 'profile:ask' event.
+   The React conversation (src/components/chat/mount.tsx, ~86 KB gzip) is NOT part of the first load: it is fetched the
+   first time someone asks (or hovers / focuses the box, to hide the latency) and it drains the queue when it mounts.
+   Uses event delegation, so it is safe to call twice. */
 import { detailFromId, detailFromText, sendAsk } from '../chat/bridge';
 import type { AskDetail } from '../chat/types';
 
 let started = false;
+let mounting: Promise<void> | null = null;
 
+const BOX_ID = 'hero-ask';
 const prefersReducedMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loadChat = (): Promise<typeof import('../components/chat/mount')> => import('../components/chat/mount');
+
+/** Mounts the conversation once. Later calls reuse the same promise. */
+function ensureChat(): Promise<void> {
+  mounting ??= (async () => {
+    const host = document.getElementById('hero-chat');
+    if (!host) return;
+    const { mountChatLog } = await loadChat();
+    mountChatLog(host, document.documentElement.lang === 'en' ? 'en' : 'es');
+  })().catch((err) => {
+    mounting = null; // allow a retry on the next question
+    console.error('[chat]', err);
+  });
+  return mounting;
+}
+
+function scrollToBox(): void {
+  document.getElementById(BOX_ID)?.scrollIntoView({
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    block: 'center',
+  });
+}
 
 function ask(detail: AskDetail): void {
-  document.getElementById('preguntar')?.scrollIntoView({
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: 'start',
-  });
+  scrollToBox();
   sendAsk(window, detail);
+  void ensureChat();
 }
 
 export function initAskBridge(): void {
   if (started) return;
   started = true;
 
+  // Warm up the chunk as soon as someone shows interest in the box.
+  const box = document.getElementById(BOX_ID);
+  const warm = (): void => void loadChat();
+  box?.addEventListener('pointerenter', warm, { once: true });
+  box?.addEventListener('focusin', warm, { once: true });
+
   document.addEventListener('click', (ev) => {
     const target = ev.target instanceof Element ? ev.target : null;
+
+    // Links that point to the ask box ("Preguntale al perfil"): scroll there and focus the input.
+    const link = target?.closest<HTMLAnchorElement>(`a[href$="#${BOX_ID}"]`);
+    if (link) {
+      ev.preventDefault();
+      scrollToBox();
+      window.setTimeout(() => document.getElementById('hero-q')?.focus({ preventScroll: true }), prefersReducedMotion() ? 0 : 450);
+      return;
+    }
+
     const trigger = target?.closest<HTMLElement>('[data-ask], [data-hero-q]');
     if (!trigger) return;
     const detail = detailFromId(trigger.dataset.ask ?? trigger.dataset.heroQ);

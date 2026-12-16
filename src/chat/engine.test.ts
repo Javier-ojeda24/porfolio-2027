@@ -86,8 +86,10 @@ describe('entryFor / greeting / fallback / answerFor', () => {
   it('greeting and fallback are localized and have no label/src', () => {
     expect(greeting('es').html).toMatch(/Hola, soy el asistente/);
     expect(greeting('en').html).toMatch(/Hi, I'm the profile assistant/);
-    expect(fallback('es').html).toMatch(/No encontré esa información/);
-    expect(fallback('en').html).toMatch(/could not find that/);
+    expect(fallback('es').html).toMatch(/Todavía no tengo una respuesta/);
+    expect(fallback('es').html).toMatch(/seguimos trabajando/);
+    expect(fallback('en').html).toMatch(/don't have an answer for that yet/);
+    expect(fallback('en').html).toMatch(/still working/);
     expect(greeting('en').src).toBe('');
     expect(fallback('en').follow).toEqual(KB_FALLBACK.follow);
     expect(greeting('es').follow).toEqual(KB_GREETING.follow);
@@ -103,9 +105,9 @@ describe('entryFor / greeting / fallback / answerFor', () => {
 
   it('flow strings per language (bot name, source prefix, follow title)', () => {
     expect(chatUi.bot.es).toBe('Perfil de Javier');
-    expect(chatUi.srcPrefix.es).toBe('Fuente en el CV: ');
+    expect(chatUi.srcPrefix.es).toBe('Fuente: ');
     expect(chatUi.bot.en).toBe("Javier's profile");
-    expect(chatUi.srcPrefix.en).toBe('Source in the CV: ');
+    expect(chatUi.srcPrefix.en).toBe('Source: ');
     expect(chatUi.follow.en).toBe('Keep asking');
     expect(chatUi.user.es).toBe('Vos');
     expect(chatUi.user.en).toBe('You');

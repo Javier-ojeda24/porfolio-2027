@@ -22,7 +22,8 @@ export const sectionIds = {
   top: 'top',
   cases: 'casos',
   projects: 'proyectos',
-  chat: 'preguntar',
+  /** The ask box in the hero: it is also where the conversation happens. */
+  chat: 'hero-ask',
   experience: 'experiencia',
   stack: 'stack',
   contact: 'contacto',

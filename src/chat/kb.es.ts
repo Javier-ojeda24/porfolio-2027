@@ -361,7 +361,7 @@ export const KB: readonly KbEntry[] = [
     id: 'fuera',
     label: '¿Y salario, disponibilidad o idiomas?',
     kw: ['salario', 'sueldo', 'pretension', 'pretensiones', 'remuneracion', 'cobra', 'disponibilidad', 'disponible', 'ingles', 'idioma', 'idiomas', 'hobbies', 'hobby', 'edad', 'familia', 'referencias'],
-    html: `<p>Eso <strong>no figura en su CV</strong>, y prefiero no inventarlo. Lo que sí puedo decirte es lo que está documentado: experiencia, stack, logros y formación.</p>
+    html: `<p>Eso <strong>todavía no está cargado</strong> en mi base de datos (seguimos trabajando en completarla) y prefiero no inventarlo. Lo que sí puedo decirte es lo que está documentado: experiencia, stack, logros y formación.</p>
 <p>Para salario, disponibilidad, nivel de idiomas o referencias, lo más directo es escribirle: <a href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a> o por <a href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>.</p>`,
     src: 'No está en el CV',
     follow: ['contacto', 'logros', 'stack'],
@@ -377,7 +377,7 @@ export const KB_GREETING: SpecialEntry = {
 };
 export const KB_FALLBACK: SpecialEntry = {
   id: 'fallback',
-  html: `<p>No encontré esa información en el CV de Javier, y prefiero no inventarla.</p><p>Puedo contarte sobre su <strong>experiencia</strong>, sus <strong>logros</strong>, su <strong>stack</strong>, su trabajo en <strong>fintech</strong> o <strong>e-commerce</strong>, o cómo <strong>contactarlo</strong>. Probá con alguna de estas preguntas:</p>`,
+  html: `<p>Todavía no tengo una respuesta para eso: <strong>seguimos trabajando</strong> en esta base de datos y la vamos completando.</p><p>Mientras tanto, preguntame por su <strong>experiencia</strong>, sus <strong>logros</strong>, su <strong>stack</strong>, su trabajo en <strong>fintech</strong> o <strong>e-commerce</strong>, o <strong>escribile directo</strong> a Javier. Probá con alguna de estas preguntas:</p>`,
   src: '',
   follow: ['perfil', 'logros', 'stack', 'contacto'],
 };

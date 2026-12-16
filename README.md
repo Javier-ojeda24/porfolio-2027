@@ -41,7 +41,7 @@ src/
   components/
     sections/       nav, hero, metrics, cases, experience, stack, contact, footer
     projects/       pinned-scroll showcase
-    chat/           chat section + React island
+    chat/           conversation shown inside the hero ask box (React, loaded on the first question)
     seo/            JSON-LD (Person, WebSite)
   data/             copy for each section (typed, es/en)
   chat/             keyword engine and the ES/EN knowledge base (pure TypeScript, tested)
