@@ -1,0 +1,26 @@
+---
+// Fallback for "/": Netlify already redirects by browser language (see netlify.toml); this page covers
+// other hosts and previews. It sends English browsers to /en/ and everyone else to /es/.
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Javier Ojeda</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="/es/" />
+    <meta http-equiv="refresh" content="0; url=/es/" />
+    <script is:inline>
+      (function () {
+        var l = (navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es';
+        try { l = localStorage.getItem('jo-lang') || l; } catch (e) {}
+        location.replace('/' + (l === 'en' ? 'en' : 'es') + '/');
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="/es/">Español</a> · <a href="/en/">English</a></p>
+  </body>
+</html>

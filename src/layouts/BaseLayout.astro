@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import fontLatin from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
+import { ui } from '../i18n/ui';
+import { locales, otherLocale, type Locale } from '../lib/l10n';
+
+interface Props {
+  locale: Locale;
+  /** Path of the current page without locale prefix, e.g. "/" (home). */
+  path?: string;
+  title?: string;
+  description?: string;
+  /** Absolute or site-relative URL of the social-share image. Filled in by the SEO task. */
+  ogImage?: string;
+}
+
+const { locale, path = '/', title = ui.title[locale], description = ui.description[locale], ogImage } = Astro.props;
+
+const site = Astro.site ?? new URL('http://localhost:4321');
+const urlFor = (l: Locale) => new URL(`/${l}${path}`.replace(/\/{2,}/g, '/'), site).href;
+const canonical = urlFor(locale);
+const ogLocale = { es: 'es_AR', en: 'en_US' }[locale];
+const ogLocaleAlt = { es: 'es_AR', en: 'en_US' }[otherLocale(locale)];
+const image = ogImage ? new URL(ogImage, site).href : undefined;
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#06080a" id="theme-color" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={urlFor(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={urlFor('es')} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={ui.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlt} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {image && <meta name="twitter:image" content={image} />}
+
+    <!-- The display font is used by the LCP heading: preload it. -->
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+
+    <!-- Applies the saved theme before first paint (no flash) and enables the scroll-reveal styles. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, t;
+        try { t = localStorage.getItem('jo-theme'); } catch (e) {}
+        t = t === 'light' || t === 'dark' ? t : 'dark';
+        d.setAttribute('data-theme', t);
+        d.classList.add('rvjs', 'preload');
+        var m = document.getElementById('theme-color');
+        if (m) m.setAttribute('content', t === 'dark' ? '#06080a' : '#f3f6f5');
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{ui.skipToContent[locale]}</a>
+    <div class="bg" aria-hidden="true">
+      <span class="bg__grid"></span><i class="bg__spot"></i><i class="bg__b bg__b1"></i><i class="bg__b bg__b2"></i><i class="bg__b bg__b3"></i>
+    </div>
+    <slot />
+  </body>
+</html>

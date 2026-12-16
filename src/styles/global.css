@@ -1,0 +1,96 @@
+/* Global design tokens + shared utilities. Component-specific CSS lives in each component's <style>.
+   Source of truth for the look: reference/01-horizonte.html. */
+@import '@fontsource/barlow-condensed/latin-800.css';
+@import '@fontsource/barlow-condensed/latin-ext-800.css';
+
+:root {
+  --k0: #06080a; --k1: #0b0f12; --k2: #11171c; --k3: #19212a;
+  --wh: #f2f5f4; --hi: #ffffff; --fg: 255, 255, 255; --bg-rgb: 6, 8, 10;
+  --mut: rgba(242, 245, 244, 0.7); --line: rgba(var(--fg), 0.1); --line2: rgba(var(--fg), 0.2);
+  --a: #3df5c0; --at: #3df5c0; --a-ink: #04130e; --glow: 61, 245, 192; --arc: #b9ffe9;
+  --glass-a: rgba(255, 255, 255, 0.075); --glass-b: rgba(255, 255, 255, 0.03); --glass-hl: rgba(255, 255, 255, 0.07);
+  --nav-bg: rgba(6, 8, 10, 0.74); --sticky-bg: rgba(11, 15, 18, 0.88);
+  --shadow: rgba(0, 0, 0, 0.9); --role: rgba(242, 245, 244, 0.84); --warn: #ffd08a;
+  --sk-bg: #eef1ef; --sk-fg: #05080a; --sk-card: #ffffff; --sk-mut: rgba(5, 8, 10, 0.64); --sk-acc: #047857;
+  --b1: rgba(61, 245, 192, 0.2); --b2: rgba(124, 92, 255, 0.17); --b3: rgba(56, 189, 248, 0.13);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --r: 24px; --pad: clamp(18px, 4.2vw, 64px); --max: 1240px; --navh: 68px;
+  /* Display face is self-hosted (Barlow Condensed 800). The fallback stack mimics its narrow, heavy look. */
+  --disp: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', 'Segoe UI', system-ui, sans-serif;
+  --body: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+html[data-theme='light'] {
+  --k0: #f3f6f5; --k1: #e9efed; --k2: #ffffff; --k3: #e3eae7;
+  --wh: #0a1014; --hi: #05080a; --fg: 10, 16, 20; --bg-rgb: 243, 246, 245;
+  --mut: rgba(10, 16, 20, 0.7);
+  --at: #047857; --glow: 16, 185, 129; --arc: #34d399;
+  --glass-a: rgba(255, 255, 255, 0.9); --glass-b: rgba(255, 255, 255, 0.64); --glass-hl: rgba(255, 255, 255, 0.95);
+  --nav-bg: rgba(243, 246, 245, 0.8); --sticky-bg: rgba(255, 255, 255, 0.94);
+  --shadow: rgba(12, 40, 32, 0.32); --role: rgba(10, 16, 20, 0.82); --warn: #92400e;
+  --sk-bg: #0b0f12; --sk-fg: #f2f5f4; --sk-card: #151c22; --sk-mut: rgba(242, 245, 244, 0.66); --sk-acc: #3df5c0;
+  --b1: rgba(16, 185, 129, 0.24); --b2: rgba(99, 102, 241, 0.16); --b3: rgba(14, 165, 233, 0.17);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--navh) + 16px); }
+body { margin: 0; background: var(--k0); color: var(--wh); font: 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--at); outline-offset: 3px; border-radius: 8px; }
+img { max-width: 100%; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--a); color: var(--a-ink); padding: 10px 16px; border-radius: 999px; font-weight: 700; z-index: 100; transition: top 0.2s; }
+.skip:focus { top: 12px; }
+.wrap { width: min(100% - var(--pad) * 2, var(--max)); margin-inline: auto; }
+
+/* Headings use the display face; sizes are set per section. */
+.disp { font-family: var(--disp); font-weight: 800; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.005em; margin: 0; text-wrap: balance; }
+.h2 { font-size: clamp(44px, 6.6vw, 96px); }
+.lead { color: var(--mut); font-size: clamp(16px, 1.3vw, 19px); max-width: 58ch; margin: 16px 0 0; text-wrap: pretty; }
+.eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--at); font-weight: 700; margin: 0 0 26px; }
+.sec { position: relative; padding: clamp(72px, 9vw, 130px) 0; }
+.head { margin-bottom: clamp(30px, 4vw, 54px); }
+.head--c { text-align: center; }
+.head--c .lead { margin-inline: auto; }
+
+/* Buttons, glass, chips */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; transition: background 0.25s, box-shadow 0.3s, transform 0.3s var(--ease), border-color 0.25s; }
+.btn--a { background: var(--a); color: var(--a-ink); box-shadow: 0 10px 34px -10px rgba(var(--glow), 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.btn--a:hover { transform: translateY(-1px); box-shadow: 0 14px 44px -10px rgba(var(--glow), 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.btn--g { background: rgba(var(--fg), 0.06); border: 1px solid var(--line2); backdrop-filter: blur(14px); }
+.btn--g:hover { background: rgba(var(--fg), 0.13); }
+.btn--sm { min-height: 44px; padding: 8px 18px; font-size: 14px; }
+.btn[disabled] { opacity: 0.62; cursor: not-allowed; border-style: dashed; }
+.glass { background: linear-gradient(180deg, var(--glass-a), var(--glass-b)); border: 1px solid var(--line); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); box-shadow: inset 0 1px 0 var(--glass-hl); }
+.chip { display: inline-flex; align-items: center; text-decoration: none; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line2); background: rgba(var(--fg), 0.05); font-size: 14px; font-weight: 600; color: rgba(var(--fg), 0.88); text-align: left; transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.3s var(--ease); }
+.chip:hover { background: rgba(var(--glow), 0.16); border-color: rgba(var(--glow), 0.65); color: var(--hi); transform: translateY(-1px); }
+
+/* Animated page background (markup: <div class="bg">…</div> in BaseLayout) */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg__b { position: absolute; width: 62vmax; height: 62vmax; border-radius: 50%; will-change: transform; }
+.bg__b1 { left: -18vmax; top: -22vmax; background: radial-gradient(circle, var(--b1), transparent 66%); animation: drift1 30s ease-in-out infinite alternate; }
+.bg__b2 { right: -22vmax; top: 8vmax; background: radial-gradient(circle, var(--b2), transparent 66%); animation: drift2 36s ease-in-out infinite alternate; }
+.bg__b3 { left: 18vmax; bottom: -30vmax; background: radial-gradient(circle, var(--b3), transparent 66%); animation: drift3 42s ease-in-out infinite alternate; }
+.bg__grid { position: absolute; inset: -36px; background-image: radial-gradient(rgba(var(--fg), 0.13) 1px, transparent 1.3px); background-size: 36px 36px; mask-image: radial-gradient(80% 70% at 50% 35%, #000 20%, transparent 85%); animation: grid 46s linear infinite; }
+.bg__spot { position: absolute; left: 0; top: 0; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(var(--glow), 0.17), transparent 64%); opacity: 0; transform: translate3d(-900px, -900px, 0); transition: opacity 0.8s; will-change: transform; }
+.has-cursor .bg__spot { opacity: 1; }
+@keyframes drift1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(22vmax, 16vmax, 0) scale(1.25); } }
+@keyframes drift2 { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-24vmax, 20vmax, 0) scale(0.9); } }
+@keyframes drift3 { from { transform: translate3d(0, 0, 0) scale(0.95); } to { transform: translate3d(-16vmax, -22vmax, 0) scale(1.2); } }
+@keyframes grid { to { transform: translate3d(36px, 36px, 0); } }
+
+/* Entrance / reveal helpers shared by several sections */
+@keyframes rise { from { opacity: 0; translate: 0 28px; } }
+.rvjs .rv { opacity: 0; translate: 0 32px; transition: opacity 0.85s var(--ease), translate 0.95s var(--ease), transform 0.25s ease-out, border-color 0.3s, box-shadow 0.4s; transition-delay: var(--d, 0ms), var(--d, 0ms), 0s, 0s, 0s; }
+.rvjs .rv.in { opacity: 1; translate: 0 0; }
+.preload *, .preload *::before, .preload *::after { transition: none !important; }
+.theming *, .theming *::before, .theming *::after { transition: background-color 0.45s, color 0.45s, border-color 0.45s, box-shadow 0.45s, fill 0.45s !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  .rvjs .rv { opacity: 1; translate: none; }
+}

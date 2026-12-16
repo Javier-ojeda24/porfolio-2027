@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { locales, type Locale } from '../../lib/l10n';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+---
+
+<BaseLayout locale={locale} path="/">
+  <main id="main">
+    <h1>Javier Ojeda</h1>
+    <p>Work in progress ({locale}).</p>
+  </main>
+</BaseLayout>
