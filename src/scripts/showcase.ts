@@ -89,7 +89,7 @@ export const progressForSlide = (i: number, n: number): number => (i + 0.4) / n;
 const LID_CLOSED_DEG = 90;
 const SCENE_TILT_DEG = 44;
 /** Even with the lid open the camera sits slightly above, so the keyboard reads as a keyboard (matches the static CSS). */
-const OPEN_TILT_DEG = 7;
+const OPEN_TILT_DEG = 3.5;
 
 const LIVE_QUERY = '(min-width:901px) and (min-height:560px) and (prefers-reduced-motion: no-preference)';
 
@@ -144,7 +144,7 @@ export function initShowcase(): () => void {
       // The screen lights up while the lid opens and goes dark as it closes; the scene tilts so the cover shows.
       if (view) view.style.opacity = (st.visibility * smoothstep(0.35, 0.85, open)).toFixed(3);
       if (lid) lid.style.transform = `rotateX(${(-closed * LID_CLOSED_DEG).toFixed(2)}deg)`;
-      if (scenes[i]) scenes[i]!.style.transform = `translateY(${(-closed * 26).toFixed(1)}%) scale(${(1 - 0.2 * closed).toFixed(3)}) rotateX(${(-(OPEN_TILT_DEG + closed * (SCENE_TILT_DEG - OPEN_TILT_DEG))).toFixed(2)}deg)`;
+      if (scenes[i]) scenes[i]!.style.transform = `translateY(${(-closed * 38).toFixed(1)}%) scale(${(1 - 0.25 * closed).toFixed(3)}) rotateX(${(-(OPEN_TILT_DEG + closed * (SCENE_TILT_DEG - OPEN_TILT_DEG))).toFixed(2)}deg)`;
       if (info) {
         info.style.opacity = st.infoOpacity.toFixed(3);
         info.style.transform = `translate3d(0,${st.infoY.toFixed(1)}px,0)`;
