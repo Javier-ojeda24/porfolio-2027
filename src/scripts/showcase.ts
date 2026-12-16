@@ -51,15 +51,16 @@ export const lidOpen = (blockTop: number, viewportHeight: number): number =>
 /**
  * Lid openness (0 closed, 1 open) while slide `i` is on stage, from its local progress `s`.
  * The lid rises right when the slide starts (the first one rises as the stage scrolls in: `entry`), stays open and
- * closes before the slide ends, so every project gets its own open -> close cycle.
+ * closes before the slide ends, so every project gets its own open -> close cycle. The last project stays open so the
+ * laptop leaves the page open (a closed laptop left hanging while the stage unpins looks broken).
  */
-export const lidPhase = (s: number, first: boolean, entry: number): number =>
-  (first ? entry : smoothstep(-0.02, 0.22, s)) * (1 - smoothstep(0.74, 0.98, s));
+export const lidPhase = (s: number, first: boolean, entry: number, last = false): number =>
+  (first ? entry : smoothstep(-0.02, 0.22, s)) * (last ? 1 : 1 - smoothstep(0.74, 0.98, s));
 
 /** Openness of the one laptop at overall progress `p`: the slides' open windows never overlap, so the max is the answer. */
 export const lidAt = (p: number, n: number, entry: number): number => {
   let open = 0;
-  for (let i = 0; i < n; i++) open = Math.max(open, lidPhase(slideLocal(p, i, n), i === 0, entry));
+  for (let i = 0; i < n; i++) open = Math.max(open, lidPhase(slideLocal(p, i, n), i === 0, entry, i === n - 1));
   return open;
 };
 
@@ -87,6 +88,8 @@ export const progressForSlide = (i: number, n: number): number => (i + 0.4) / n;
 /** Lid fully closed = folded forward onto the deck; the scene tilts this much to look from above when closed. */
 const LID_CLOSED_DEG = 90;
 const SCENE_TILT_DEG = 44;
+/** Even with the lid open the camera sits slightly above, so the keyboard reads as a keyboard (matches the static CSS). */
+const OPEN_TILT_DEG = 7;
 
 const LIVE_QUERY = '(min-width:901px) and (min-height:560px) and (prefers-reduced-motion: no-preference)';
 
@@ -105,6 +108,8 @@ export function initShowcase(): () => void {
   const imgs = pick('.pslide__img');
   const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-go]'));
   const bar = root.querySelector<HTMLElement>('.pshow__bar i');
+  const nav = root.querySelector<HTMLElement>('.pshow__nav');
+  const barWrap = root.querySelector<HTMLElement>('.pshow__bar');
   const hint = root.querySelector<HTMLElement>('.pshow__hint');
   const mq = matchMedia(LIVE_QUERY);
 
@@ -139,7 +144,7 @@ export function initShowcase(): () => void {
       // The screen lights up while the lid opens and goes dark as it closes; the scene tilts so the cover shows.
       if (view) view.style.opacity = (st.visibility * smoothstep(0.35, 0.85, open)).toFixed(3);
       if (lid) lid.style.transform = `rotateX(${(-closed * LID_CLOSED_DEG).toFixed(2)}deg)`;
-      if (scenes[i]) scenes[i]!.style.transform = `translateY(${(-closed * 26).toFixed(1)}%) scale(${(1 - 0.2 * closed).toFixed(3)}) rotateX(${(-closed * SCENE_TILT_DEG).toFixed(2)}deg)`;
+      if (scenes[i]) scenes[i]!.style.transform = `translateY(${(-closed * 26).toFixed(1)}%) scale(${(1 - 0.2 * closed).toFixed(3)}) rotateX(${(-(OPEN_TILT_DEG + closed * (SCENE_TILT_DEG - OPEN_TILT_DEG))).toFixed(2)}deg)`;
       if (info) {
         info.style.opacity = st.infoOpacity.toFixed(3);
         info.style.transform = `translate3d(0,${st.infoY.toFixed(1)}px,0)`;
@@ -154,6 +159,10 @@ export function initShowcase(): () => void {
       dots.forEach((d, i) => d.setAttribute('aria-current', String(i === best)));
     }
     if (bar) bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    // The progress bar and the dots fade out as the stage is about to unpin, so no full-width line is left behind.
+    const endFade = (1 - smoothstep(0.95, 1, p)).toFixed(3);
+    if (barWrap) barWrap.style.opacity = endFade;
+    if (nav) nav.style.opacity = endFade;
     if (hint) hint.style.opacity = p < 0.03 ? '1' : '0';
   };
 
@@ -223,6 +232,8 @@ export function initShowcase(): () => void {
       });
       dots.forEach((d, i) => d.setAttribute('aria-current', String(i === 0)));
       bar?.removeAttribute('style');
+      barWrap?.removeAttribute('style');
+      nav?.removeAttribute('style');
       hint?.removeAttribute('style');
     }
   };

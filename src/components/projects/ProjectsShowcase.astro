@@ -12,6 +12,18 @@ const total = projects.length;
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /* Trusted static SVG for the stickers on the laptop lid (decorative). */
+const tailwind =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#38bdf8" d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.09 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C15.61 7.15 14.5 6 12 6zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.3.74 1.91 1.35C8.39 16.85 9.5 18 12 18c2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.3-.74-1.91-1.35C10.61 13.15 9.5 12 7 12z"/></svg>';
+const js =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#f7df1e"/><text x="21.5" y="21" text-anchor="end" font-family="Arial,sans-serif" font-size="12" font-weight="800" fill="#111">JS</text></svg>';
+const ts =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#3178c6"/><text x="21.5" y="21" text-anchor="end" font-family="Arial,sans-serif" font-size="12" font-weight="800" fill="#fff">TS</text></svg>';
+const next =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000" stroke="#fff" stroke-width="1.2"/><path d="M8.6 16.5v-9l7.2 9.2M15.4 7.5v5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const node =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5fa04e" d="M12 1.5 21 6.75v10.5L12 22.5 3 17.25V6.75z"/><text x="12" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="800" fill="#fff">JS</text></svg>';
+const pg =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#5aa0d8"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 8v4c0 1.66 3.13 3 7 3s7-1.34 7-3V8c0 1.66-3.13 3-7 3S5 9.66 5 8z"/><path d="M5 14v3c0 1.66 3.13 3 7 3s7-1.34 7-3v-3c0 1.66-3.13 3-7 3s-7-1.34-7-3z"/></g></svg>';
 const atom =
   '<svg viewBox="-11.5 -10.2 23 20.4" aria-hidden="true"><circle r="2.05" fill="#61dafb"/><g stroke="#61dafb" stroke-width="1" fill="none"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>';
 const nest =
@@ -95,17 +107,41 @@ const nest =
                           <p class="lap__word">
                             <span>&lt;/&gt;</span> Frontend
                           </p>
-                          <span class="stk stk--react">
-                            <Fragment set:html={atom} />
-                            <b>React</b>
+                          <span class="stk stk--next">
+                            <Fragment set:html={next} />
+                            <b>Next.js</b>
+                          </span>
+                          <span class="stk stk--w stk--ts">
+                            <Fragment set:html={ts} />
+                            <b>TypeScript</b>
+                          </span>
+                          <span class="stk stk--w stk--nest">
+                            <Fragment set:html={nest} />
+                            <b>NestJS</b>
+                          </span>
+                          <span class="stk stk--w stk--tw">
+                            <Fragment set:html={tailwind} />
+                            <b>Tailwind CSS</b>
+                          </span>
+                          <span class="stk stk--js">
+                            <Fragment set:html={js} />
+                            <b>JavaScript</b>
                           </span>
                           <span class="stk stk--rn">
                             <Fragment set:html={atom} />
                             <b>React Native</b>
                           </span>
-                          <span class="stk stk--nest">
-                            <Fragment set:html={nest} />
-                            <b>NestJS</b>
+                          <span class="stk stk--w stk--node">
+                            <Fragment set:html={node} />
+                            <b>Node.js</b>
+                          </span>
+                          <span class="stk stk--pg">
+                            <Fragment set:html={pg} />
+                            <b>PostgreSQL</b>
+                          </span>
+                          <span class="stk stk--react">
+                            <Fragment set:html={atom} />
+                            <b>React</b>
                           </span>
                         </div>
                       </div>
@@ -164,23 +200,30 @@ const nest =
   .proj__act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
   .pslide__frame { margin: 0 0 clamp(14px, 2vw, 24px); justify-self: center; width: 100%; max-width: min(100%, calc((72vh - var(--navh)) * 1.62)); }
   /* Laptop drawn with CSS 3D only. Scene = lid + deck. The lid folds forward onto the deck (rotateX), and the whole scene tilts so the cover is seen from above when it closes. */
-  .lap { perspective: 3600px; perspective-origin: 50% 35%; }
-  .lap__scene { position: relative; transform-style: preserve-3d; transform-origin: 50% 62%; }
+  .lap { perspective: 6500px; perspective-origin: 50% 35%; }
+  .lap__scene { position: relative; transform-style: preserve-3d; transform-origin: 50% 62%; transform: rotateX(-7deg); }
   .lap__lid { position: relative; transform-style: preserve-3d; transform-origin: 50% 100%; }
   .lap__bezel { position: relative; backface-visibility: hidden; padding: 2.4% 2.7% 3.2%; background: #07080a; border-radius: 16px 16px 5px 5px; box-shadow: 0 0 0 1.5px #3a3f48, inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
   .lap__bezel::before { content: ''; position: absolute; left: 50%; top: 1%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #1b2027; box-shadow: inset 0 0 0 1px #2c323b; }
-  .lap__cover { position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; container-type: inline-size; overflow: hidden; border-radius: 16px 16px 5px 5px; background: linear-gradient(145deg, #444a54 0%, #2a2e35 48%, #353a43 100%); box-shadow: inset 0 0 0 1.5px #5a606b, inset 0 0 40px rgba(0, 0, 0, 0.35); }
-  .lap__art { position: absolute; inset: 0; transform: rotate(180deg); }
+  .lap__cover { position: absolute; inset: 0; transform: rotateX(180deg); backface-visibility: hidden; container-type: inline-size; overflow: hidden; border-radius: 16px 16px 5px 5px; background: linear-gradient(145deg, #444a54 0%, #2a2e35 48%, #353a43 100%); box-shadow: inset 0 0 0 1.5px #5a606b, inset 0 0 40px rgba(0, 0, 0, 0.35); }
+  .lap__art { position: absolute; inset: 0; }
   .lap__word { position: absolute; left: 0; right: 0; top: 50%; margin: 0; transform: translateY(-50%); text-align: center; font-family: var(--disp); font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; font-size: 10cqw; line-height: 1; color: #f0f3f7; text-shadow: 0 0.3cqw 0 rgba(0, 0, 0, 0.45); }
   .lap__word span { color: var(--a); letter-spacing: 0; margin-right: 0.15em; }
-  .stk { position: absolute; display: inline-flex; align-items: center; gap: 1.2cqw; padding: 1.3cqw 2.6cqw 1.3cqw 1.8cqw; border: 0.6cqw solid #fff; border-radius: 2.6cqw; background: #14181f; color: #fff; box-shadow: 0 1.4cqw 2.6cqw rgba(0, 0, 0, 0.4); }
-  .stk b { font-family: var(--disp); font-weight: 800; font-size: 3.1cqw; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
-  .stk :global(svg) { width: 5.6cqw; height: 5.6cqw; flex: none; }
-  .stk--react { right: 8%; bottom: 19%; transform: rotate(-9deg); }
-  .stk--rn { left: 9%; bottom: 17%; transform: rotate(6deg); }
-  .stk--nest { right: 11%; top: 11%; transform: rotate(7deg); background: #fff; color: #0b0d10; }
-  .lap__deck { position: absolute; left: 5%; width: 90%; top: 100%; aspect-ratio: 1.345; transform-style: preserve-3d; transform-origin: 50% 0; transform: translateY(2px) rotateX(90deg); border-radius: 4px 4px 14px 14px; background: linear-gradient(180deg, #aeb3bc 0%, #c9ced6 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
-  .lap__deck::before { content: ''; position: absolute; left: 6%; right: 6%; top: 7%; height: 46%; border-radius: 6px; background-color: #14171b; background-image: linear-gradient(90deg, transparent 93%, #2b3038 93%), linear-gradient(transparent 78%, #2b3038 78%); background-size: 6.7% 100%, 100% 20%; }
+  .stk { position: absolute; display: inline-flex; align-items: center; gap: 1cqw; padding: 1.1cqw 2.2cqw 1.1cqw 1.5cqw; border: 0.55cqw solid #fff; border-radius: 2.4cqw; background: #14181f; color: #fff; box-shadow: 0 1.2cqw 2.4cqw rgba(0, 0, 0, 0.4); }
+  .stk--w { background: #fff; color: #0b0d10; }
+  .stk b { font-family: var(--disp); font-weight: 800; font-size: 2.9cqw; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
+  .stk :global(svg) { width: 5cqw; height: 5cqw; flex: none; }
+  .stk--next { left: 6%; top: 8%; transform: rotate(-6deg); }
+  .stk--ts { left: 36%; top: 5%; transform: rotate(3deg); }
+  .stk--tw { left: 5%; top: 27%; transform: rotate(-4deg); }
+  .stk--js { right: 6%; top: 28%; transform: rotate(5deg); }
+  .stk--node { left: 31%; bottom: 7%; transform: rotate(-3deg); }
+  .stk--pg { left: 49%; bottom: 11%; transform: rotate(4deg); }
+  .stk--react { right: 4%; bottom: 8%; transform: rotate(-8deg); }
+  .stk--rn { left: 4%; bottom: 10%; transform: rotate(5deg); }
+  .stk--nest { right: 6%; top: 9%; transform: rotate(7deg); }
+  .lap__deck { position: absolute; left: 2%; width: 96%; top: 100%; aspect-ratio: 1.435; transform-style: preserve-3d; transform-origin: 50% 0; transform: translateY(2px) rotateX(90deg); border-radius: 4px 4px 14px 14px; background: linear-gradient(180deg, #aeb3bc 0%, #c9ced6 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+  .lap__deck::before { content: ''; position: absolute; left: 4%; right: 4%; top: 6%; height: 48%; border-radius: 6px; background-color: #14171b; background-image: linear-gradient(90deg, transparent 93%, #2b3038 93%), linear-gradient(transparent 78%, #2b3038 78%); background-size: 6.7% 100%, 100% 20%; }
   .lap__deck::after { content: ''; position: absolute; left: 36%; right: 36%; bottom: 9%; height: 24%; border-radius: 8px; border: 1px solid #8f95a0; background: rgba(255, 255, 255, 0.12); }
   .lap__front { position: absolute; left: 0; right: 0; top: 100%; height: clamp(10px, 1.7vw, 20px); transform-origin: 50% 0; transform: rotateX(-90deg); border-radius: 0 0 22px 22px / 0 0 12px 12px; background: linear-gradient(180deg, #b4b9c2 0%, #8f95a0 100%); box-shadow: 0 40px 70px -28px var(--shadow); }
   .lap__front::before { content: ''; position: absolute; left: 40%; right: 40%; top: 0; height: 55%; border-radius: 0 0 10px 10px; background: linear-gradient(180deg, #8a909b, #b0b5be); }
@@ -215,6 +258,6 @@ const nest =
   @keyframes nudge { 50% { transform: translateY(5px); } }
   @media (max-width: 900px) {
     .pslide { grid-template-columns: 1fr; }
-    .pslide__frame { order: -1; }
+    .pslide__frame { order: -1; margin-bottom: 40px; }
   }
 </style>

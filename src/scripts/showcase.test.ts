@@ -118,20 +118,23 @@ describe('lidOpen', () => {
 
 describe('lid cycle per project (lidPhase / lidAt)', () => {
   const n = 4;
-  it('every project opens at its start, stays open and closes before it ends', () => {
+  it('every project opens at its start, stays open and (except the last) closes before it ends', () => {
     for (let i = 0; i < n; i++) {
       const at = (s: number) => lidAt((i + s) / n, n, 1);
       expect(at(0.5)).toBe(1);
       expect(at(0.3)).toBe(1);
-      expect(at(0.98)).toBeCloseTo(0, 5);
+      if (i < n - 1) expect(at(0.98)).toBeCloseTo(0, 5);
       if (i > 0) expect(at(0)).toBeLessThan(0.1);
     }
+  });
+  it('the last project keeps the laptop open until the stage is released', () => {
+    expect(lidAt(1, n, 1)).toBe(1);
+    expect(lidAt(0.99, n, 1)).toBe(1);
   });
   it('the lid is closed on every boundary between two projects', () => {
     for (let i = 1; i < n; i++) expect(lidAt(i / n, n, 1)).toBeLessThan(0.05);
   });
-  it('closes again at the very end and opens again for the next project', () => {
-    expect(lidAt(1, n, 1)).toBe(0);
+  it('opens again for the next project after closing', () => {
     const mid = lidAt(1 / n + 0.12 / n, n, 1);
     expect(mid).toBeGreaterThan(0.2);
     expect(mid).toBeLessThan(1);
