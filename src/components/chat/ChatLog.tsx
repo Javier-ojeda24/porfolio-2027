@@ -3,6 +3,7 @@ import type { Locale } from '../../lib/l10n';
 import { takeFromQueue, drainAskQueue } from '../../chat/bridge';
 import { answerFor, isKbId, labelFor } from '../../chat/engine';
 import { chatUi } from '../../chat/strings';
+import { offersWhatsapp, whatsappLink } from '../../chat/whatsapp';
 import type { AnswerView, AskDetail, KbId } from '../../chat/types';
 import './chat-log.css';
 
@@ -16,7 +17,7 @@ interface Props {
 type Message =
   | { key: number; kind: 'user'; text: string }
   | { key: number; kind: 'typing' }
-  | { key: number; kind: 'bot'; entry: AnswerView };
+  | { key: number; kind: 'bot'; entry: AnswerView; question: string };
 
 const TYPING_MS = 700;
 const reducedMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,7 +50,7 @@ export default function ChatLog({ locale }: Props) {
     const entry = answerFor(text, locale, id);
     timer.current = window.setTimeout(() => {
       shouldScroll.current = true;
-      setMessages((m) => m.map((x) => (x.key === typingKey ? { key: typingKey, kind: 'bot', entry } : x)));
+      setMessages((m) => m.map((x) => (x.key === typingKey ? { key: typingKey, kind: 'bot', entry, question: text } : x)));
       busy.current = false;
       run();
     }, reducedMotion() ? 0 : TYPING_MS);
@@ -148,12 +149,20 @@ export default function ChatLog({ locale }: Props) {
               </div>
             );
           }
-          const { entry } = m;
+          const { entry, question } = m;
           return (
             <article className="msg msg--bot" key={m.key}>
               <div className="msg__who">{t('bot')}</div>
               {/* Trusted static content from src/chat/kb.*.ts */}
               <div className="msg__body" dangerouslySetInnerHTML={{ __html: entry.html }} />
+              {offersWhatsapp(entry.id) && (
+                <p className="msg__leave">
+                  <a className="msg__wa" href={whatsappLink(question, locale)} target="_blank" rel="noopener noreferrer">
+                    {t('leave')}
+                  </a>
+                  <small>{t('leaveHint')}</small>
+                </p>
+              )}
               {entry.src && (
                 <p className="msg__src">
                   {t('srcPrefix')}

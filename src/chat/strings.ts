@@ -9,6 +9,8 @@ export const chatUi = {
   typing: { es: 'Escribiendo la respuesta…', en: 'Writing the answer…' },
   subtitle: { es: 'Respuestas armadas con su CV y su portfolio', en: 'Answers built from his CV and portfolio' },
   reset: { es: 'Nueva conversación', en: 'New conversation' },
+  leave: { es: 'Dejale tu pregunta a Javier por WhatsApp', en: 'Send your question to Javier on WhatsApp' },
+  leaveHint: { es: 'Se abre WhatsApp con tu pregunta ya escrita.', en: 'WhatsApp opens with your question already written.' },
   logLabel: { es: 'Conversación', en: 'Conversation' },
   note: {
     es: 'Si falta algo, todavía no está cargado: seguimos completando esta base.',

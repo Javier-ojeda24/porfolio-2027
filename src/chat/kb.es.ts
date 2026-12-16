@@ -93,14 +93,14 @@ export const KB: readonly KbEntry[] = [
   {
     id: 'experiencia',
     label: '¿Dónde trabajó y qué hizo en cada lugar?',
-    kw: ['experiencia laboral', 'su experiencia', 'toda su experiencia', 'trayectoria', 'trabajos', 'empleos', 'historial', 'empresas', 'empresa', 'donde trabajo', 'donde trabaja', 'puestos', 'roles anteriores', 'recorrido'],
+    kw: ['anos de experiencia', 'cuantos anos', 'antiguedad', 'experiencia laboral', 'su experiencia', 'toda su experiencia', 'trayectoria', 'trabajos', 'empleos', 'historial', 'empresas', 'empresa', 'donde trabajo', 'donde trabaja', 'puestos', 'roles anteriores', 'recorrido'],
     html: `<p>Según su CV y su portfolio, su recorrido profesional es este (del más reciente al más antiguo):</p>
 <ul>
 <li><strong>Fiserv</strong> · Encargado del frontend (lidera el proyecto) · Buenos Aires · ago 2025 – presente. Frontend de una app fintech para Mastercard (Mis Consultas), con flujos de gestión de tarjetas y un chatbot con IA; primero en web y ahora la app nativa con React Native.</li>
 <li><strong>Roots</strong> (fintech, e-commerce y red social) · Frontend Developer · remoto · ago 2023 – ago 2025. Arquitectura y desarrollo (frontend y backend) de una plataforma fintech, una red social profesional con WebSockets, un e-commerce desde cero y un panel administrativo.</li>
 <li><strong>TSG-SYSTEM</strong> · Frontend Developer · Buenos Aires · jul 2022 – ago 2023. Migración completa (frontend y backend) de un sistema de escritorio a web, con Node.js, base de datos estructurada, Redux y TypeScript.</li>
 </ul>
-<p>El resumen de su CV habla de 5 años de experiencia; los puestos detallados cubren desde julio de 2022. Preguntame por Fiserv, Roots o TSG-SYSTEM para ver el detalle.</p>`,
+<p>Tiene <strong>5 años de experiencia</strong> en total: su primer trabajo no figura en el detalle de su CV, por eso los puestos listados arrancan en julio de 2022. Preguntame por Fiserv, Roots o TSG-SYSTEM para ver el detalle.</p>`,
     src: 'Experiencia profesional · Portfolio',
     follow: ['fiserv', 'roots', 'tsg'],
   },
@@ -357,7 +357,7 @@ export const KB: readonly KbEntry[] = [
 <li><strong>GitHub:</strong> <a href="https://github.com/Javier-ojeda24" target="_blank" rel="noopener">github.com/Javier-ojeda24</a></li>
 <li><strong>CV:</strong> <a href="/Javier-Ojeda-CV-Frontend-Mobile.pdf" download="Javier-Ojeda-CV-Frontend-Mobile.pdf">Descargar CV (PDF)</a></li>
 </ul>
-<p>Sus puestos figuran en Buenos Aires, Argentina, y uno de ellos (Roots) fue remoto. Para salario, fecha de inicio u otros temas que no figuran acá, lo mejor es escribirle directamente.</p>`,
+<p>Sus puestos figuran en Buenos Aires, Argentina, y uno de ellos (Roots) fue remoto. Para salario u otros temas que no figuran acá, lo mejor es escribirle directamente.</p>`,
     src: 'Encabezado del CV',
     follow: ['fortalezas', 'logros', 'experiencia'],
   },
@@ -367,7 +367,8 @@ export const KB: readonly KbEntry[] = [
     kw: ['busca', 'buscando', 'que busca', 'oferta', 'ofertas', 'abierto', 'oportunidad', 'oportunidades', 'rol', 'tipo de rol', 'modalidad', 'remoto', 'hibrido', 'presencial', 'home office', 'trabajo remoto', 'salario', 'sueldo', 'pretension', 'pretensiones', 'remuneracion', 'cobra', 'cuanto cobra', 'disponibilidad', 'disponible', 'empezar', 'incorporacion', 'native', 'nativo'],
     html: `<p>Javier está <strong>abierto a ofertas</strong> y busca roles de <strong>frontend</strong>, <strong>mobile (nativo)</strong> y también <strong>full stack</strong>.</p>
 <p><strong>Modalidad:</strong> le sirve trabajar de forma <strong>remota, híbrida o presencial</strong>.</p>
-<p>Para <strong>salario, pretensiones o fecha de incorporación</strong> prefiere hablarlo en persona: escribile a <a href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a>, por <a href="https://wa.me/5491134106104" target="_blank" rel="noopener">WhatsApp</a> o por <a href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>.</p>`,
+<p><strong>Disponibilidad:</strong> puede incorporarse <strong>de inmediato</strong>.</p>
+<p>Para <strong>salario o pretensiones</strong> prefiere hablarlo en persona: escribile a <a href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a>, por <a href="https://wa.me/5491134106104" target="_blank" rel="noopener">WhatsApp</a> o por <a href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>.</p>`,
     src: 'Datos confirmados por Javier',
     follow: ['contacto', 'fortalezas', 'backend'],
   },

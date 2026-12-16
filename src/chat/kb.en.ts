@@ -79,7 +79,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
   },
   experiencia: {
     label: 'Where has he worked and what did he do?',
-    kw: ['work experience', 'professional experience', 'career', 'work history', 'jobs', 'employers', 'companies', 'where has he worked', 'where did he work', 'past roles', 'timeline'],
+    kw: ['years of experience', 'how many years', 'work experience', 'professional experience', 'career', 'work history', 'jobs', 'employers', 'companies', 'where has he worked', 'where did he work', 'past roles', 'timeline'],
     src: 'Professional experience · Portfolio',
     html: `<p>According to his CV and portfolio, his career path is (most recent first):</p>
 <ul>
@@ -87,7 +87,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
 <li><strong>Roots</strong> (fintech, e-commerce and social network) · Frontend Developer · remote · Aug 2023 – Aug 2025. Architecture and development (frontend and backend) of a fintech platform, a professional social network with WebSockets, an e-commerce store from scratch and an admin panel.</li>
 <li><strong>TSG-SYSTEM</strong> · Frontend Developer · Buenos Aires · Jul 2022 – Aug 2023. Complete migration (frontend and backend) of a desktop system to the web, with Node.js, a structured database, Redux and TypeScript.</li>
 </ul>
-<p>His CV summary says 5 years of experience; the detailed positions start in July 2022. Ask me about Fiserv, Roots or TSG-SYSTEM for the detail.</p>`,
+<p>He has <strong>5 years of experience</strong> in total: his first job is not in the detail of his CV, which is why the listed positions start in July 2022. Ask me about Fiserv, Roots or TSG-SYSTEM for the detail.</p>`,
   },
   fiserv: {
     label: 'What does he do today at Fiserv?',
@@ -310,7 +310,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
 <li><strong>GitHub:</strong> <a href="https://github.com/Javier-ojeda24" target="_blank" rel="noopener">github.com/Javier-ojeda24</a></li>
 <li><strong>CV:</strong> <a href="/Javier-Ojeda-CV-Frontend-Mobile.pdf" download="Javier-Ojeda-CV-Frontend-Mobile.pdf">Download CV (PDF, in Spanish)</a></li>
 </ul>
-<p>His positions are listed in Buenos Aires, Argentina, and one of them (Roots) was remote. For salary, start date or other topics not covered here, it is best to write to him directly.</p>`,
+<p>His positions are listed in Buenos Aires, Argentina, and one of them (Roots) was remote. For salary or other topics not covered here, it is best to write to him directly.</p>`,
   },
   busca: {
     label: 'What is he looking for and how does he want to work?',
@@ -318,7 +318,8 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     src: 'Details confirmed by Javier',
     html: `<p>Javier is <strong>open to offers</strong> and is looking for <strong>frontend</strong>, <strong>native mobile</strong> and also <strong>full stack</strong> roles.</p>
 <p><strong>Work mode:</strong> he is fine working <strong>remote, hybrid or on site</strong>.</p>
-<p>For <strong>salary, expectations or start date</strong> he prefers to talk in person: write to <a href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a>, on <a href="https://wa.me/5491134106104" target="_blank" rel="noopener">WhatsApp</a> or on <a href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>.</p>`,
+<p><strong>Availability:</strong> he can start <strong>immediately</strong>.</p>
+<p>For <strong>salary or expectations</strong> he prefers to talk in person: write to <a href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a>, on <a href="https://wa.me/5491134106104" target="_blank" rel="noopener">WhatsApp</a> or on <a href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>.</p>`,
   },
   idiomas: {
     label: 'What languages does he speak?',

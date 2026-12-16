@@ -1,6 +1,6 @@
 # Huecos de la base de conocimiento del chat
 
-La base (`src/chat/kb.es.ts`, `src/chat/kb.en.ts`) se armó con el CV y el portfolio anterior, y se completó con las respuestas de Javier. Cuando alguien pregunta algo que no está, el chat responde que todavía no hay respuesta y que se sigue trabajando.
+La base (`src/chat/kb.es.ts`, `src/chat/kb.en.ts`) se armó con el CV y el portfolio anterior, y se completó con las respuestas de Javier. Cuando alguien pregunta algo que no está, el chat responde que todavía no hay respuesta y ofrece mandarle la pregunta a Javier por WhatsApp (el enlace lleva la pregunta ya escrita).
 
 Estado: `[x]` cargado · `[~]` cargado a medias · `[ ]` pendiente.
 
@@ -19,13 +19,21 @@ Estado: `[x]` cargado · `[~]` cargado a medias · `[ ]` pendiente.
 - [~] Q11 Formación: se recibe en 2027 → `educacion`. Faltan fechas o enlaces de las certificaciones.
 - [~] Q12 Cómo trabaja: Scrum, pruebas E2E y orquestador de agentes (arquitectura de Gentle Shell) → `metodologia`, `ia`, `calidad`. Falta qué quiere contar de sí mismo como persona.
 
-## Para confirmar con Javier (cambios que hice por inferencia)
+## Confirmado por Javier (ronda 2)
 
-- [ ] C1 **Mis Consultas y el backend:** el portfolio viejo decía «frontend y backend con NestJS». Lo saqué porque dijo que lo suyo fue la app; ¿hizo también backend ahí?
-- [ ] C2 **Café Ritual y Roots:** ¿el encargo real fue por Roots? El chat sigue diciendo que lo hizo en Roots.
-- [ ] C3 **Título:** el CV dice «Frontend Developer»; ahora el sitio dice «Encargado del frontend» / «Frontend lead» solo en Fiserv. ¿Está bien ese texto en inglés?
-- [ ] C4 **Título universitario:** el CV dice Ingeniería en Informática; Javier escribió «ingeniero en sistemas». El sitio mantiene el del CV.
-- [ ] C5 **Años de experiencia:** el CV dice 5 años; los puestos detallados empiezan en julio de 2022.
-- [ ] C6 **Gentle Shell:** ¿está bien presentarlo como la arquitectura con la que trabaja, sin decir que es autor?
-- [ ] C7 **Fecha de incorporación:** el chat deriva a contacto directo; ¿querés dar una fecha o «inmediata»?
-- [ ] C8 **Si queda sin respuesta:** ¿querés que el chat ofrezca dejar un mensaje (por ejemplo, abrir WhatsApp con la pregunta escrita)?
+- [x] C1 Mis Consultas: no hizo backend ahí → ya no figura el backend en el sitio ni en el chat.
+- [x] C2 Café Ritual: el encargo real fue en Roots.
+- [x] C3 Cargo: «Encargado del frontend» (ES) / «Frontend lead» (EN) en Fiserv.
+- [x] C4 Título: se mantiene el del CV (Ingeniería en Informática, egreso 2027).
+- [x] C5 Experiencia: 5 años en total; su primer trabajo no figura en el detalle del CV → `experiencia`. Preguntas como «¿cuántos años de experiencia?» responden con `experiencia`.
+- [x] C6 Gentle Shell: se presenta como la arquitectura con la que trabaja.
+- [x] C7 Incorporación: inmediata → `busca`.
+- [x] C8 Preguntas sin respuesta: botón de WhatsApp con la pregunta escrita (`src/chat/whatsapp.ts`).
+
+## Todavía sin respuesta
+
+- [ ] Primer trabajo de Javier (empresa, período, tareas): no figura en el CV y entra en los 5 años.
+- [ ] Tamaño de los equipos (Fiserv, Roots) y duración de Vogue.
+- [ ] Métricas de Magneto HR y de Mis Consultas.
+- [ ] Fechas o enlaces de las certificaciones (OpenAI, Claude, GitHub Copilot).
+- [ ] Qué quiere contar de sí mismo como persona (intereses, motivación).

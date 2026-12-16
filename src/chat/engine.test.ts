@@ -36,7 +36,7 @@ const cases: ReadonlyArray<readonly [string, string | null]> = [
   // answers confirmed by Javier
   ['que busca, esta abierto a ofertas', 'busca'], ['trabaja remoto o presencial', 'busca'], ['is he open to remote or hybrid work', 'busca'],
   ['que nivel de ingles tiene', 'idiomas'], ['what is his english level', 'idiomas'], ['usa scrum', 'metodologia'], ['does he use agile methodologies', 'metodologia'],
-  ['como usa el orquestador con agentes', 'metodologia'], ['tiene hobbies', 'fuera'], ['does he have hobbies', 'fuera'],
+  ['como usa el orquestador con agentes', 'metodologia'], ['cuantos años de experiencia tiene', 'experiencia'], ['how many years of experience does he have', 'experiencia'], ['tiene hobbies', 'fuera'], ['does he have hobbies', 'fuera'],
 ];
 
 describe('findEntry (keyword matching, Spanish and English)', () => {
