@@ -8,14 +8,14 @@ import { KB_IDS } from './types';
 const EXPECTED_IDS = [
   'perfil', 'fortalezas', 'logros', 'vogue', 'misconsultas', 'magneto', 'cafe', 'backend', 'stack', 'estado', 'calidad', 'ia',
   'educacion', 'contacto', 'fuera', 'experiencia', 'fiserv', 'roots', 'tsg', 'fintech', 'ecommerce', 'rendimiento', 'paneles',
-  'redsocial', 'mobile',
+  'redsocial', 'mobile', 'busca', 'idiomas', 'metodologia',
 ];
 
 // Ported from reference/boceto-src/test-kb.mjs
 const cases: ReadonlyArray<readonly [string, string | null]> = [
   ['quien es javier', 'perfil'], ['contame sobre él', 'perfil'], ['que hace en fiserv?', 'fiserv'], ['trabaja actualmente donde', 'fiserv'],
   ['experiencia con react native', 'mobile'], ['sabe typescript?', 'stack'], ['cómo mejoró las ventas del ecommerce', 'ecommerce'],
-  ['usa IA?', 'ia'], ['cuál es su mail', 'contacto'], ['cuanto cobra / sueldo', 'fuera'], ['habla inglés', 'fuera'],
+  ['usa IA?', 'ia'], ['cuál es su mail', 'contacto'], ['cuanto cobra / sueldo', 'busca'], ['habla inglés', 'idiomas'],
   ['hizo paneles admin con tablas', 'paneles'], ['por qué contratarlo', 'fortalezas'], ['que estudio', 'educacion'],
   ['rendimiento y seo', 'rendimiento'], ['red social con chat', 'redsocial'], ['migración de escritorio', 'tsg'], ['fintech tarjetas', 'fintech'],
   ['usa redux o zustand', 'estado'], ['hace tests con jest', 'calidad'], ['recetas de cocina', null], ['hola', null],
@@ -23,7 +23,7 @@ const cases: ReadonlyArray<readonly [string, string | null]> = [
   // English
   ['who is javier', 'perfil'], ['what does he do at fiserv', 'fiserv'], ['why should we hire him', 'fortalezas'],
   ['how did he increase online sales', 'ecommerce'], ['does he know react native', 'mobile'], ["what's his tech stack", 'stack'],
-  ['does he use ai tools', 'ia'], ['how can I contact him', 'contacto'], ['salary expectations', 'fuera'], ['what are his achievements', 'logros'],
+  ['does he use ai tools', 'ia'], ['how can I contact him', 'contacto'], ['salary expectations', 'busca'], ['what are his achievements', 'logros'],
   ['tell me about his education', 'educacion'], ['experience in fintech', 'fintech'], ['does he have mobile experience', 'mobile'],
   ['where has he worked', 'experiencia'], ['did he build a social network', 'redsocial'], ['admin dashboards', 'paneles'],
   ['how does he improve performance', 'rendimiento'], ['what did he do at TSG', 'tsg'], ['how does he test his code', 'calidad'],
@@ -33,6 +33,10 @@ const cases: ReadonlyArray<readonly [string, string | null]> = [
   ['que es mis consultas', 'misconsultas'], ['magneto hr', 'magneto'], ['hizo una red social profesional para buscar empleo', 'magneto'],
   ['does he know node and databases', 'backend'], ['what is vogue el salvador', 'vogue'], ['what is magneto hr', 'magneto'], ['tell me about mis consultas', 'misconsultas'],
   ['is he full stack', 'backend'], ['tiene github', 'contacto'], ['tiene proyectos de mobile', 'mobile'], ['does he have mobile projects', 'mobile'], ['que proyectos hizo', 'logros'], ['que es cafe ritual', 'cafe'], ['cuentame de la cafeteria', 'cafe'], ['what is cafe ritual', 'cafe'], ['does he have a table booking project', 'cafe'], ['descargar cv', 'contacto'], ['download resume', 'contacto'], ['dame un resumen', 'perfil'], ['does he have a github profile', 'contacto'], ['sus repositorios', 'contacto'], ['quien es el cliente de vogue', 'vogue'], ['que hizo con websockets', 'redsocial'], ['chatbot con ia en fiserv', 'ia'],
+  // answers confirmed by Javier
+  ['que busca, esta abierto a ofertas', 'busca'], ['trabaja remoto o presencial', 'busca'], ['is he open to remote or hybrid work', 'busca'],
+  ['que nivel de ingles tiene', 'idiomas'], ['what is his english level', 'idiomas'], ['usa scrum', 'metodologia'], ['does he use agile methodologies', 'metodologia'],
+  ['como usa el orquestador con agentes', 'metodologia'], ['tiene hobbies', 'fuera'], ['does he have hobbies', 'fuera'],
 ];
 
 describe('findEntry (keyword matching, Spanish and English)', () => {

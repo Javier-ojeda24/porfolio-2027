@@ -24,8 +24,9 @@ export const jobs: Job[] = [
     current: true,
     when: { es: 'Ago 2025 – Presente', en: 'Aug 2025 – Present' },
     company: 'Fiserv',
-    where: t('Frontend Developer · Buenos Aires'),
+    where: { es: 'Encargado del frontend · Buenos Aires', en: 'Frontend lead · Buenos Aires' },
     bullets: [
+      { es: 'Lidera el frontend del proyecto junto con producto y organiza las tareas del equipo.', en: 'Leads the project frontend together with product and organizes the team tasks.' },
       { es: 'Desarrollo frontend de una app fintech para el ecosistema Mastercard.', en: 'Frontend development of a fintech app for the Mastercard ecosystem.' },
       { es: 'Gestión de tarjetas en tiempo real: dar de baja, denunciar, pausar y deshabilitar.', en: 'Real-time card management: block, report, pause and disable.' },
       { es: 'Chatbot con IA que redujo la carga del equipo de soporte.', en: "AI chatbot that reduced the support team's load." },

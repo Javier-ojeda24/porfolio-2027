@@ -48,16 +48,16 @@ export const projects: Project[] = [
   {
     askId: 'misconsultas',
     name: 'Mis Consultas',
-    tag: { es: 'Fintech · Frontend y backend', en: 'Fintech · Frontend and backend' },
+    tag: { es: 'Fintech · Fiserv', en: 'Fintech · Fiserv' },
     description: {
-      es: 'Plataforma tecnológica financiera enfocada en seguridad y alto rendimiento. Desarrollo frontend y backend con pruebas unitarias exhaustivas y protocolos de seguridad estrictos.',
-      en: 'Fintech platform focused on security and high performance. Frontend and backend development with exhaustive unit tests and strict security protocols.',
+      es: 'Plataforma tecnológica financiera enfocada en seguridad y alto rendimiento. Primero en web y ahora en app nativa: la llevó desde cero hasta iOS y Play Store, con todo el flujo de cuotificación.',
+      en: 'Fintech platform focused on security and high performance. Web first and now a native app: built from scratch and shipped to iOS and the Play Store, with the full installment-plan flow.',
     },
     tech: [
       'TypeScript',
-      'NestJS',
-      { es: 'Pruebas unitarias', en: 'Unit testing' },
-      { es: 'Protocolos de seguridad', en: 'Security protocols' },
+      'React Native',
+      { es: 'App iOS y Android', en: 'iOS and Android app' },
+      { es: 'Cuotificación', en: 'Installment plans' },
     ],
     url: 'https://misconsultas.com.ar/home',
     host: 'misconsultas.com.ar',
@@ -97,11 +97,12 @@ export const projects: Project[] = [
     name: 'Café Ritual',
     tag: { es: 'Sitio web · Roots', en: 'Website · Roots' },
     description: {
-      es: 'Sitio web para una cafetería de especialidad: portada con propuesta de valor, carta interactiva con filtros por categoría, galería y formulario de reserva de mesa.',
-      en: 'Website for a specialty coffee shop: hero with value proposition, interactive menu with category filters, gallery and a table booking form.',
+      es: 'Demo de un encargo real (el proyecto original no puede mostrarse por política de seguridad): portada con propuesta de valor, carta interactiva con filtros, galería y reserva de mesa con Firebase.',
+      en: 'Demo of a real commission (the original project cannot be shown because of a security policy): hero with value proposition, interactive menu with filters, gallery and table booking with Firebase.',
     },
     tech: [
       'React',
+      'Firebase',
       { es: 'Carta interactiva', en: 'Interactive menu' },
       { es: 'Formulario de reservas', en: 'Booking form' },
       { es: 'Galería', en: 'Gallery' },

@@ -10,7 +10,8 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     html: `<p>Javier Ojeda is a <strong>Frontend Developer (web and mobile) with backend knowledge</strong>, with <strong>5 years of experience</strong> building scalable, high-performance web interfaces and mobile apps that serve real business needs.</p>
 <p>He specializes in <strong>React, React Native, Next.js and TypeScript</strong> and adds backend experience with <strong>Node.js and NestJS</strong>, databases (<strong>PostgreSQL and MongoDB</strong>), REST API integration, testing and admin dashboards. He has worked in <strong>fintech and e-commerce</strong>, as well as maintaining and migrating existing applications.</p>
 <p>His approach: understand the product end to end and build solutions that are <strong>clear, maintainable and centered on the user experience</strong>, with pixel-perfect design and Clean Code. He also applies AI to improve productivity.</p>
-<p>He currently works at <strong>Fiserv</strong> (since August 2025) and is studying Computer Engineering at Universidad Siglo 21.</p>`,
+<p>He currently works at <strong>Fiserv</strong> (since August 2025) as the <strong>frontend lead</strong>, leading the project together with product. He is studying Computer Engineering at Universidad Siglo 21 and expects to graduate in 2027.</p>
+<p>He is looking for <strong>frontend, native mobile and also full stack</strong> roles, and is open to offers.</p>`,
   },
   fortalezas: {
     label: 'Why hire him?',
@@ -55,7 +56,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     kw: ['vogue', 'el salvador', 'inventory', 'payment gateway', 'gateway', 'shopping cart'],
     src: 'Portfolio · Featured projects',
     html: `<p><strong>Vogue El Salvador</strong> is a modern <strong>e-commerce</strong> platform with end-to-end (Full Stack) development: shopping cart, inventory management, payment gateway and admin dashboard.</p>
-<p>It is the e-commerce he developed at <strong>Roots</strong>: according to his CV, the shopping experience helped <strong>increase online sales by 150%</strong>.</p>
+<p>It is the e-commerce he developed at <strong>Roots</strong> <strong>as a full stack developer, from scratch to production</strong>: on the client side and on the backend, where he supported the team building the <strong>routes and the functionality of the payment methods</strong>. According to his CV, the shopping experience helped <strong>increase online sales by 150%</strong>.</p>
 <p><strong>Technologies:</strong> React, TypeScript, Node.js, NestJS, PostgreSQL and GitLab.</p>
 <p>You can visit it at <a href="https://vogueelsalvador.com/" target="_blank" rel="noopener">vogueelsalvador.com</a>.</p>`,
   },
@@ -63,8 +64,8 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     label: 'What is Mis Consultas?',
     kw: ['mis consultas', 'misconsultas'],
     src: 'Portfolio · Featured projects',
-    html: `<p><strong>Mis Consultas</strong> is a <strong>fintech</strong> platform focused on <strong>security and high performance</strong>. Javier did the frontend and backend development, implementing <strong>exhaustive unit tests</strong> and <strong>strict security protocols</strong>.</p>
-<p><strong>Technologies:</strong> frontend with TypeScript, backend with NestJS, unit testing and security protocols.</p>
+    html: `<p><strong>Mis Consultas</strong> is a <strong>fintech</strong> platform focused on <strong>security and high performance</strong>. It is the product he works on at <strong>Fiserv</strong>: the web version came first and the <strong>native app</strong> is now under development.</p>
+<p>Javier built the app <strong>from scratch all the way to publishing it on iOS (App Store) and Android (Play Store)</strong>, and integrated the whole installment-plan flow and the rest of the app's flows.</p>
 <p>You can visit it at <a href="https://misconsultas.com.ar/home" target="_blank" rel="noopener">misconsultas.com.ar</a>.</p>`,
   },
   magneto: {
@@ -72,7 +73,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     kw: ['magneto', 'magneto hr', 'magnetohr', 'job search', 'job seeking', 'professional social network', 'job board'],
     src: 'Portfolio · Featured projects',
     html: `<p><strong>Magneto HR</strong> is a <strong>professional social network</strong> focused on job seeking. Javier worked on <strong>advanced UI/UX design</strong>, interactive interface development and unit tests to ensure stability.</p>
-<p>It is the professional social network he built at <strong>Roots</strong>, with live chat and real-time notifications (WebSockets), roles and permissions.</p>
+<p>It is the professional social network he built at <strong>Roots</strong>, with live chat and real-time notifications (WebSockets), roles and permissions. His task there was the <strong>live chat and the real-time notifications on the frontend side</strong>, using WebSockets.</p>
 <p><strong>Technologies:</strong> React, Next.js, UI/UX design, unit testing and Tailwind CSS.</p>
 <p>You can visit it at <a href="https://magnetohr.com/es/jobseeker" target="_blank" rel="noopener">magnetohr.com</a>.</p>`,
   },
@@ -82,7 +83,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     src: 'Professional experience · Portfolio',
     html: `<p>According to his CV and portfolio, his career path is (most recent first):</p>
 <ul>
-<li><strong>Fiserv</strong> · Frontend Developer · Buenos Aires · Aug 2025 – present. Frontend of a fintech app for Mastercard, with card management flows and an AI chatbot; also React Native and Next.js components.</li>
+<li><strong>Fiserv</strong> · Frontend lead (leads the project) · Buenos Aires · Aug 2025 – present. Frontend of a fintech app for Mastercard (Mis Consultas), with card management flows and an AI chatbot; first on the web and now the native app with React Native.</li>
 <li><strong>Roots</strong> (fintech, e-commerce and social network) · Frontend Developer · remote · Aug 2023 – Aug 2025. Architecture and development (frontend and backend) of a fintech platform, a professional social network with WebSockets, an e-commerce store from scratch and an admin panel.</li>
 <li><strong>TSG-SYSTEM</strong> · Frontend Developer · Buenos Aires · Jul 2022 – Aug 2023. Complete migration (frontend and backend) of a desktop system to the web, with Node.js, a structured database, Redux and TypeScript.</li>
 </ul>
@@ -92,7 +93,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     label: 'What does he do today at Fiserv?',
     kw: ['fiserv', 'mastercard', 'currently', 'current job', 'right now', 'current role', 'what does he do now', 'where does he work now'],
     src: 'Professional experience · Fiserv · Portfolio',
-    html: `<p>Since <strong>August 2025</strong> he is a <strong>Frontend Developer</strong> at <strong>Fiserv</strong> (Buenos Aires). His work combines web and mobile:</p>
+    html: `<p>Since <strong>August 2025</strong> he is the <strong>frontend lead</strong> at <strong>Fiserv</strong> (Buenos Aires): he leads the project together with product and organizes the tasks. The product is <strong>Mis Consultas</strong>: it was built for the web first and the native app is now under development. His work combines web and mobile:</p>
 <ul>
 <li><strong>Frontend development</strong> of a fintech application for the Mastercard card ecosystem, ensuring a consistent, responsive and highly secure experience.</li>
 <li><strong>Real-time card management:</strong> complex flows to block, report, pause and disable cards.</li>
@@ -198,13 +199,14 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     src: 'Professional experience · Technical skills',
     html: `<p>Javier works with <strong>React Native</strong> for iOS and Android. At <strong>Fiserv</strong> he develops and maintains cross-platform mobile apps, caring for the <strong>quality, compatibility and evolution</strong> of features.</p>
 <p>He also collaborates on the <strong>migration and evolution of existing applications</strong>, adapting features to run in mobile environments.</p>
+<p>His most important mobile project is the <strong>Mis Consultas</strong> app: he built it <strong>from scratch all the way to publishing it on iOS (App Store) and Android (Play Store)</strong>, and integrated the whole installment-plan flow and the rest of the app's flows. The product was first built for the web and the native version is now under development.</p>
 <p>His CV sums it up like this: maintenance and migration of applications, with attention to compatibility and quality. Since he also works with React and Next.js on the web, he shares logic, types and state patterns between both worlds.</p>`,
   },
   cafe: {
     label: 'What is Café Ritual?',
     kw: ['cafe ritual', 'caferitual', 'coffee shop', 'coffee', 'cafe website', 'table booking', 'book a table', 'interactive menu', 'reservations', 'booking', 'booking form'],
     src: 'Portfolio · Projects',
-    html: `<p><strong>Café Ritual</strong> is a website for a specialty coffee shop that Javier built at <strong>Roots</strong>.</p>
+    html: `<p><strong>Café Ritual</strong> is a website for a specialty coffee shop that Javier built at <strong>Roots</strong>. It started as a <strong>real commission</strong> whose project cannot be shown because of a security policy; the one published is a <strong>demo</strong>.</p>
 <ul>
 <li><strong>Hero and value proposition:</strong> «Where coffee becomes a ritual», with shortcuts to the menu and to booking.</li>
 <li><strong>Story of the place</strong> with highlighted figures.</li>
@@ -212,8 +214,8 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
 <li><strong>Gallery</strong> of moments from the venue.</li>
 <li><strong>Table booking form</strong> with opening hours, party size, date and a special note.</li>
 </ul>
-<p><strong>Technologies:</strong> React.</p>
-<p>You can visit it at <a href="https://cafe-ritual.netlify.app/" target="_blank" rel="noopener">cafe-ritual.netlify.app</a>.</p>`,
+<p><strong>Technologies:</strong> React and Firebase as the database, where bookings are scheduled.</p>
+<p>You can see the demo at <a href="https://cafe-ritual.netlify.app/" target="_blank" rel="noopener">cafe-ritual.netlify.app</a>.</p>`,
   },
   backend: {
     label: 'What does he know about backend and databases?',
@@ -264,7 +266,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     src: 'Technical skills · Fiserv',
     html: `<p>Quality shows up in several ways in his CV:</p>
 <ul>
-<li><strong>Testing:</strong> Jest and React Testing Library, with component testing and validation.</li>
+<li><strong>Testing:</strong> Jest and React Testing Library, with component testing and validation, plus <strong>end-to-end (E2E)</strong> tests.</li>
 <li><strong>Code review</strong> and best practices, applied at Fiserv in a financial context.</li>
 <li><strong>Frontend security</strong> as an explicit practice in his current work.</li>
 <li><strong>Web performance, technical SEO and accessibility</strong> listed among his skills.</li>
@@ -283,6 +285,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
 <li><strong>Setup:</strong> he works with LLMs and <strong>MCP</strong> connections to speed up analysis, development and automation.</li>
 <li><strong>Criterion:</strong> he keeps technical review over what gets generated.</li>
 <li><strong>In product:</strong> at Fiserv he implemented an <strong>AI chatbot</strong> to assist users, which significantly reduced the support team's operational load, and Next.js components with real-time AI support.</li>
+<li><strong>Working with agents:</strong> he builds an <strong>orchestrator</strong> that delegates tasks to specialized agents (explore, implement, verify), with the work recorded as tasks and checks run before anything is called done. It is the architecture Gentle Shell proposes, and the one he works with.</li>
 <li><strong>Certifications:</strong> OpenAI, Claude and GitHub Copilot.</li>
 </ul>
 <p>In other words, AI speeds the work up but does not replace technical judgment: he still decides, reviews and answers for the result.</p>`,
@@ -291,13 +294,13 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
     label: 'What studies and certifications does he have?',
     kw: ['education', 'studies', 'study', 'studying', 'university', 'degree', 'engineering', 'certifications', 'certification', 'certificate', 'training', 'courses', 'school'],
     src: 'Certifications and education',
-    html: `<p><strong>Education:</strong> he is studying <strong>Computer Engineering</strong> at <strong>Universidad Siglo 21</strong> (2023 – present).</p>
+    html: `<p><strong>Education:</strong> he is studying <strong>Computer Engineering</strong> at <strong>Universidad Siglo 21</strong> (2023 – present) and expects to <strong>graduate in 2027</strong>.</p>
 <p><strong>Certifications:</strong> OpenAI, Claude and GitHub Copilot.</p>
 <p>His academic training runs in parallel with his professional work: he started the degree while at TSG-SYSTEM and continues it today while working at Fiserv.</p>`,
   },
   contacto: {
     label: 'How can I contact Javier?',
-    kw: ['contact', 'contact him', 'get in touch', 'reach', 'reach him', 'email', 'mail', 'phone', 'phone number', 'linkedin', 'write to', 'talk to', 'meeting', 'schedule', 'interview', 'location', 'where does he live', 'based', 'remote', 'whatsapp', 'call', 'github', 'repository', 'repositories', 'open source', 'code samples', 'download cv', 'download resume', 'resume', 'pdf'],
+    kw: ['contact', 'contact him', 'get in touch', 'reach', 'reach him', 'email', 'mail', 'phone', 'phone number', 'linkedin', 'write to', 'talk to', 'meeting', 'schedule', 'interview', 'location', 'where does he live', 'based', 'whatsapp', 'call', 'github', 'repository', 'repositories', 'open source', 'code samples', 'download cv', 'download resume', 'resume', 'pdf'],
     src: 'CV header',
     html: `<p>These are Javier's contact options:</p>
 <ul>
@@ -307,14 +310,40 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
 <li><strong>GitHub:</strong> <a href="https://github.com/Javier-ojeda24" target="_blank" rel="noopener">github.com/Javier-ojeda24</a></li>
 <li><strong>CV:</strong> <a href="/Javier-Ojeda-CV-Frontend-Mobile.pdf" download="Javier-Ojeda-CV-Frontend-Mobile.pdf">Download CV (PDF, in Spanish)</a></li>
 </ul>
-<p>His positions are listed in Buenos Aires, Argentina, and one of them (Roots) was remote. For topics such as availability, expectations or languages, which the CV does not detail, it is best to write to him directly.</p>`,
+<p>His positions are listed in Buenos Aires, Argentina, and one of them (Roots) was remote. For salary, start date or other topics not covered here, it is best to write to him directly.</p>`,
+  },
+  busca: {
+    label: 'What is he looking for and how does he want to work?',
+    kw: ['looking for', 'open to', 'open to offers', 'offers', 'opportunity', 'opportunities', 'role', 'type of role', 'work mode', 'remote', 'hybrid', 'on site', 'onsite', 'work from home', 'salary', 'pay', 'expectations', 'compensation', 'availability', 'available', 'start date', 'native'],
+    src: 'Details confirmed by Javier',
+    html: `<p>Javier is <strong>open to offers</strong> and is looking for <strong>frontend</strong>, <strong>native mobile</strong> and also <strong>full stack</strong> roles.</p>
+<p><strong>Work mode:</strong> he is fine working <strong>remote, hybrid or on site</strong>.</p>
+<p>For <strong>salary, expectations or start date</strong> he prefers to talk in person: write to <a href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a>, on <a href="https://wa.me/5491134106104" target="_blank" rel="noopener">WhatsApp</a> or on <a href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>.</p>`,
+  },
+  idiomas: {
+    label: 'What languages does he speak?',
+    kw: ['english', 'english level', 'speak', 'spoken languages', 'language level', 'languages', 'language', 'bilingual', 'spanish', 'b1'],
+    src: 'Details confirmed by Javier',
+    html: `<p>Javier is a <strong>native Spanish</strong> speaker and has <strong>English</strong> at a <strong>B1 spoken</strong> level with <strong>good written</strong> English.</p>
+<p>So he reads technical documentation and writes in English comfortably. If the role needs fluent spoken English, it is worth talking to him directly.</p>`,
+  },
+  metodologia: {
+    label: 'How does he work in a team and with which methodologies?',
+    kw: ['methodology', 'methodologies', 'agile', 'scrum', 'sprint', 'sprints', 'e2e', 'end to end', 'how does he work', 'workflow', 'orchestrator', 'orchestration', 'gentle shell', 'agents', 'leadership', 'lead', 'leads', 'team'],
+    src: 'Details confirmed by Javier',
+    html: `<p>Javier works with <strong>agile methodologies</strong>, such as <strong>Scrum</strong>, and uses <strong>E2E (end-to-end)</strong> tests.</p>
+<ul>
+<li><strong>Leadership:</strong> at Fiserv he is in charge of the frontend: he leads the project together with product and organizes the tasks.</li>
+<li><strong>AI in his daily flow:</strong> he builds an <strong>orchestrator</strong> that delegates tasks to specialized agents. It is the <strong>Gentle Shell</strong> architecture: a coordinator that explores the code, hands out the work, records the tasks and verifies results before calling them done.</li>
+<li><strong>Criterion:</strong> AI speeds the work up, but technical review stays with him.</li>
+</ul>`,
   },
   fuera: {
-    label: 'What about salary, availability or languages?',
-    kw: ['salary', 'pay', 'expectations', 'compensation', 'availability', 'available', 'english', 'english level', 'speak', 'spoken languages', 'language level', 'hobbies', 'hobby', 'age', 'family', 'references'],
+    label: 'What about hobbies, age or references?',
+    kw: ['hobbies', 'hobby', 'age', 'family', 'references', 'interests'],
     src: 'Not in the CV',
     html: `<p>That is <strong>not loaded yet</strong> in my knowledge base (we are still working on completing it) and I prefer not to make it up. What I can tell you is what is documented: experience, stack, achievements and education.</p>
-<p>For salary, availability, language level or references, the most direct route is to write to him: <a href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a> or via <a href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>.</p>`,
+<p>For references, personal interests or other topics, the most direct route is to write to him: <a href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a> or via <a href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>.</p>`,
   },
 };
 

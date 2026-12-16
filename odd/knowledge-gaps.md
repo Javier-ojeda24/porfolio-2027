@@ -1,25 +1,31 @@
 # Huecos de la base de conocimiento del chat
 
-La base (`src/chat/kb.es.ts`, `src/chat/kb.en.ts`) se armó con el CV y el portfolio anterior. Cuando alguien pregunta algo que no está, el chat responde que todavía no hay respuesta y que se sigue trabajando.
-Esta lista reúne lo que falta. Cada respuesta de Javier se agrega a la base en español e inglés, con su prueba.
+La base (`src/chat/kb.es.ts`, `src/chat/kb.en.ts`) se armó con el CV y el portfolio anterior, y se completó con las respuestas de Javier. Cuando alguien pregunta algo que no está, el chat responde que todavía no hay respuesta y que se sigue trabajando.
 
-Estado: `[ ]` pendiente · `[x]` cargado en la base.
+Estado: `[x]` cargado · `[~]` cargado a medias · `[ ]` pendiente.
 
-## Preguntas abiertas para Javier
+## Respondido por Javier (ronda 1)
 
-- [ ] Q1 **Qué buscás ahora**: tipo de rol (frontend, mobile, full stack), tipo de empresa, ¿estás abierto a ofertas?
-- [ ] Q2 **Modalidad y ubicación**: ¿remoto, híbrido o presencial? ¿Desde dónde trabajás (Buenos Aires)? ¿Disponibilidad para empezar?
-- [ ] Q3 **Idiomas**: nivel de inglés (hablado y escrito) y otros idiomas.
-- [ ] Q4 **Salario**: ¿querés que el chat dé una pretensión, un rango, o que siempre derive a contacto directo?
-- [ ] Q5 **Mobile**: qué apps React Native hiciste o mantenés en Fiserv (qué pantallas, qué parte tuya), ¿hay enlaces a tiendas o capturas que se puedan mostrar?
-- [ ] Q6 **Vogue El Salvador**: qué hiciste vos exactamente (solo frontend, o también backend con NestJS y PostgreSQL), tamaño del equipo y tiempo.
-- [ ] Q7 **Mis Consultas**: ¿de qué empresa fue, en qué período, y qué parte tuya (frontend, backend, pruebas, seguridad)?
-- [ ] Q8 **Magneto HR**: tu aporte concreto (UI/UX, chat en vivo con WebSockets, pruebas) y si hay alguna métrica.
-- [ ] Q9 **Café Ritual**: ¿fue un encargo real o una demo? ¿Qué tecnologías usaste además de React (estilos, animaciones)? ¿El formulario de reservas guarda datos en algún lado?
-- [ ] Q10 **Fiserv**: cargo exacto, tamaño del equipo, ¿liderás gente? (el portfolio viejo decía «Lead», el CV no).
-- [ ] Q11 **Formación**: fecha estimada de egreso de Ingeniería en Informática (Siglo 21) y detalle de las certificaciones (OpenAI, Claude, GitHub Copilot): fechas o enlaces de verificación.
-- [ ] Q12 **Cómo trabajás**: metodologías, testing que usás en el día a día, cómo usás la IA en tu flujo, y algo de tu perfil personal que quieras que el chat cuente (intereses, qué te motiva).
+- [x] Q1 Qué busca: frontend, nativo y full stack; abierto a ofertas → entrada `busca`.
+- [x] Q2 Modalidad: híbrida, remota o presencial → `busca`.
+- [x] Q3 Idiomas: inglés B1 hablado y buen nivel escrito → `idiomas`.
+- [x] Q4 Salario: que derive a contacto directo → `busca`.
+- [~] Q5 Mobile: app de Mis Consultas desde cero hasta iOS y Play Store, con el flujo de cuotificación → `mobile`, `misconsultas`. Faltan pantallas concretas y enlaces a las tiendas.
+- [~] Q6 Vogue: full stack, desde cero hasta producción, rutas y métodos de pago del backend → `vogue`. Falta tamaño del equipo y duración.
+- [x] Q7 Mis Consultas es de Fiserv (primero web, ahora app nativa) → `misconsultas`, `fiserv`.
+- [~] Q8 Magneto HR: chat en vivo y notificaciones en tiempo real (frontend, WebSockets) → `magneto`. Falta alguna métrica.
+- [~] Q9 Café Ritual: demo de un encargo real que no se puede mostrar; usa Firebase para los turnos → `cafe`. Falta qué más se usó además de React.
+- [~] Q10 Fiserv: encargado del frontend, lidera con producto y organiza las tareas → `fiserv`, `perfil`, `experiencia`, `metodologia`. Falta tamaño del equipo.
+- [~] Q11 Formación: se recibe en 2027 → `educacion`. Faltan fechas o enlaces de las certificaciones.
+- [~] Q12 Cómo trabaja: Scrum, pruebas E2E y orquestador de agentes (arquitectura de Gentle Shell) → `metodologia`, `ia`, `calidad`. Falta qué quiere contar de sí mismo como persona.
 
-## Ya cargado (CV + portfolio anterior)
+## Para confirmar con Javier (cambios que hice por inferencia)
 
-Perfil, fortalezas, logros, experiencia (Fiserv, Roots, TSG-SYSTEM), proyectos (Vogue, Mis Consultas, Magneto HR, Café Ritual), stack, backend y bases de datos, arquitectura de estado, calidad y seguridad, IA aplicada, educación y certificaciones, contacto (email, LinkedIn, GitHub, CV, WhatsApp).
+- [ ] C1 **Mis Consultas y el backend:** el portfolio viejo decía «frontend y backend con NestJS». Lo saqué porque dijo que lo suyo fue la app; ¿hizo también backend ahí?
+- [ ] C2 **Café Ritual y Roots:** ¿el encargo real fue por Roots? El chat sigue diciendo que lo hizo en Roots.
+- [ ] C3 **Título:** el CV dice «Frontend Developer»; ahora el sitio dice «Encargado del frontend» / «Frontend lead» solo en Fiserv. ¿Está bien ese texto en inglés?
+- [ ] C4 **Título universitario:** el CV dice Ingeniería en Informática; Javier escribió «ingeniero en sistemas». El sitio mantiene el del CV.
+- [ ] C5 **Años de experiencia:** el CV dice 5 años; los puestos detallados empiezan en julio de 2022.
+- [ ] C6 **Gentle Shell:** ¿está bien presentarlo como la arquitectura con la que trabaja, sin decir que es autor?
+- [ ] C7 **Fecha de incorporación:** el chat deriva a contacto directo; ¿querés dar una fecha o «inmediata»?
+- [ ] C8 **Si queda sin respuesta:** ¿querés que el chat ofrezca dejar un mensaje (por ejemplo, abrir WhatsApp con la pregunta escrita)?
