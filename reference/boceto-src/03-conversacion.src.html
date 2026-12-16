@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Ojeda · Frontend Developer — Conversación</title>
+<style>
+:root{
+  --bg0:#0d0b1f; --bg1:#15112e; --tx:#f4f2fb; --mut:rgba(244,242,251,.72); --sf:rgba(255,255,255,.06); --bd:rgba(255,255,255,.13);
+  --pe:#ffb38a; --pe-ink:#1a0f0a; --vi:#9b86ff; --ease:cubic-bezier(.22,1,.36,1);
+  --disp:"Bahnschrift","Arial Narrow","Roboto Condensed","Segoe UI",system-ui,sans-serif; --body:system-ui,"Segoe UI",Roboto,sans-serif;
+  --pad:clamp(18px,4vw,56px); --max:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--tx);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:radial-gradient(60% 40% at 15% 0%,rgba(124,92,255,.28),transparent 70%),radial-gradient(50% 40% at 90% 10%,rgba(255,179,138,.18),transparent 70%),linear-gradient(180deg,var(--bg0),var(--bg1));background-attachment:fixed;background-color:var(--bg0)}
+a{color:var(--pe)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--vi);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--pe);color:var(--pe-ink);padding:10px 16px;border-radius:999px;font-weight:700;z-index:100}
+.skip:focus{top:12px}
+.disp{font-family:var(--disp);font-weight:800;font-variation-settings:"wdth" 70;text-transform:uppercase;line-height:.9;letter-spacing:-.005em;margin:0;text-wrap:balance}
+.wrap{width:min(100% - var(--pad)*2,var(--max));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,transform .3s var(--ease),box-shadow .3s}
+.btn--p{background:var(--pe);color:var(--pe-ink);box-shadow:0 10px 30px -10px rgba(255,179,138,.7)}
+.btn--p:hover{background:#ffc6a6;transform:translateY(-1px)}
+.btn--g{background:var(--sf);border:1px solid var(--bd);color:var(--tx)}
+.btn--g:hover{background:rgba(255,255,255,.13)}
+.btn--sm{min-height:42px;padding:8px 16px;font-size:14px}
+.glass{background:var(--sf);border:1px solid var(--bd);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+
+/* hero chat */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);max-width:1440px;margin:0 auto}
+.top__n{font-weight:700;letter-spacing:.02em}
+.top__n span{color:var(--mut);font-weight:500}
+.top__links{display:flex;gap:6px}
+.top__links a{padding:9px 14px;border-radius:999px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600}
+.top__links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.hero{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center;padding:20px var(--pad) 40px}
+.chat{width:min(100%,860px);margin:0 auto;display:flex;flex-direction:column;align-items:stretch}
+.chat__h{text-align:center;font-size:clamp(46px,8.6vw,120px);transition:font-size .6s var(--ease),margin .6s var(--ease)}
+.chat__h em{font-style:normal;color:var(--pe)}
+.chat__p{text-align:center;color:var(--mut);margin:18px auto 30px;max-width:52ch;transition:opacity .4s,max-height .5s var(--ease),margin .5s var(--ease);max-height:6em}
+.log{overflow-y:auto;display:flex;flex-direction:column;gap:16px;max-height:0;opacity:0;padding:0 4px;scrollbar-width:thin;position:relative;transition:max-height .6s var(--ease),opacity .4s,margin .5s var(--ease)}
+.chat[data-started="true"] .log{max-height:56vh;opacity:1;margin-bottom:18px;padding:6px 4px}
+.chat[data-started="true"] .chat__h{font-size:clamp(28px,3.4vw,44px);margin-bottom:6px;text-align:left}
+.chat[data-started="true"] .chat__p{opacity:0;max-height:0;margin:0}
+.bar{display:flex;gap:8px;align-items:center;padding:8px;border-radius:999px;position:relative}
+.bar:focus-within{border-color:rgba(155,134,255,.8);box-shadow:0 0 0 4px rgba(155,134,255,.18)}
+.bar input{flex:1;min-width:0;height:56px;padding:0 22px;border:0;background:transparent;color:#fff;font:inherit;font-size:clamp(16px,1.6vw,19px)}
+.bar input:focus{outline:none}.bar input::placeholder{color:rgba(244,242,251,.6)}
+.hint{min-height:1.4em;margin:8px 22px 0;font-size:13.5px;color:#ffd08a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chat[data-started="true"] .chips{display:none}
+.chip{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:999px;border:1px solid var(--bd);background:var(--sf);font-size:14.5px;font-weight:600;color:var(--tx);text-align:left;transition:background .2s,border-color .2s}
+.chip:hover{background:rgba(255,179,138,.16);border-color:var(--pe)}
+.reset{display:none;align-self:center;margin-top:14px;font-size:13.5px;font-weight:600;color:var(--mut);padding:8px 14px;border-radius:999px;border:1px solid var(--bd);min-height:40px}
+.chat[data-started="true"] .reset{display:inline-flex;align-items:center}
+.reset:hover{color:#fff;border-color:var(--pe)}
+.note{text-align:center;font-size:12.5px;color:var(--mut);margin:18px 0 0}
+.scroll{text-align:center;margin-top:30px}
+.scroll a{display:inline-flex;align-items:center;gap:8px;color:var(--mut);text-decoration:none;font-size:14px;font-weight:600;min-height:44px}
+.scroll a:hover{color:#fff}
+
+/* messages */
+.msg{max-width:94%}.msg--user{align-self:flex-end}
+.msg__who{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.msg--user .msg__who{text-align:right}
+.msg__body{padding:14px 18px;border-radius:20px;font-size:15.5px;line-height:1.62}
+.msg--bot .msg__body{background:var(--sf);border:1px solid var(--bd);border-top-left-radius:6px}
+.msg--user .msg__body{background:var(--pe);color:var(--pe-ink);font-weight:600;border-top-right-radius:6px}
+.msg__body p{margin:0 0 .8em}.msg__body p:last-child{margin-bottom:0}
+.msg__body ul{margin:.2em 0 .8em;padding-left:1.15em}.msg__body li{margin:.4em 0}
+.msg__body strong{color:#fff}.msg--user .msg__body strong{color:inherit}
+.msg__src{font-size:12.5px;color:var(--mut);margin:8px 4px 0}
+.msg__follow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg__follow-t{font-size:12.5px;color:var(--mut);flex-basis:100%}
+.dots{display:inline-flex;gap:5px;align-items:center;height:22px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--pe);animation:bl 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+
+/* bento */
+.sec{padding:clamp(60px,8vw,110px) 0 40px}
+.sec__h{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.sec__h h2{font-size:clamp(36px,5vw,68px)}
+.sec__h p{color:var(--mut);margin:12px 0 0}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.tile{position:relative;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.tile h3{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pe)}
+.tile h4{margin:0;font-family:var(--disp);font-weight:800;font-variation-settings:"wdth" 70;text-transform:uppercase;font-size:clamp(28px,3vw,42px);line-height:.95}
+.tile p{margin:0;color:var(--mut)}
+.tile ul{margin:0;padding-left:1.1em;color:rgba(244,242,251,.86)}.tile li{margin:.4em 0}
+.tile .btn{margin-top:auto;align-self:flex-start}
+.t-profile{grid-column:span 7;grid-row:span 2}
+.t-profile p{font-size:clamp(17px,1.6vw,21px);color:var(--tx);line-height:1.5}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{padding:6px 14px;border-radius:999px;border:1px solid var(--bd);font-size:14px;background:rgba(255,255,255,.05)}
+.t-m{grid-column:span 5;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:none;border:0;padding:0;backdrop-filter:none}
+.m{border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.m b{font-family:var(--disp);font-weight:800;font-variation-settings:"wdth" 70;font-size:clamp(40px,4.4vw,60px);line-height:.9}
+.m b i{font-style:normal;color:var(--pe)}
+.m span{font-size:13.5px;color:var(--mut);line-height:1.35}
+.t-now{grid-column:span 12;background:linear-gradient(120deg,rgba(124,92,255,.22),rgba(255,179,138,.12));}
+.t-now .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;align-items:start}
+.t-job{grid-column:span 6}
+.t-stack{grid-column:span 7}
+.t-ai{grid-column:span 5}
+.when{font-size:13px;color:var(--mut);font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--bd);font-size:14px}
+.cnote{font-size:12.5px;color:var(--mut);margin:14px 4px 0;text-align:center}
+
+/* footer */
+.contact{margin-top:clamp(50px,7vw,90px);padding:clamp(48px,6vw,84px) var(--pad) 50px;text-align:center}
+.contact h2{font-size:clamp(52px,9vw,130px)}
+.contact__links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.contact small{display:block;margin-top:48px;color:var(--mut);font-size:13px}
+
+@media (max-width:1020px){
+  .t-profile,.t-m,.t-job,.t-stack,.t-ai{grid-column:span 12}.t-profile{grid-row:auto}
+  .top__links{display:none}
+}
+@media (max-width:640px){
+  .t-now .cols{grid-template-columns:1fr}
+  .bar{border-radius:28px;flex-wrap:wrap}.bar input{flex-basis:100%;height:52px}.bar .btn{flex:1}
+  .msg{max-width:100%}
+  .chat[data-started="true"] .log{max-height:50vh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#chat">Ir a la conversación</a>
+<header class="top">
+  <div class="top__n">Javier Ojeda <span>· Frontend Developer</span></div>
+  <nav class="top__links" aria-label="Principal"><a href="#cv">Recorrer el CV</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="chat" data-chat id="chat">
+    <h1 class="disp chat__h">¿Qué querés saber de <em>Javier</em>?</h1>
+    <p class="chat__p">Frontend developer web y mobile, con cinco años en fintech y e-commerce. Preguntale lo que necesites: las respuestas salen de su CV.</p>
+    <div class="log" data-chat-log role="log" aria-live="polite" aria-label="Conversación"></div>
+    <form data-chat-form>
+      <div class="bar glass">
+        <label class="sr" for="chat-q">Tu pregunta sobre Javier</label>
+        <input id="chat-q" data-chat-input type="text" maxlength="280" autocomplete="off" placeholder="Preguntá: ¿qué hizo en fintech?">
+        <button class="btn btn--p" type="submit">Preguntar</button>
+      </div>
+      <p class="hint" data-chat-hint aria-live="polite"></p>
+    </form>
+    <div class="chips" role="group" aria-label="Preguntas sugeridas">
+      <button type="button" class="chip" data-id="perfil">¿Quién es Javier?</button>
+      <button type="button" class="chip" data-id="fortalezas">¿Por qué contratarlo?</button>
+      <button type="button" class="chip" data-id="logros">Logros y proyectos</button>
+      <button type="button" class="chip" data-id="fintech">Experiencia en fintech</button>
+      <button type="button" class="chip" data-id="ecommerce">+150% en ventas online</button>
+      <button type="button" class="chip" data-id="mobile">Experiencia en mobile</button>
+      <button type="button" class="chip" data-id="ia">Uso de IA</button>
+      <button type="button" class="chip" data-id="stack">Stack</button>
+      <button type="button" class="chip" data-id="contacto">Contacto</button>
+      <button type="button" class="chip" data-id="fuera">¿Salario o idiomas?</button>
+    </div>
+    <button type="button" class="reset" data-chat-reset>Nueva conversación</button>
+    <p class="note">Boceto: respuestas preparadas desde el CV. En la versión final se conecta a un modelo con esta misma base.</p>
+    <p class="scroll"><a href="#cv">o recorré el CV a tu ritmo <span aria-hidden="true">↓</span></a></p>
+  </div>
+</section>
+
+<section class="sec" id="cv">
+  <div class="wrap">
+    <header class="sec__h"><h2 class="disp">Recorré el CV</h2><p>Cada bloque tiene un botón para preguntar por el detalle.</p></header>
+    <div class="bento">
+      <article class="tile glass t-profile"><h3>Perfil</h3>
+        <h4>Interfaces claras, rápidas y mantenibles.</h4>
+        <p>Desarrollador frontend y mobile que se enfoca en entender el producto de punta a punta. Se especializa en React, React Native, Next.js y TypeScript, con experiencia en fintech, e-commerce, paneles de gestión y migración de aplicaciones.</p>
+        <div class="facts"><span>5 años de experiencia</span><span>Web y mobile</span><span>Fiserv · actual</span></div>
+        <button class="btn btn--g btn--sm" type="button" data-ask="perfil">Preguntar</button></article>
+      <div class="t-m tile" role="list" aria-label="Resultados declarados en el CV">
+        <div class="m glass" role="listitem"><b>+150<i>%</i></b><span>ventas online · e-commerce desde cero · Roots</span></div>
+        <div class="m glass" role="listitem"><b>−40<i>%</i></b><span>tiempo de carga · Roots</span></div>
+        <div class="m glass" role="listitem"><b>+80<i>%</i></b><span>tráfico orgánico · Roots</span></div>
+        <div class="m glass" role="listitem"><b>−70<i>%</i></b><span>tiempos de procesamiento · TSG-SYSTEM</span></div>
+      </div>
+      <article class="tile glass t-now"><h3>Ahora · Fiserv</h3>
+        <div class="cols"><div><h4>App fintech para el ecosistema Mastercard</h4><p class="when" style="margin-top:10px">Frontend Developer · Buenos Aires · desde ago 2025</p></div>
+        <ul><li>Consumos, abonos y cuotificaciones con foco en claridad y precisión de datos.</li><li>Apps móviles con React Native para iOS y Android.</li><li>Componentes Next.js con SSR y soporte de IA en tiempo real.</li></ul></div>
+        <button class="btn btn--p btn--sm" type="button" data-ask="fiserv">Preguntar por Fiserv</button></article>
+      <article class="tile glass t-job"><h3>Roots</h3><p class="when">Ago 2023 – Ago 2025 · Remoto</p>
+        <ul><li>Lideró el frontend de una plataforma fintech.</li><li>E-commerce desde cero y red social con chat en vivo.</li><li>Panel administrativo (+60% de eficiencia operativa) y SEO técnico.</li></ul>
+        <button class="btn btn--g btn--sm" type="button" data-ask="roots">Preguntar por Roots</button></article>
+      <article class="tile glass t-job"><h3>TSG-SYSTEM</h3><p class="when">Jul 2022 – Ago 2023 · Buenos Aires</p>
+        <ul><li>Migración de una aplicación de escritorio a web.</li><li>Sistema de gestión con CRUD complejos.</li><li>Redux y TypeScript en una aplicación existente.</li></ul>
+        <button class="btn btn--g btn--sm" type="button" data-ask="tsg">Preguntar por TSG-SYSTEM</button></article>
+      <article class="tile glass t-stack"><h3>Stack</h3>
+        <div class="pills"><span>React</span><span>React Native</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Redux</span><span>Zustand</span><span>React Query</span><span>GraphQL</span><span>Jest</span><span>React Testing Library</span><span>Figma</span><span>Azure</span></div>
+        <button class="btn btn--g btn--sm" type="button" data-ask="stack">Preguntar por el stack</button></article>
+      <article class="tile glass t-ai"><h3>IA aplicada</h3>
+        <p>Cursor, Codex y Claude, con configuración de LLMs y MCP, manteniendo la revisión técnica.</p>
+        <div class="pills"><span>OpenAI</span><span>Claude</span><span>GitHub Copilot</span></div>
+        <button class="btn btn--g btn--sm" type="button" data-ask="ia">Preguntar sobre IA</button></article>
+    </div>
+    <p class="cnote">Cifras y datos tal como figuran en el CV de Javier.</p>
+  </div>
+</section>
+</main>
+
+<footer class="contact" id="contacto">
+  <p class="when" style="color:var(--pe);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:700;margin:0 0 14px">Contacto</p>
+  <h2 class="disp">¿Hablamos?</h2>
+  <div class="contact__links">
+    <a class="btn btn--p" href="mailto:richardjavierojeda2021@gmail.com">richardjavierojeda2021@gmail.com</a>
+    <a class="btn btn--g" href="https://linkedin.com/in/javier-ojeda-728356241" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn--g" href="tel:+541134106104">+54 11 3410 6104</a>
+  </div>
+  <small>© Javier Ojeda · Frontend Developer</small>
+</footer>
+
+<script>
+/*__KB__*/
+/*__ENGINE__*/
+</script>
+<script>
+(function(){
+  var chat = initProfileChat(document.querySelector('[data-chat]'),{greet:false});
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-ask]').forEach(function(b){b.addEventListener('click',function(){
+    var k=window.ProfileChat.KB.filter(function(e){return e.id===b.dataset.ask})[0];
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+    setTimeout(function(){chat.ask(k.label,k.id)},reduce?0:400);
+  })});
+})();
+</script>
+</body>
+</html>

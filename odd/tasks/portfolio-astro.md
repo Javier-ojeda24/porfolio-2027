@@ -1,0 +1,37 @@
+# Portfolio de Javier Ojeda en Astro
+
+Portar el boceto aprobado (`C:/Users/richa/OneDrive/Desktop/design/portfolio-javier/01-horizonte.html` y su fuente en `_src/`) a un sitio real con Astro, optimizado en performance y SEO.
+Repo: `C:/Users/richa/dev/javier-portfolio` · rama de trabajo: `feat/portfolio-astro`.
+
+## Specs
+
+- **S1 (fuente visual y de contenido)**: el boceto `01-horizonte.html` es la referencia. Se porta con fidelidad: paleta, tipografía condensada, fondo animado, letras que caen, cursor animado, scroll fijado de proyectos, tarjetas con inclinación, contadores, modo claro/oscuro, español/inglés, chat «Preguntale a mi perfil», menú móvil, botón flotante. Fuente de textos ES/EN: los atributos `data-en` del boceto y `_src/knowledge-base*.js`.
+- **S2 (framework)**: «Astro + isla React (recomendado)». Salida estática. React solo para el chat (isla con `client:visible`). TypeScript estricto.
+- **S3 (hosting)**: «Netlify». Incluir `netlify.toml`. El deploy lo hace el usuario (requiere su cuenta).
+- **S4 (idiomas)**: rutas reales `/es/` y `/en/` (no cambio con JavaScript), `hreflang` + `x-default`, `<html lang>` correcto, `/` redirige según el idioma preferido. Tema claro/oscuro persistido sin parpadeo.
+- **S5 (performance)**: objetivos LCP < 2,5 s, CLS < 0,1, INP < 200 ms; JavaScript inicial < ~50 KB gzip; letras del título generadas en el build (sin esperar JS); fuente condensada alojada localmente con `font-display`; imágenes en AVIF/WebP con tamaños responsive y carga diferida (diapositivas 2 a 4); sin dependencias de fuentes externas.
+- **S6 (SEO)**: un solo `<h1>`; `<title>` y descripción por idioma; `canonical`; imagen Open Graph/Twitter generada; JSON-LD `Person` (cargo, `sameAs` con LinkedIn y GitHub, tecnologías); `sitemap.xml` multilingüe; `robots.txt`; favicon; todo el contenido importante como HTML real.
+- **S7 (chat)**: «Después, con el buscador actual». El motor de palabras clave y la base de conocimiento (24+ temas, ES/EN) se portan a módulos TypeScript con pruebas. NO conectar a un modelo de IA todavía.
+- **S8 (contenido)**: manda el CV: títulos «Frontend Developer» en Fiserv, Roots y TSG-SYSTEM. Proyectos en este orden: Vogue El Salvador, Mis Consultas, Magneto HR, Café Ritual (último). Contacto: email, LinkedIn, GitHub `https://github.com/Javier-ojeda24`, WhatsApp `549 11 3410 6104`, descarga del CV `Javier-Ojeda-CV-Frontend-Mobile.pdf`.
+- **S9 (accesibilidad)**: enlace «Ir al contenido», teclado completo, `:focus-visible`, contraste AA, `prefers-reduced-motion` respetado (sin caída de letras, sin cursor propio, scroll de proyectos apilado).
+- **S10 (calidad)**: pruebas unitarias del motor del chat y de utilidades; build sin errores ni advertencias; Lighthouse ≥ 95 en rendimiento, accesibilidad, buenas prácticas y SEO, medido en el build de producción.
+
+## Tasks
+
+- [ ] T1 · S2 S3 · inline · Andamio Astro + React + sitemap, git, rama de trabajo, `netlify.toml`, estructura de carpetas
+- [ ] T2 · S1 S4 S5 S9 · inline · Base: estilos globales y tokens, layout con `<head>` (SEO base, tema sin parpadeo), i18n (diccionarios, rutas `/es` `/en`, redirección de `/`), fuente local
+- [ ] T3 · S1 S8 · writer · Secciones estáticas: nav (con menú móvil), hero (letras en el build), métricas, casos (con filtro), experiencia, stack, contacto, pie
+- [ ] T4 · S1 S5 S8 · writer · Proyectos: scroll fijado (4 proyectos) + pipeline de imágenes `astro:assets` (AVIF/WebP, responsive)
+- [ ] T5 · S2 S7 · writer · Chat: motor + base ES/EN en TypeScript con pruebas (vitest) e isla React del panel
+- [ ] T6 · S1 S9 · writer · Interacciones en módulos TS: fondo animado, cursor, inclinación de tarjetas, revelado al scroll, contadores, tema, idioma, botón flotante
+- [ ] T7 · S1 S4 · inline · Integración: composición de las páginas `/es` y `/en`, enlaces entre módulos, eventos «preguntar» → chat
+- [ ] T8 · S6 · inline · SEO: metadatos por idioma, canonical, hreflang, imagen OG, JSON-LD, robots, favicon
+- [ ] T9 · S5 S10 · inline · Calidad: Lighthouse local, presupuesto de JS, axe/teclado, ajustes, README con instrucciones de deploy en Netlify
+
+## Log
+
+- L1 (usuario): «ahora quiero que hagamos esto en codigo analizar cual es mejor si usar astro react o next js para esto y el tema del perfonamnce y del seo»
+- L2 (usuario, tras el análisis): Framework → «Astro + isla React (recomendado)»; Hosting → «Netlify»; Chat → «Después, con el buscador actual».
+- L3 (usuario): ubicación del proyecto → «C:\Users\richa\dev\javier-portfolio (recomendado)» (fuera de OneDrive).
+- L4 (hecho): andamio generado con `pnpm create astro@latest` (Astro 7.5.2) + `astro add react sitemap` (React 19.3, @astrojs/react 7.1, @astrojs/sitemap 3.7).
+- L5 (decisión previa del usuario, boceto): ante conflicto de datos manda el CV; Vogue = e-commerce de Roots; Magneto HR = red social de Roots; Café Ritual hecho en Roots; WhatsApp y GitHub confirmados.
