@@ -1,5 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/sections/Nav.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Metrics from '../../components/sections/Metrics.astro';
+import Cases from '../../components/sections/Cases.astro';
+import Experience from '../../components/sections/Experience.astro';
+import Stack from '../../components/sections/Stack.astro';
+import Contact from '../../components/sections/Contact.astro';
+import Footer from '../../components/sections/Footer.astro';
+import StickyCta from '../../components/sections/StickyCta.astro';
+import ProjectsShowcase from '../../components/projects/ProjectsShowcase.astro';
+import ChatSection from '../../components/chat/ChatSection.astro';
 import { locales, type Locale } from '../../lib/l10n';
 
 export function getStaticPaths() {
@@ -10,8 +21,27 @@ const locale = Astro.params.lang as Locale;
 ---
 
 <BaseLayout locale={locale} path="/">
+  <Nav locale={locale} />
   <main id="main">
-    <h1>Javier Ojeda</h1>
-    <p>Work in progress ({locale}).</p>
+    <Hero locale={locale} />
+    <Metrics locale={locale} />
+    <Cases locale={locale} />
+    <ProjectsShowcase locale={locale} />
+    <ChatSection locale={locale} />
+    <Experience locale={locale} />
+    <Stack locale={locale} />
   </main>
+  <Contact locale={locale} />
+  <Footer locale={locale} />
+  <StickyCta locale={locale} />
+
+  <script>
+    import { initInteractions } from '../../scripts/init';
+    import { initShowcase } from '../../scripts/showcase';
+    import { initAskBridge } from '../../scripts/ask-bridge';
+
+    initInteractions();
+    initShowcase();
+    initAskBridge();
+  </script>
 </BaseLayout>
