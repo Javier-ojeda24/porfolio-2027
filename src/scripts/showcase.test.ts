@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeSlide, lidOpen, progressForSlide, scrollProgress, slideLocal, slideState, smoothstep } from './showcase';
+import { activeSlide, lidAt, lidOpen, lidPhase, progressForSlide, scrollProgress, slideLocal, slideState, smoothstep } from './showcase';
 
 describe('smoothstep', () => {
   it('clamps outside the range', () => {
@@ -113,5 +113,31 @@ describe('lidOpen', () => {
     expect(b).toBeGreaterThan(a);
     expect(c).toBeGreaterThan(b);
     expect(c).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('lid cycle per project (lidPhase / lidAt)', () => {
+  const n = 4;
+  it('every project opens at its start, stays open and closes before it ends', () => {
+    for (let i = 0; i < n; i++) {
+      const at = (s: number) => lidAt((i + s) / n, n, 1);
+      expect(at(0.5)).toBe(1);
+      expect(at(0.3)).toBe(1);
+      expect(at(0.98)).toBeCloseTo(0, 5);
+      if (i > 0) expect(at(0)).toBeLessThan(0.1);
+    }
+  });
+  it('the lid is closed on every boundary between two projects', () => {
+    for (let i = 1; i < n; i++) expect(lidAt(i / n, n, 1)).toBeLessThan(0.05);
+  });
+  it('closes again at the very end and opens again for the next project', () => {
+    expect(lidAt(1, n, 1)).toBe(0);
+    const mid = lidAt(1 / n + 0.12 / n, n, 1);
+    expect(mid).toBeGreaterThan(0.2);
+    expect(mid).toBeLessThan(1);
+  });
+  it('the first project waits for the entry opening before it can be open', () => {
+    expect(lidPhase(0.3, true, 0)).toBe(0);
+    expect(lidPhase(0.3, true, 1)).toBe(1);
   });
 });

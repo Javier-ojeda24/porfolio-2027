@@ -10,6 +10,12 @@ interface Props {
 const { locale } = Astro.props;
 const total = projects.length;
 const pad = (n: number) => String(n).padStart(2, '0');
+
+/* Trusted static SVG for the stickers on the laptop lid (decorative). */
+const atom =
+  '<svg viewBox="-11.5 -10.2 23 20.4" aria-hidden="true"><circle r="2.05" fill="#61dafb"/><g stroke="#61dafb" stroke-width="1" fill="none"><ellipse rx="11" ry="4.2"/><ellipse rx="11" ry="4.2" transform="rotate(60)"/><ellipse rx="11" ry="4.2" transform="rotate(120)"/></g></svg>';
+const nest =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e0234e" d="M12 1.5 21 6.75v10.5L12 22.5 3 17.25V6.75z"/><path d="M9 16.5v-9l6 9v-9" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 ---
 
 <section class="sec projects" id={sectionIds.projects}>
@@ -63,9 +69,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
               </div>
             </div>
             <figure class="pslide__frame lap">
-              <div class="lap__lid">
-                <div class="lap__bezel">
-                  <div class="pslide__view">
+              <div class="lap__scene">
+                <div class="lap__lid">
+                  <div class="lap__bezel">
+                    <div class="pslide__view">
                 <Picture
                   src={p.image}
                   alt={pick(p.alt, locale)}
@@ -79,10 +86,36 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   class="pslide__img"
                   pictureAttributes={{ class: 'pslide__pic' }}
                 />
+                    </div>
                   </div>
+                  {
+                    i === 0 && (
+                      <div class="lap__cover" aria-hidden="true">
+                        <div class="lap__art">
+                          <p class="lap__word">
+                            <span>&lt;/&gt;</span> Frontend
+                          </p>
+                          <span class="stk stk--react">
+                            <Fragment set:html={atom} />
+                            <b>React</b>
+                          </span>
+                          <span class="stk stk--rn">
+                            <Fragment set:html={atom} />
+                            <b>React Native</b>
+                          </span>
+                          <span class="stk stk--nest">
+                            <Fragment set:html={nest} />
+                            <b>NestJS</b>
+                          </span>
+                        </div>
+                      </div>
+                    )
+                  }
+                </div>
+                <div class="lap__deck" aria-hidden="true">
+                  <div class="lap__front"></div>
                 </div>
               </div>
-              <div class="lap__base" aria-hidden="true"></div>
             </figure>
           </article>
         ))
@@ -129,13 +162,28 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pstack { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 6px 0 0; list-style: none; }
   .pstack li { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: rgba(var(--fg), 0.06); border: 1px solid var(--line); color: rgba(var(--fg), 0.82); }
   .proj__act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-  .pslide__frame { margin: 0; justify-self: center; width: 100%; max-width: min(100%, calc((78vh - var(--navh)) * 1.62)); }
-  /* Laptop drawn with CSS only: lid (bezel + screen) over a silver base. The lid opens with scroll (see showcase.ts). */
-  .lap__lid { position: relative; transform-origin: 50% 100%; }
-  .lap__bezel { position: relative; padding: 2.4% 2.7% 3.2%; background: #07080a; border-radius: 16px 16px 5px 5px; box-shadow: 0 0 0 1.5px #3a3f48, inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+  .pslide__frame { margin: 0 0 clamp(14px, 2vw, 24px); justify-self: center; width: 100%; max-width: min(100%, calc((72vh - var(--navh)) * 1.62)); }
+  /* Laptop drawn with CSS 3D only. Scene = lid + deck. The lid folds forward onto the deck (rotateX), and the whole scene tilts so the cover is seen from above when it closes. */
+  .lap { perspective: 3600px; perspective-origin: 50% 35%; }
+  .lap__scene { position: relative; transform-style: preserve-3d; transform-origin: 50% 62%; }
+  .lap__lid { position: relative; transform-style: preserve-3d; transform-origin: 50% 100%; }
+  .lap__bezel { position: relative; backface-visibility: hidden; padding: 2.4% 2.7% 3.2%; background: #07080a; border-radius: 16px 16px 5px 5px; box-shadow: 0 0 0 1.5px #3a3f48, inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
   .lap__bezel::before { content: ''; position: absolute; left: 50%; top: 1%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #1b2027; box-shadow: inset 0 0 0 1px #2c323b; }
-  .lap__base { position: relative; height: clamp(10px, 1.7vw, 20px); margin: 0 -5%; border-radius: 2px 2px 22px 22px / 2px 2px 14px 14px; background: linear-gradient(180deg, #e3e6eb 0%, #b4b9c2 55%, #8f95a0 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 40px 70px -28px var(--shadow), 0 0 60px -20px rgba(var(--glow), 0.25); }
-  .lap__base::before { content: ''; position: absolute; left: 50%; top: 0; width: 18%; height: 55%; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: linear-gradient(180deg, #9298a3, #b7bcc5); }
+  .lap__cover { position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; container-type: inline-size; overflow: hidden; border-radius: 16px 16px 5px 5px; background: linear-gradient(145deg, #444a54 0%, #2a2e35 48%, #353a43 100%); box-shadow: inset 0 0 0 1.5px #5a606b, inset 0 0 40px rgba(0, 0, 0, 0.35); }
+  .lap__art { position: absolute; inset: 0; transform: rotate(180deg); }
+  .lap__word { position: absolute; left: 0; right: 0; top: 50%; margin: 0; transform: translateY(-50%); text-align: center; font-family: var(--disp); font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; font-size: 10cqw; line-height: 1; color: #f0f3f7; text-shadow: 0 0.3cqw 0 rgba(0, 0, 0, 0.45); }
+  .lap__word span { color: var(--a); letter-spacing: 0; margin-right: 0.15em; }
+  .stk { position: absolute; display: inline-flex; align-items: center; gap: 1.2cqw; padding: 1.3cqw 2.6cqw 1.3cqw 1.8cqw; border: 0.6cqw solid #fff; border-radius: 2.6cqw; background: #14181f; color: #fff; box-shadow: 0 1.4cqw 2.6cqw rgba(0, 0, 0, 0.4); }
+  .stk b { font-family: var(--disp); font-weight: 800; font-size: 3.1cqw; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
+  .stk :global(svg) { width: 5.6cqw; height: 5.6cqw; flex: none; }
+  .stk--react { right: 8%; bottom: 19%; transform: rotate(-9deg); }
+  .stk--rn { left: 9%; bottom: 17%; transform: rotate(6deg); }
+  .stk--nest { right: 11%; top: 11%; transform: rotate(7deg); background: #fff; color: #0b0d10; }
+  .lap__deck { position: absolute; left: 5%; width: 90%; top: 100%; aspect-ratio: 1.345; transform-style: preserve-3d; transform-origin: 50% 0; transform: translateY(2px) rotateX(90deg); border-radius: 4px 4px 14px 14px; background: linear-gradient(180deg, #aeb3bc 0%, #c9ced6 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+  .lap__deck::before { content: ''; position: absolute; left: 6%; right: 6%; top: 7%; height: 46%; border-radius: 6px; background-color: #14171b; background-image: linear-gradient(90deg, transparent 93%, #2b3038 93%), linear-gradient(transparent 78%, #2b3038 78%); background-size: 6.7% 100%, 100% 20%; }
+  .lap__deck::after { content: ''; position: absolute; left: 36%; right: 36%; bottom: 9%; height: 24%; border-radius: 8px; border: 1px solid #8f95a0; background: rgba(255, 255, 255, 0.12); }
+  .lap__front { position: absolute; left: 0; right: 0; top: 100%; height: clamp(10px, 1.7vw, 20px); transform-origin: 50% 0; transform: rotateX(-90deg); border-radius: 0 0 22px 22px / 0 0 12px 12px; background: linear-gradient(180deg, #b4b9c2 0%, #8f95a0 100%); box-shadow: 0 40px 70px -28px var(--shadow); }
+  .lap__front::before { content: ''; position: absolute; left: 40%; right: 40%; top: 0; height: 55%; border-radius: 0 0 10px 10px; background: linear-gradient(180deg, #8a909b, #b0b5be); }
   .pslide__view { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--k1); border-radius: 3px; }
   .projects :global(.pslide__pic) { display: contents; }
   .projects :global(.pslide__img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
@@ -143,15 +191,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pnote { text-align: center; font-size: 13px; color: var(--mut); margin: 24px 0 0; }
 
   /* live mode (desktop, motion allowed): the stage is pinned while the page scrolls */
-  .pshow.is-live { height: calc(100vh + var(--n) * 115vh); }
+  .pshow.is-live { height: calc(100vh + var(--n) * 135vh); }
   .pshow.is-live .pshow__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
   .pshow.is-live .pshow__pin::before { content: ''; position: absolute; right: -10%; top: 12%; width: 70%; height: 76%; background: radial-gradient(50% 50% at 50% 50%, rgba(var(--glow), 0.16), transparent 70%); pointer-events: none; }
   .pshow.is-live .pslide { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: 0 auto; padding: calc(var(--navh) + 2vh) 0 10vh; align-content: center; }
-  /* live mode: one laptop stays on stage. Only the first slide paints the chrome (lid, base); the others only bring their screen. */
+  /* live mode: one laptop stays on stage. Only the first slide paints the chrome (deck, cover, bezel); the others only bring their screen, riding the same lid. */
   .pshow.is-live .pslide:not(:first-child) .lap__bezel { background: transparent; box-shadow: none; }
-  .pshow.is-live .pslide:not(:first-child) .lap__bezel::before, .pshow.is-live .pslide:not(:first-child) .lap__base { visibility: hidden; }
-  .pshow.is-live .pslide:first-child .lap__lid, .pshow.is-live .pslide:first-child .lap__base { visibility: visible; }
-  .pshow.is-live .pslide:first-child .lap__lid { will-change: transform; }
+  .pshow.is-live .pslide:not(:first-child) .lap__bezel::before, .pshow.is-live .pslide:not(:first-child) .lap__deck { visibility: hidden; }
+  .pshow.is-live .pslide:first-child .lap__lid, .pshow.is-live .pslide:first-child .lap__deck { visibility: visible; }
+  .pshow.is-live .lap__scene, .pshow.is-live .lap__lid { will-change: transform; }
   .pshow.is-live :global(.pslide__img) { height: auto; object-fit: initial; will-change: transform; }
   .pshow.is-live .pslide__info { will-change: transform, opacity; }
   .pshow.is-live .pslide__view { will-change: opacity; }

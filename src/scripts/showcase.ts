@@ -48,6 +48,21 @@ export const slideState = (p: number, i: number, n: number): SlideState => {
 export const lidOpen = (blockTop: number, viewportHeight: number): number =>
   smoothstep(0.78 * viewportHeight, 0.06 * viewportHeight, blockTop);
 
+/**
+ * Lid openness (0 closed, 1 open) while slide `i` is on stage, from its local progress `s`.
+ * The lid rises right when the slide starts (the first one rises as the stage scrolls in: `entry`), stays open and
+ * closes before the slide ends, so every project gets its own open -> close cycle.
+ */
+export const lidPhase = (s: number, first: boolean, entry: number): number =>
+  (first ? entry : smoothstep(-0.02, 0.22, s)) * (1 - smoothstep(0.74, 0.98, s));
+
+/** Openness of the one laptop at overall progress `p`: the slides' open windows never overlap, so the max is the answer. */
+export const lidAt = (p: number, n: number, entry: number): number => {
+  let open = 0;
+  for (let i = 0; i < n; i++) open = Math.max(open, lidPhase(slideLocal(p, i, n), i === 0, entry));
+  return open;
+};
+
 /** Index of the most visible slide at progress `p` (the first wins ties). */
 export const activeSlide = (p: number, n: number): number => {
   let best = 0;
@@ -67,7 +82,11 @@ export const scrollProgress = (blockTop: number, total: number): number =>
   total > 0 ? Math.min(1, Math.max(0, -blockTop / total)) : 0;
 
 /** Overall progress that lands inside slide `i`'s window (used by the dots). */
-export const progressForSlide = (i: number, n: number): number => (i + 0.12) / n;
+export const progressForSlide = (i: number, n: number): number => (i + 0.4) / n;
+
+/** Lid fully closed = folded forward onto the deck; the scene tilts this much to look from above when closed. */
+const LID_CLOSED_DEG = 90;
+const SCENE_TILT_DEG = 44;
 
 const LIVE_QUERY = '(min-width:901px) and (min-height:560px) and (prefers-reduced-motion: no-preference)';
 
@@ -80,6 +99,7 @@ export function initShowcase(): () => void {
   const n = slides.length;
   const pick = (cls: string) => slides.map((s) => s.querySelector<HTMLElement>(cls));
   const lids = pick('.lap__lid');
+  const scenes = pick('.lap__scene');
   const infos = pick('.pslide__info');
   const views = pick('.pslide__view');
   const imgs = pick('.pslide__img');
@@ -105,7 +125,9 @@ export function initShowcase(): () => void {
 
   const currentOpen = () => lidOpen(root.getBoundingClientRect().top, innerHeight);
 
-  const render = (p: number, open: number) => {
+  const render = (p: number, entry: number) => {
+    const open = lidAt(p, n, entry);
+    const closed = 1 - open;
     for (let i = 0; i < n; i++) {
       const st = slideState(p, i, n);
       const view = views[i];
@@ -113,14 +135,16 @@ export function initShowcase(): () => void {
       const info = infos[i];
       const img = imgs[i];
       const slide = slides[i];
-      // The laptop stays; only the screen content changes. The first screen lights up as the lid opens.
-      if (view) view.style.opacity = (st.visibility * (i === 0 ? smoothstep(0.35, 0.85, open) : 1)).toFixed(3);
-      if (lid && i === 0) lid.style.transform = `perspective(1700px) rotateX(${(-(1 - open) * 84).toFixed(2)}deg)`;
+      // One laptop on stage: every slide's lid and scene move together, so each screen rides the same lid.
+      // The screen lights up while the lid opens and goes dark as it closes; the scene tilts so the cover shows.
+      if (view) view.style.opacity = (st.visibility * smoothstep(0.35, 0.85, open)).toFixed(3);
+      if (lid) lid.style.transform = `rotateX(${(-closed * LID_CLOSED_DEG).toFixed(2)}deg)`;
+      if (scenes[i]) scenes[i]!.style.transform = `translateY(${(-closed * 26).toFixed(1)}%) scale(${(1 - 0.2 * closed).toFixed(3)}) rotateX(${(-closed * SCENE_TILT_DEG).toFixed(2)}deg)`;
       if (info) {
         info.style.opacity = st.infoOpacity.toFixed(3);
         info.style.transform = `translate3d(0,${st.infoY.toFixed(1)}px,0)`;
       }
-      if (img) img.style.transform = `translate3d(0,${(-(pan[i] ?? 0) * st.pan).toFixed(1)}px,0)`;
+      if (img) img.style.transform = `translate3d(0,${(-(pan[i] ?? 0) * smoothstep(i === 0 ? 0.1 : 0.2, 0.74, slideLocal(p, i, n))).toFixed(1)}px,0)`;
       if (slide) slide.style.visibility = st.visibility > 0.02 ? 'visible' : 'hidden';
     }
     const best = activeSlide(p, n);
@@ -193,6 +217,7 @@ export function initShowcase(): () => void {
         s.style.visibility = '';
         views[i]?.removeAttribute('style');
         lids[i]?.removeAttribute('style');
+        scenes[i]?.removeAttribute('style');
         infos[i]?.removeAttribute('style');
         imgs[i]?.removeAttribute('style');
       });
