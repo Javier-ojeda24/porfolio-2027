@@ -1,0 +1,64 @@
+---
+import { contact, ui } from '../../i18n/ui';
+import type { Locale } from '../../lib/l10n';
+
+interface Props {
+  locale: Locale;
+  /** Absolute canonical URL of the current page. */
+  url: string;
+  /** Absolute URL of the share image. */
+  image?: string;
+}
+
+const { locale, url, image } = Astro.props;
+const site = Astro.site ?? new URL('http://localhost:4321');
+
+const jobTitle = {
+  es: 'Frontend y Mobile Developer',
+  en: 'Frontend & Mobile Developer',
+}[locale];
+
+const knowsAbout = [
+  'React',
+  'React Native',
+  'Next.js',
+  'TypeScript',
+  'JavaScript',
+  'Node.js',
+  'NestJS',
+  'PostgreSQL',
+  'Tailwind CSS',
+  'Web performance',
+  'Technical SEO',
+  'Accessibility',
+];
+
+// Only facts that appear in Javier's CV / public profiles. No phone number on purpose.
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#person', site).href,
+  name: ui.siteName,
+  url,
+  image,
+  jobTitle,
+  description: ui.description[locale],
+  email: `mailto:${contact.email}`,
+  worksFor: { '@type': 'Organization', name: 'Fiserv' },
+  knowsAbout,
+  sameAs: [contact.linkedin, contact.github],
+  knowsLanguage: ['es', 'en'],
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': new URL('/#website', site).href,
+  url: new URL(`/${locale}/`, site).href,
+  name: ui.siteName,
+  inLanguage: locale === 'es' ? 'es-AR' : 'en-US',
+  author: { '@id': person['@id'] },
+};
+
+const graph = { '@context': 'https://schema.org', '@graph': [person, website] };
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />
