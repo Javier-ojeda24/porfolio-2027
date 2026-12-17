@@ -13,7 +13,8 @@ const { locale } = Astro.props;
 <style>
   /* Hidden (and out of the tab order) at the top; fades in as soon as the page is scrolled. */
   .totop {
-    position: fixed; right: clamp(14px, 2.2vw, 28px); bottom: clamp(14px, 2.2vw, 28px); z-index: 45;
+    /* bottom: Netlify overlays a "Powered by Netlify" badge in the bottom-right corner of the published site; stay above it. */
+    position: fixed; right: clamp(14px, 2.2vw, 28px); bottom: 76px; z-index: 45;
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
     background: var(--a); color: var(--a-ink); font-weight: 700; font-size: 14px; text-decoration: none;
     box-shadow: 0 10px 30px -10px var(--shadow), 0 0 0 1px rgba(var(--fg), 0.08);
