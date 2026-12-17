@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://javier-ojeda.netlify.app/sitemap-index.xml
+Sitemap: https://javier-ojeda-frontend.netlify.app/sitemap-index.xml

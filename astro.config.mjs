@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 
 // Public URL of the deployed site. Override with SITE_URL when the final domain is known.
-const site = process.env.SITE_URL ?? 'https://javier-ojeda.netlify.app';
+const site = process.env.SITE_URL ?? 'https://javier-ojeda-frontend.netlify.app';
 
 // https://astro.build/config
 export default defineConfig({

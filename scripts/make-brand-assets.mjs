@@ -47,7 +47,7 @@ h1{font-family:'BC';font-weight:800;text-transform:uppercase;font-size:210px;lin
 .url{position:absolute;left:0;right:0;text-align:center;bottom:26px;font-size:24px;color:rgba(242,245,244,.7);letter-spacing:.04em}
 </style><body><div class="blob b1"></div><div class="blob b2"></div><div class="glow"></div>
 <div class="wrap"><div class="eyebrow">Frontend · Mobile · AI</div><h1>Javier<br>Ojeda</h1><div class="role">AI-powered Frontend Engineer</div></div>
-<div class="url">javier-ojeda.netlify.app</div></body>`;
+<div class="url">javier-ojeda-frontend.netlify.app</div></body>`;
 const icon = (size) => `<!doctype html><meta charset="utf-8"><style>*{margin:0}html,body{width:${size}px;height:${size}px;background:transparent;overflow:hidden}</style><body>${mark(size)}</body>`;
 
 const jobs = [

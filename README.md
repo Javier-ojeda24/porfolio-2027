@@ -66,7 +66,7 @@ odd/                task document and module contracts used while building it
 
 1. Push the repository to GitHub/GitLab.
 2. In Netlify: **Add new site → Import an existing project**, pick the repository. The build settings are read from `netlify.toml`.
-3. In **Site configuration → Environment variables** set `SITE_URL` to the public URL (for example `https://javier-ojeda.netlify.app` or your custom domain).
+3. In **Site configuration → Environment variables** set `SITE_URL` to the public URL (for example `https://javier-ojeda-frontend.netlify.app` or your custom domain).
 4. Deploy. Then check `/es/`, `/en/`, `/sitemap-index.xml` and share the URL in a chat app to confirm the preview image.
 
 ## Chat: current behaviour and next step
