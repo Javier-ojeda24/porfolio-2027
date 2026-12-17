@@ -1,0 +1,6 @@
+# Same rules as netlify.toml (drag-and-drop deploys only read this file).
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.pdf
+  Cache-Control: public, max-age=86400

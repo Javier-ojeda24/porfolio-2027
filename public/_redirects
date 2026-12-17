@@ -1,0 +1,5 @@
+# Same rules as netlify.toml. Drag-and-drop deploys only read this file, not netlify.toml.
+# "/" picks the language from the browser (English -> /en/, everyone else -> /es/). The "!" forces the redirect even though
+# dist/index.html exists (it is only the JavaScript fallback page).
+/  /en/  302!  Language=en
+/  /es/  302!
