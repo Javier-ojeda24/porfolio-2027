@@ -10,8 +10,8 @@ export const hero = {
   } as L10n<{ lines: string[]; text: string }>,
   /** Trusted HTML (bold segments). */
   role: {
-    es: '<b>Frontend y mobile</b> con conocimiento de <b>backend</b>. Producto de punta a punta, con <b>IA</b> integrada para mejorar la productividad.',
-    en: '<b>Frontend and mobile</b> with <b>backend</b> knowledge. End-to-end product work, with <b>AI</b> built in to boost productivity.',
+    es: '<b>Frontend y mobile</b> con conocimiento de <b>backend</b>. Creando experiencias digitales <b>seguras</b>, con <b>IA</b> integrada para potenciar productos y productividad.',
+    en: '<b>Frontend and mobile</b> with <b>backend</b> knowledge. Building <b>secure</b> digital experiences, with <b>AI</b> built in to boost products and productivity.',
   },
   inputLabel: { es: 'Preguntale algo al perfil de Javier', en: "Ask Javier's profile something" },
   placeholder: { es: 'Preguntale a mi perfil…', en: 'Ask my profile…' },

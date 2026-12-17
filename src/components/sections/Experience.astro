@@ -17,7 +17,7 @@ const { locale } = Astro.props;
     <div class="exp__grid">
       {
         jobs.map((j) => (
-          <article class:list={['job', { 'job--now': j.current }, 'rv', 'tilt']}>
+          <article class:list={['job', { 'job--now': j.current, 'job--first': j.first }, 'rv', 'tilt']}>
             <p class="job__when">{pick(j.when, locale)}{j.current && <span class="job__cur"> · {pick(experienceHead.current, locale)}</span>}</p>
             <h3>{j.company}</h3>
             <p class="job__where">{pick(j.where, locale)}</p>
@@ -41,6 +41,7 @@ const { locale } = Astro.props;
   .job__where { margin: 0; color: var(--mut); font-size: 14px; }
   .job ul { margin: 6px 0 0; padding-left: 1.1em; color: rgba(var(--fg), 0.86); font-size: 15px; }
   .job li { margin: 0.5em 0; }
+  @media (min-width: 1021px) { .job--first { grid-column: 1 / -1; } }
   .job .btn { margin-top: auto; align-self: flex-start; }
   @media (max-width: 1020px) { .exp__grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 640px) { .exp__grid { grid-template-columns: 1fr; } }

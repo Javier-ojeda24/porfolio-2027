@@ -8,7 +8,7 @@ import { KB_IDS } from './types';
 const EXPECTED_IDS = [
   'perfil', 'fortalezas', 'logros', 'vogue', 'misconsultas', 'magneto', 'cafe', 'backend', 'stack', 'estado', 'calidad', 'ia',
   'educacion', 'contacto', 'fuera', 'experiencia', 'fiserv', 'roots', 'tsg', 'fintech', 'ecommerce', 'rendimiento', 'paneles',
-  'redsocial', 'mobile', 'busca', 'idiomas', 'metodologia',
+  'redsocial', 'mobile', 'busca', 'idiomas', 'metodologia', 'henry',
 ];
 
 // Ported from reference/boceto-src/test-kb.mjs
@@ -37,6 +37,12 @@ const cases: ReadonlyArray<readonly [string, string | null]> = [
   ['que busca, esta abierto a ofertas', 'busca'], ['trabaja remoto o presencial', 'busca'], ['is he open to remote or hybrid work', 'busca'],
   ['que nivel de ingles tiene', 'idiomas'], ['what is his english level', 'idiomas'], ['usa scrum', 'metodologia'], ['does he use agile methodologies', 'metodologia'],
   ['como usa el orquestador con agentes', 'metodologia'], ['cuantos años de experiencia tiene', 'experiencia'], ['how many years of experience does he have', 'experiencia'], ['tiene hobbies', 'fuera'], ['does he have hobbies', 'fuera'],
+  // AI integration skills, from his LinkedIn
+  ['sabe function calling', 'ia'], ['usa structured outputs', 'ia'], ['streaming de respuestas de IA', 'ia'],
+  ['does he know function calling', 'ia'], ['structured outputs with llms', 'ia'], ['does he do response streaming', 'ia'],
+  // first experience (Henry), from his LinkedIn
+  ['que hizo en henry', 'henry'], ['cuentame de not-waste', 'henry'], ['como empezo su carrera', 'henry'], ['cual fue su primer trabajo', 'henry'],
+  ['what did he do at henry', 'henry'], ['what is the countries app', 'henry'], ['how did his career start', 'henry'], ['what was his first job', 'henry'],
 ];
 
 describe('findEntry (keyword matching, Spanish and English)', () => {

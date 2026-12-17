@@ -4,7 +4,7 @@ import type { Locale } from '../lib/l10n';
 export const KB_IDS = [
   'perfil', 'fortalezas', 'logros', 'vogue', 'misconsultas', 'magneto', 'cafe', 'backend', 'stack', 'estado',
   'calidad', 'ia', 'educacion', 'contacto', 'fuera', 'experiencia', 'fiserv', 'roots', 'tsg', 'fintech',
-  'ecommerce', 'rendimiento', 'paneles', 'redsocial', 'mobile', 'busca', 'idiomas', 'metodologia',
+  'ecommerce', 'rendimiento', 'paneles', 'redsocial', 'mobile', 'busca', 'idiomas', 'metodologia', 'henry',
 ] as const;
 export type KbId = (typeof KB_IDS)[number];
 

@@ -98,10 +98,11 @@ export const KB: readonly KbEntry[] = [
 <li><strong>Fiserv</strong> · Encargado del frontend (lidera el proyecto) · Buenos Aires · ago 2025 – presente. Frontend de una app fintech para Mastercard (Mis Consultas), con flujos de gestión de tarjetas y un chatbot con IA; primero en web y ahora la app nativa con React Native.</li>
 <li><strong>Roots</strong> (fintech, e-commerce y red social) · Frontend Developer · remoto · ago 2023 – ago 2025. Arquitectura y desarrollo (frontend y backend) de una plataforma fintech, una red social profesional con WebSockets, un e-commerce desde cero y un panel administrativo.</li>
 <li><strong>TSG-SYSTEM</strong> · Frontend Developer · Buenos Aires · jul 2022 – ago 2023. Migración completa (frontend y backend) de un sistema de escritorio a web, con Node.js, base de datos estructurada, Redux y TypeScript.</li>
+<li><strong>Henry</strong> · Full Stack (académico) · remoto · dic 2021 – jun 2022. Su primera experiencia: <strong>Not-Waste</strong> (app para buscar y reservar comidas en Buenos Aires, en equipo y con SCRUM) y <strong>Countries-App</strong> (SPA de consulta de países).</li>
 </ul>
-<p>Tiene <strong>5 años de experiencia</strong> en total: su primer trabajo no figura en el detalle de su CV, por eso los puestos listados arrancan en julio de 2022. Preguntame por Fiserv, Roots o TSG-SYSTEM para ver el detalle.</p>`,
+<p>Tiene <strong>5 años de experiencia</strong> en total, contados desde diciembre de 2021. Preguntame por Fiserv, Roots, TSG-SYSTEM o Henry para ver el detalle.</p>`,
     src: 'Experiencia profesional · Portfolio',
-    follow: ['fiserv', 'roots', 'tsg'],
+    follow: ['fiserv', 'roots', 'tsg', 'henry'],
   },
   {
     id: 'fiserv',
@@ -153,6 +154,19 @@ export const KB: readonly KbEntry[] = [
 <p>Es el antecedente directo de su experiencia actual en migración y evolución de aplicaciones en Fiserv.</p>`,
     src: 'Experiencia profesional · TSG-SYSTEM · Portfolio',
     follow: ['backend', 'estado', 'roots'],
+  },
+  {
+    id: 'henry',
+    label: '¿Cómo empezó y qué hizo en Henry?',
+    kw: ['henry', 'not waste', 'notwaste', 'countries app', 'primer trabajo', 'primera experiencia', 'primeros pasos', 'sus inicios', 'como empezo', 'como arranco', 'donde empezo', 'bootcamp', 'academico'],
+    html: `<p>Su primera experiencia en desarrollo fue en <strong>Henry</strong> (diciembre 2021 – junio 2022, remoto), como <strong>académico Full Stack</strong>, trabajando con metodologías ágiles (SCRUM), pensamiento creativo, resolución de problemas, trabajo en equipo, comunicación y autonomía:</p>
+<ul>
+<li><strong>Not-Waste:</strong> una app para buscar y reservar comidas en cualquier parte de Buenos Aires, creada en equipo.</li>
+<li><strong>Countries-App:</strong> una SPA para consultar información de distintos países (población, continente, etc.) donde además se pueden crear actividades asociadas a uno o varios países. Stack: React, Redux, Node.js, Express y PostgreSQL.</li>
+</ul>
+<p>De ahí salió la base Full Stack (React, Redux, Node, bases de datos) sobre la que siguió con TSG-SYSTEM, Roots y Fiserv. Por eso cuenta <strong>5 años de experiencia</strong> desde diciembre de 2021.</p>`,
+    src: 'Experiencia · Henry · LinkedIn',
+    follow: ['tsg', 'stack', 'educacion'],
   },
   {
     id: 'fintech',
@@ -320,13 +334,14 @@ export const KB: readonly KbEntry[] = [
   {
     id: 'ia',
     label: '¿Cómo usa la inteligencia artificial?',
-    kw: ['ia', 'ai', 'inteligencia artificial', 'cursor', 'codex', 'claude', 'llm', 'llms', 'mcp', 'copilot', 'openai', 'automatizacion', 'prompts', 'agentes', 'chatbot'],
+    kw: ['ia', 'ai', 'inteligencia artificial', 'cursor', 'codex', 'claude', 'llm', 'llms', 'mcp', 'copilot', 'openai', 'automatizacion', 'prompts', 'agentes', 'chatbot', 'function calling', 'structured outputs', 'salida estructurada', 'streaming'],
     html: `<p>Javier usa la IA como herramienta de productividad dentro de su flujo de desarrollo:</p>
 <ul>
 <li><strong>Herramientas:</strong> Cursor, Codex y Claude.</li>
 <li><strong>Configuración:</strong> trabaja con LLMs y conexión con <strong>MCP</strong> para acelerar análisis, desarrollo y automatización.</li>
 <li><strong>Criterio:</strong> mantiene la revisión técnica de lo que se genera.</li>
 <li><strong>En producto:</strong> en Fiserv implementó un <strong>chatbot con IA</strong> para asistir a los usuarios, que redujo significativamente la carga operativa del equipo de soporte, y componentes Next.js con soporte de IA en tiempo real.</li>
+<li><strong>Integración de IA en apps React y Next.js:</strong> <strong>function calling</strong>, <strong>structured outputs</strong> y <strong>streaming</strong> de respuestas en tiempo real.</li>
 <li><strong>Certificaciones:</strong> OpenAI, Claude y GitHub Copilot.</li>
 <li><strong>Forma de trabajar con agentes:</strong> arma un <strong>orquestador</strong> que va delegando las tareas a agentes especializados (explorar, implementar, verificar), con el trabajo registrado en tareas y las comprobaciones corriendo antes de dar algo por terminado. Es la arquitectura que propone Gentle Shell, y es con la que trabaja.</li>
 </ul>

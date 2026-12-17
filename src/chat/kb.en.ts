@@ -86,8 +86,9 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
 <li><strong>Fiserv</strong> · Frontend lead (leads the project) · Buenos Aires · Aug 2025 – present. Frontend of a fintech app for Mastercard (Mis Consultas), with card management flows and an AI chatbot; first on the web and now the native app with React Native.</li>
 <li><strong>Roots</strong> (fintech, e-commerce and social network) · Frontend Developer · remote · Aug 2023 – Aug 2025. Architecture and development (frontend and backend) of a fintech platform, a professional social network with WebSockets, an e-commerce store from scratch and an admin panel.</li>
 <li><strong>TSG-SYSTEM</strong> · Frontend Developer · Buenos Aires · Jul 2022 – Aug 2023. Complete migration (frontend and backend) of a desktop system to the web, with Node.js, a structured database, Redux and TypeScript.</li>
+<li><strong>Henry</strong> · Full Stack (academic) · remote · Dec 2021 – Jun 2022. His first experience: <strong>Not-Waste</strong> (an app to find and book meals in Buenos Aires, built as a team with SCRUM) and <strong>Countries-App</strong> (an SPA to look up countries).</li>
 </ul>
-<p>He has <strong>5 years of experience</strong> in total: his first job is not in the detail of his CV, which is why the listed positions start in July 2022. Ask me about Fiserv, Roots or TSG-SYSTEM for the detail.</p>`,
+<p>He has <strong>5 years of experience</strong> in total, counted from December 2021. Ask me about Fiserv, Roots, TSG-SYSTEM or Henry for the detail.</p>`,
   },
   fiserv: {
     label: 'What does he do today at Fiserv?',
@@ -133,6 +134,17 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
 <li>Integration of the web interface with <strong>REST APIs and existing data models</strong>.</li>
 </ul>
 <p>It is the direct precedent of his current experience migrating and evolving applications at Fiserv.</p>`,
+  },
+  henry: {
+    label: 'How did he start and what did he do at Henry?',
+    kw: ['henry', 'not waste', 'notwaste', 'countries app', 'first job', 'first experience', 'first steps', 'how did he start', 'how did his career start', 'where did he start', 'beginnings', 'bootcamp', 'academic'],
+    src: 'Experience · Henry · LinkedIn',
+    html: `<p>His first development experience was at <strong>Henry</strong> (December 2021 – June 2022, remote), as a <strong>Full Stack academic</strong>, working with agile methodologies (SCRUM), creative thinking, problem solving, teamwork, communication and autonomy:</p>
+<ul>
+<li><strong>Not-Waste:</strong> an app to find and book meals anywhere in Buenos Aires, built as a team.</li>
+<li><strong>Countries-App:</strong> an SPA to look up information about different countries (population, continent, etc.) where you can also create activities linked to one or several countries. Stack: React, Redux, Node.js, Express and PostgreSQL.</li>
+</ul>
+<p>That is where the Full Stack base (React, Redux, Node, databases) came from, which he carried on to TSG-SYSTEM, Roots and Fiserv. That is why he counts <strong>5 years of experience</strong> since December 2021.</p>`,
   },
   fintech: {
     label: 'What is his fintech experience?',
@@ -277,7 +289,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
   },
   ia: {
     label: 'How does he use artificial intelligence?',
-    kw: ['ai', 'artificial intelligence', 'llm', 'llms', 'mcp', 'copilot', 'openai', 'automation', 'prompts', 'agents', 'chatbot', 'productivity', 'claude', 'cursor', 'codex'],
+    kw: ['ai', 'artificial intelligence', 'llm', 'llms', 'mcp', 'copilot', 'openai', 'automation', 'prompts', 'agents', 'chatbot', 'productivity', 'claude', 'cursor', 'codex', 'function calling', 'structured outputs', 'streaming'],
     src: 'Key achievements · Technical skills · Certifications',
     html: `<p>Javier uses AI as a productivity tool inside his development workflow:</p>
 <ul>
@@ -285,6 +297,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
 <li><strong>Setup:</strong> he works with LLMs and <strong>MCP</strong> connections to speed up analysis, development and automation.</li>
 <li><strong>Criterion:</strong> he keeps technical review over what gets generated.</li>
 <li><strong>In product:</strong> at Fiserv he implemented an <strong>AI chatbot</strong> to assist users, which significantly reduced the support team's operational load, and Next.js components with real-time AI support.</li>
+<li><strong>AI integration in React and Next.js apps:</strong> <strong>function calling</strong>, <strong>structured outputs</strong> and real-time response <strong>streaming</strong>.</li>
 <li><strong>Working with agents:</strong> he builds an <strong>orchestrator</strong> that delegates tasks to specialized agents (explore, implement, verify), with the work recorded as tasks and checks run before anything is called done. It is the architecture Gentle Shell proposes, and the one he works with.</li>
 <li><strong>Certifications:</strong> OpenAI, Claude and GitHub Copilot.</li>
 </ul>

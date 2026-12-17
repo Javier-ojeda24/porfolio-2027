@@ -5,13 +5,15 @@ const t = (v: string): L10n => ({ es: v, en: v });
 export const experienceHead = {
   eyebrow: { es: 'Experiencia', en: 'Experience' },
   /** Trusted HTML (line break). */
-  title: { es: 'Tres equipos,<br>un mismo criterio.', en: 'Three teams,<br>one standard.' },
+  title: { es: 'Cuatro etapas,<br>un mismo criterio.', en: 'Four stages,<br>one standard.' },
   details: { es: 'Ver detalle en el chat', en: 'See details in the chat' },
   current: { es: 'actual', en: 'current' },
 } satisfies Record<string, L10n>;
 
 export interface Job {
   current?: boolean;
+  /** Earliest entry: rendered as a wide card so the grid has no orphan. */
+  first?: boolean;
   when: L10n;
   company: string;
   where: L10n;
@@ -56,5 +58,16 @@ export const jobs: Job[] = [
       { es: 'Redux y refactorización completa a TypeScript.', en: 'Redux and a complete refactor to TypeScript.' },
     ],
     ask: 'tsg',
+  },
+  {
+    first: true,
+    when: { es: 'Dic 2021 – Jun 2022', en: 'Dec 2021 – Jun 2022' },
+    company: 'Henry',
+    where: { es: 'Full Stack (académico) · Remoto', en: 'Full Stack (academic) · Remote' },
+    bullets: [
+      { es: 'Not-Waste: app para buscar y reservar comidas en Buenos Aires, creada en equipo con SCRUM.', en: 'Not-Waste: an app to find and book meals in Buenos Aires, built as a team with SCRUM.' },
+      { es: 'Countries-App: SPA para consultar países y crear actividades, con React, Redux, Node.js, Express y PostgreSQL.', en: 'Countries-App: an SPA to look up countries and create activities, with React, Redux, Node.js, Express and PostgreSQL.' },
+    ],
+    ask: 'henry',
   },
 ];
