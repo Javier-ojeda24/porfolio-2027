@@ -8,7 +8,7 @@ Bilingual (`/es/`, `/en/`), dark/light theme, animated hero, pinned-scroll proje
 | Choice | Reason |
 | --- | --- |
 | Astro, `output: 'static'` | Content is delivered as real HTML (SEO, social previews, no client-side rendering) and ships almost no JavaScript. |
-| One React island (`ChatPanel`, `client:visible`) | The chat is the only stateful widget; it loads only when its section is about to be seen. |
+| One React island (`ChatLog`), mounted by hand | The conversation lives inside the hero ask box. It is the only stateful widget and it loads only on the first question (or when the box is hovered or focused). |
 | Vanilla TypeScript modules for interactions | Cursor, tilt, reveal, theme and the showcase are a few KB; a framework would cost more than it gives. |
 | Self-hosted Barlow Condensed 800 | 22 KB, preloaded, no third-party font host. |
 | `astro:assets` | AVIF/WebP, responsive widths, intrinsic sizes for the four project screenshots. |

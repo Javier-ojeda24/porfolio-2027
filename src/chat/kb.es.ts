@@ -74,7 +74,6 @@ export const KB: readonly KbEntry[] = [
     kw: ['mis consultas', 'misconsultas'],
     html: `<p><strong>Mis Consultas</strong> es una plataforma tecnológica financiera (<strong>fintech</strong>) enfocada en <strong>seguridad y alto rendimiento</strong>. Es el producto en el que trabaja en <strong>Fiserv</strong>: primero se hizo la versión web y después se está desarrollando la <strong>app nativa</strong>.</p>
 <p>Javier hizo la app <strong>desde cero hasta publicarla en iOS (App Store) y Android (Play Store)</strong>, e integró todo el flujo de <strong>cuotificación</strong> y los demás flujos de la app.</p>
-<p>Podés visitarlo en <a href="https://misconsultas.com.ar/home" target="_blank" rel="noopener">misconsultas.com.ar</a>.</p>
 <p>Podés visitarlo en <a href="https://misconsultas.com.ar/home" target="_blank" rel="noopener">misconsultas.com.ar</a>.</p>`,
     src: 'Portfolio · Proyectos destacados',
     follow: ['fintech', 'backend', 'calidad'],
@@ -364,7 +363,7 @@ export const KB: readonly KbEntry[] = [
   {
     id: 'busca',
     label: '¿Qué busca y cómo quiere trabajar?',
-    kw: ['busca', 'buscando', 'que busca', 'oferta', 'ofertas', 'abierto', 'oportunidad', 'oportunidades', 'rol', 'tipo de rol', 'modalidad', 'remoto', 'hibrido', 'presencial', 'home office', 'trabajo remoto', 'salario', 'sueldo', 'pretension', 'pretensiones', 'remuneracion', 'cobra', 'cuanto cobra', 'disponibilidad', 'disponible', 'empezar', 'incorporacion', 'native', 'nativo'],
+    kw: ['busca', 'buscando', 'que busca', 'oferta', 'ofertas', 'abierto', 'oportunidad', 'oportunidades', 'rol', 'tipo de rol', 'modalidad', 'remoto', 'hibrido', 'presencial', 'home office', 'trabajo remoto', 'salario', 'sueldo', 'pretension', 'pretensiones', 'remuneracion', 'cobra', 'cuanto cobra', 'disponibilidad', 'disponible', 'empezar', 'incorporacion'],
     html: `<p>Javier está <strong>abierto a ofertas</strong> y busca roles de <strong>frontend</strong>, <strong>mobile (nativo)</strong> y también <strong>full stack</strong>.</p>
 <p><strong>Modalidad:</strong> le sirve trabajar de forma <strong>remota, híbrida o presencial</strong>.</p>
 <p><strong>Disponibilidad:</strong> puede incorporarse <strong>de inmediato</strong>.</p>

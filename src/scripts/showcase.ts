@@ -109,6 +109,7 @@ export function initShowcase(): () => void {
   const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-go]'));
   const bar = root.querySelector<HTMLElement>('.pshow__bar i');
   const nav = root.querySelector<HTMLElement>('.pshow__nav');
+  const srList = root.querySelector<HTMLElement>('[data-pshow-sr]');
   const barWrap = root.querySelector<HTMLElement>('.pshow__bar');
   const hint = root.querySelector<HTMLElement>('.pshow__hint');
   const mq = matchMedia(LIVE_QUERY);
@@ -191,6 +192,7 @@ export function initShowcase(): () => void {
     if (on === live) return;
     live = on;
     root.classList.toggle('is-live', on);
+    if (srList) srList.hidden = !on; // the full list is only needed while all but one slide are inert
     if (on) {
       liveAbort = new AbortController();
       const { signal } = liveAbort;

@@ -6,6 +6,7 @@ const finalText = (el: HTMLElement): string => (el.dataset.sign ?? '') + (el.dat
 
 export function initReveal(): (() => void) | void {
   if (typeof document === 'undefined') return;
+  document.documentElement.dataset.revealReady = '1'; // tells the head safety net that the bundle is running
   const items = Array.from(document.querySelectorAll<HTMLElement>('.rv'));
   const counters = Array.from(document.querySelectorAll<HTMLElement>('[data-count]'));
   if (!items.length && !counters.length) return;

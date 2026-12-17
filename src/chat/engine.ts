@@ -22,24 +22,36 @@ const byId = new Map<string, KbEntry>(KB.map((e) => [e.id, e]));
 /** Spanish and English keywords unioned, so a question in either language matches. */
 const allKeywords = (e: KbEntry): readonly string[] => [...e.kw, ...KB_EN[e.id].kw];
 
-/** Best entry for a free-text question, or null when nothing matches. Ties keep the first entry. */
+/**
+ * Best entry for a free-text question, or null when nothing matches. On equal scores the entry with the longest matched
+ * keyword wins (a long keyword is more specific: "react native" beats "por que"); a full tie keeps the first entry.
+ */
 export function findEntry(question: string): KbEntry | null {
   const n = ` ${normalize(question)} `;
   let best: KbEntry | null = null;
   let top = 0;
+  let topLongest = 0;
   for (const e of KB) {
     let score = 0;
+    let longest = 0;
     for (const k of allKeywords(e)) {
       const hit = k.length < 4 ? n.includes(` ${k} `) : n.includes(k);
-      if (hit) score += k.length > 5 ? 3 : 2;
+      if (!hit) continue;
+      score += k.length > 5 ? 3 : 2;
+      if (k.length > longest) longest = k.length;
     }
-    if (score > top) {
+    if (score > top || (score > 0 && score === top && longest > topLongest)) {
       top = score;
+      topLongest = longest;
       best = e;
     }
   }
   return best;
 }
+
+/** A bare greeting ("hola", "hi there"): answered with the welcome message instead of "no answer yet". */
+const GREETING = /^(hola+|buenas|buen dia|buenos dias|buenas tardes|buenas noches|que tal|hi|hello|hey|good morning|good afternoon|good evening)( javier| there| a todos)?$/;
+export const isGreeting = (question: string): boolean => GREETING.test(normalize(question));
 
 /** Entry resolved for a language (English falls back to Spanish). */
 export function entryFor(id: KbId, lang: Locale): AnswerView {
@@ -67,5 +79,6 @@ export const labelFor = (id: KbId, lang: Locale): string => entryFor(id, lang).l
 export function answerFor(question: string, lang: Locale, id?: KbId): AnswerView {
   if (id && isKbId(id)) return entryFor(id, lang);
   const found = findEntry(question);
-  return found ? entryFor(found.id, lang) : fallback(lang);
+  if (found) return entryFor(found.id, lang);
+  return isGreeting(question) ? greeting(lang) : fallback(lang);
 }

@@ -84,7 +84,7 @@ export const cases: CaseItem[] = [
     ask: 'roots',
   },
   {
-    tags: ['mobile'],
+    tags: [],
     tag: { es: 'Tiempo real · Roots', en: 'Real time · Roots' },
     num: { es: 'Chat<small>en vivo + notificaciones</small>', en: 'Chat<small>live + notifications</small>' },
     title: { es: 'Red social tipo LinkedIn', en: 'LinkedIn-style social network' },

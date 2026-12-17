@@ -74,6 +74,8 @@ const image = ogImage ? new URL(ogImage, site).href : undefined;
         t = t === 'light' || t === 'dark' ? t : 'dark';
         d.setAttribute('data-theme', t);
         d.classList.add('rvjs', 'preload');
+        // Safety net: if the bundle never starts (blocked or failed) show the content instead of leaving it invisible.
+        setTimeout(function () { if (!d.dataset.revealReady) d.classList.remove('rvjs'); }, 6000);
         var m = document.getElementById('theme-color');
         if (m) m.setAttribute('content', t === 'dark' ? '#06080a' : '#f3f6f5');
       })();

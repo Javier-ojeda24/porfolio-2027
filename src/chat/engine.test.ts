@@ -183,3 +183,30 @@ describe('knowledge base integrity', () => {
     }
   });
 });
+
+describe('specificity and greetings (Judgment Day fixes)', () => {
+  it.each([
+    ['por qué usa React Native', 'mobile'],
+    ['what does he do now', 'fiserv'],
+    ['does he build native apps', 'mobile'],
+    ['is he a native english speaker', 'idiomas'],
+    ['que busca, esta abierto a ofertas', 'busca'],
+  ])('%j -> %s', (question, expected) => {
+    expect(findEntry(question)?.id).toBe(expected);
+  });
+
+  it('answers a bare greeting with the welcome message, not with "no answer yet"', () => {
+    for (const q of ['hola', 'Hola!', 'buenas tardes', 'hi', 'Hello there']) {
+      expect(answerFor(q, q.startsWith('H') && q.includes('there') ? 'en' : 'es').id).toBe('greeting');
+    }
+  });
+
+  it('keeps the fallback for unrelated text, even when it starts like a greeting', () => {
+    expect(answerFor('hola cual es tu color favorito', 'es').id).toBe('fallback');
+  });
+
+  it('answers the Mis Consultas question with a single "visit" paragraph', () => {
+    const html = entryFor('misconsultas', 'es').html;
+    expect(html.match(/Podés visitarlo en/g)?.length).toBe(1);
+  });
+});

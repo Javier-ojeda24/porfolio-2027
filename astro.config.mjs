@@ -23,7 +23,7 @@ export default defineConfig({
     sitemap({
       // "/" is only the language-redirect page, not content.
       filter: (page) => new URL(page).pathname !== '/',
-      i18n: { defaultLocale: 'es', locales: { es: 'es-AR', en: 'en-US' } },
+      i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
     }),
   ],
 });

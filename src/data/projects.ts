@@ -18,7 +18,6 @@ export interface Project {
   tech: Tech[];
   url: string;
   /** Text shown in the fake browser address bar. */
-  host: string;
   image: ImageMetadata;
   alt: L10n;
 }
@@ -38,7 +37,6 @@ export const projects: Project[] = [
     result: { value: '+150%', label: { es: 'ventas online', en: 'online sales' } },
     tech: ['React', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'GitLab'],
     url: 'https://vogueelsalvador.com/',
-    host: 'vogueelsalvador.com',
     image: vogue,
     alt: {
       es: 'Recorrido por la página de inicio de Vogue El Salvador: portada de lanzamientos, nuevos productos, ofertas y catálogo digital',
@@ -60,7 +58,6 @@ export const projects: Project[] = [
       { es: 'Cuotificación', en: 'Installment plans' },
     ],
     url: 'https://misconsultas.com.ar/home',
-    host: 'misconsultas.com.ar',
     image: misconsultas,
     alt: {
       es: 'Recorrido por la página de inicio de Mis Consultas: gestión de tarjetas, app móvil y entidades adheridas',
@@ -85,7 +82,6 @@ export const projects: Project[] = [
       { es: 'Chat en vivo', en: 'Live chat' },
     ],
     url: 'https://magnetohr.com/es/jobseeker',
-    host: 'magnetohr.com',
     image: magneto,
     alt: {
       es: 'Recorrido por la página de inicio de Magneto HR: portada «Connecting Talent and Opportunity», agente de IA Polaris y funciones premium',
@@ -108,7 +104,6 @@ export const projects: Project[] = [
       { es: 'Galería', en: 'Gallery' },
     ],
     url: 'https://cafe-ritual.netlify.app/',
-    host: 'cafe-ritual.netlify.app',
     image: cafe,
     alt: {
       es: 'Recorrido por el sitio de Café Ritual: portada «Donde el café se convierte en ritual», historia del local, carta con filtros, galería y formulario de reservas',
@@ -127,12 +122,13 @@ export const projectsCopy = {
   },
   hint: { es: 'Seguí bajando', en: 'Keep scrolling' },
   note: {
-    es: 'Los proyectos de Fiserv y TSG-SYSTEM son de uso interno y se explican en Casos.',
-    en: 'The Fiserv and TSG-SYSTEM projects are internal and are explained in Cases.',
+    es: 'Parte del trabajo en Fiserv y TSG-SYSTEM es de uso interno y se explica en Casos.',
+    en: 'Part of the work at Fiserv and TSG-SYSTEM is internal and is explained in Cases.',
   },
   visit: { es: 'Visitar sitio ↗', en: 'Visit site ↗' },
   ask: { es: 'Preguntar sobre este proyecto', en: 'Ask about this project' },
   navLabel: { es: 'Proyectos', en: 'Projects' },
+  listLabel: { es: 'Lista completa de proyectos', en: 'Full project list' },
   slideLabel: (n: number, total: number, name: string): L10n => ({
     es: `Proyecto ${n} de ${total}: ${name}`,
     en: `Project ${n} of ${total}: ${name}`,

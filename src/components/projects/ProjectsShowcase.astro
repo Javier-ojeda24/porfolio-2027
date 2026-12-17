@@ -156,6 +156,19 @@ const nest =
           </article>
         ))
       }
+      {/* While the stage is live only one project is on screen (the others are inert): this list keeps all of them reachable for screen readers and page search. */}
+      <ul class="sr" data-pshow-sr hidden aria-label={pick(t.listLabel, locale)}>
+        {
+          projects.map((p) => (
+            <li>
+              <a href={p.url} target="_blank" rel="noopener">
+                {p.name}
+              </a>
+              : {pick(p.tag, locale)}. {pick(p.description, locale)}
+            </li>
+          ))
+        }
+      </ul>
       <div class="pshow__nav" role="group" aria-label={pick(t.navLabel, locale)}>
         {
           projects.map((p, i) => (
@@ -234,8 +247,8 @@ const nest =
   .pnote { text-align: center; font-size: 13px; color: var(--mut); margin: 24px 0 0; }
 
   /* live mode (desktop, motion allowed): the stage is pinned while the page scrolls */
-  .pshow.is-live { height: calc(100vh + var(--n) * 135vh); }
-  .pshow.is-live .pshow__pin { position: sticky; top: 0; height: 100vh; overflow: clip; }
+  .pshow.is-live { height: calc(100vh + var(--n) * 135vh); height: calc(100svh + var(--n) * 135svh); }
+  .pshow.is-live .pshow__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
   .pshow.is-live .pshow__pin::before { content: ''; position: absolute; right: -10%; top: 12%; width: 70%; height: 76%; background: radial-gradient(50% 50% at 50% 50%, rgba(var(--glow), 0.16), transparent 70%); pointer-events: none; }
   .pshow.is-live .pslide { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: 0 auto; padding: calc(var(--navh) + 2vh) 0 10vh; align-content: center; }
   /* live mode: one laptop stays on stage. Only the first slide paints the chrome (deck, cover, bezel); the others only bring their screen, riding the same lid. */

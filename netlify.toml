@@ -5,17 +5,20 @@
 [build.environment]
   NODE_VERSION = "24"
 
+# "/" is a real file in dist (the fallback page), so the redirects need force = true or Netlify serves the file instead.
 # "/" picks the language from the visitor's browser (English speakers -> /en/, everyone else -> /es/).
 [[redirects]]
   from = "/"
   to = "/en/"
   status = 302
+  force = true
   conditions = { Language = ["en"] }
 
 [[redirects]]
   from = "/"
   to = "/es/"
   status = 302
+  force = true
 
 # Long-term caching for fingerprinted assets.
 [[headers]]

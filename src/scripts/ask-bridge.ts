@@ -42,21 +42,55 @@ function ensureChat(): Promise<void> {
   })().catch((err) => {
     mounting = null; // allow a retry on the next question
     console.error('[chat]', err);
+    showLoadError();
   });
   return mounting;
 }
 
-function scrollToBox(): void {
-  document.getElementById(BOX_ID)?.scrollIntoView({
-    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-    block: 'center',
-  });
+const LOAD_ERROR = {
+  es: 'No pude cargar la conversación. Revisá tu conexión y probá de nuevo.',
+  en: 'Could not load the conversation. Check your connection and try again.',
+} as const;
+
+/** The chat chunk failed (offline, flaky network): say so, drop the queued questions and give the text back. */
+function showLoadError(): void {
+  (window as unknown as { __askQueue?: unknown[] }).__askQueue = [];
+  const box = document.getElementById(BOX_ID);
+  if (!box) return;
+  let msg = box.querySelector<HTMLElement>('.ask__err');
+  if (!msg) {
+    msg = document.createElement('p');
+    msg.className = 'ask__err';
+    msg.setAttribute('role', 'alert');
+    box.appendChild(msg);
+  }
+  msg.textContent = LOAD_ERROR[document.documentElement.lang === 'en' ? 'en' : 'es'];
+  const input = document.getElementById('hero-q') as HTMLInputElement | null;
+  if (input && !input.value && lastText) input.value = lastText;
 }
 
-function ask(detail: AskDetail): void {
+let lastText = '';
+
+function scrollToBox(): void {
+  const box = document.getElementById(BOX_ID);
+  if (!box) return;
+  // Once a conversation makes the box taller than the screen, centring would put its input above the viewport.
+  const tall = box.getBoundingClientRect().height > innerHeight * 0.85;
+  box.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: tall ? 'start' : 'center' });
+}
+
+/** The caret goes to the input only for keyboard users and fine pointers: on touch it would pop up the keyboard. */
+const focusInput = (viaKeyboard: boolean): void => {
+  if (viaKeyboard || matchMedia('(pointer: fine)').matches) document.getElementById('hero-q')?.focus({ preventScroll: true });
+};
+
+function ask(detail: AskDetail, viaKeyboard = false): void {
+  lastText = detail.text ?? '';
   scrollToBox();
   sendAsk(window, detail);
   void ensureChat();
+  // Keyboard users keep their place: a suggestion chip disappears when the conversation starts, so move focus to the input.
+  if (viaKeyboard) focusInput(true);
 }
 
 export function initAskBridge(): void {
@@ -77,7 +111,7 @@ export function initAskBridge(): void {
     if (link) {
       ev.preventDefault();
       scrollToBox();
-      window.setTimeout(() => document.getElementById('hero-q')?.focus({ preventScroll: true }), prefersReducedMotion() ? 0 : 450);
+      window.setTimeout(() => focusInput(ev.detail === 0), prefersReducedMotion() ? 0 : 450);
       return;
     }
 
@@ -86,7 +120,7 @@ export function initAskBridge(): void {
     const detail = detailFromId(trigger.dataset.ask ?? trigger.dataset.heroQ);
     if (!detail) return;
     ev.preventDefault();
-    ask(detail);
+    ask(detail, ev.detail === 0); // detail === 0: activated with the keyboard
   });
 
   document.addEventListener('submit', (ev) => {

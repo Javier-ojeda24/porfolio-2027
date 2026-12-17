@@ -314,7 +314,7 @@ export const KB_EN: Readonly<Record<KbId, KbEnglish>> = {
   },
   busca: {
     label: 'What is he looking for and how does he want to work?',
-    kw: ['looking for', 'open to', 'open to offers', 'offers', 'opportunity', 'opportunities', 'role', 'type of role', 'work mode', 'remote', 'hybrid', 'on site', 'onsite', 'work from home', 'salary', 'pay', 'expectations', 'compensation', 'availability', 'available', 'start date', 'native'],
+    kw: ['looking for', 'open to', 'open to offers', 'offers', 'opportunity', 'opportunities', 'role', 'type of role', 'work mode', 'remote', 'hybrid', 'on site', 'onsite', 'work from home', 'salary', 'pay', 'expectations', 'compensation', 'availability', 'available', 'start date'],
     src: 'Details confirmed by Javier',
     html: `<p>Javier is <strong>open to offers</strong> and is looking for <strong>frontend</strong>, <strong>native mobile</strong> and also <strong>full stack</strong> roles.</p>
 <p><strong>Work mode:</strong> he is fine working <strong>remote, hybrid or on site</strong>.</p>

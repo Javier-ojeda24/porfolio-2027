@@ -3,9 +3,10 @@ import { sectionIds } from '../../lib/l10n';
 
 /** Section links shared by the navigation bar and the footer. */
 export const sectionLinks: { id: string; label: L10n }[] = [
+  // Same order as the page, so the highlighted link (scrollspy) moves down the menu while scrolling down the page.
+  { id: sectionIds.chat, label: { es: 'Preguntale al perfil', en: 'Ask the profile' } },
   { id: sectionIds.cases, label: { es: 'Casos', en: 'Cases' } },
   { id: sectionIds.projects, label: { es: 'Proyectos', en: 'Projects' } },
-  { id: sectionIds.chat, label: { es: 'Preguntale al perfil', en: 'Ask the profile' } },
   { id: sectionIds.experience, label: { es: 'Experiencia', en: 'Experience' } },
   { id: sectionIds.stack, label: { es: 'Stack', en: 'Stack' } },
   { id: sectionIds.contact, label: { es: 'Contacto', en: 'Contact' } },
